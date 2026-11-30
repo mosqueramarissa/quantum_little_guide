@@ -1,0 +1,33 @@
+\documentclass[tikz, border=4pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, scale=0.85]
+  % Ejes con flechas
+  \draw[->] (-3.5,0) -- (6.5,0) node[below right] {$x$};
+  \draw[->] (0,-2.5) -- (0,4.5) node[above] {$y$};
+
+  % Marcas (ticks) en los ejes
+  \foreach \x in {-3,-2,-1,1,2,3,4,5,6} {
+    \draw (\x,0.1) -- (\x,-0.1);
+  }
+  \foreach \y in {-2,-1,1,2,3,4} {
+    \draw (0.1,\y) -- (-0.1,\y);
+  }
+  % Marcas más gruesas cada 5 unidades (como en tu imagen)
+  %\draw[thick] (5,0.18) -- (5,-0.18);
+  %\draw[thick] (0.18,5) -- (-0.18,5);
+
+  % Punto z = x + i y (ejemplo en (4, 2.5))
+  \def\zx{4}
+  \def\zy{2.5}
+  \draw[dashed] (\zx,0) -- (\zx,\zy);
+  \draw[thick] (0,0) -- (\zx,\zy) node[midway, above left, sloped] {$|z|$};
+  \fill (\zx,\zy) circle (2pt) node[above right] {$z = x + i\,y$};
+
+  % Etiquetas x e y sobre los segmentos
+  \node[below] at (\zx/2, 0) {$x$};
+  \node[right] at (\zx, \zy/2) {$y$};
+\end{tikzpicture}
+\end{document}

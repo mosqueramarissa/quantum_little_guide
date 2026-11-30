@@ -64,11 +64,58 @@
 /* Cajas de definiciones (admonitions) en tonos cálidos */
 .md-typeset .admonition.note,
 .md-typeset details.note {
-  border-color: #D4A373;
-  background-color: #FAF5EE;
+  border-color: #AF4244;
+  background-color: rgba(220, 76, 76, 0.15);
 }
 .md-typeset .note > .admonition-title,
 .md-typeset .note > summary {
-  background-color: rgba(212, 163, 115, 0.15);
-  color: #5C3D2E;
+  background-color: rgba(220, 76, 76, 0.15);
+  color: #6B1F1F;
+}
+
+/* Evita que imágenes o SVGs dentro del contenido crezcan sin límite */
+.md-typeset img,
+.md-typeset svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Si el ícono gigante es un SVG decorativo o de ícono, limítalo */
+.md-typeset svg:not(.MathJax svg) {
+  max-width: 4rem;
+  max-height: 4rem;
+}
+
+.md-typeset img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.md-typeset {
+  counter-reset: figura;
+}
+
+.md-typeset figure {
+  counter-increment: figura;
+  text-align: center;
+  margin: 1.5rem auto;
+}
+
+.md-typeset figcaption {
+  font-size: 0.65rem;
+  color: #6B5E57;
+  margin-top: 0.5rem;
+}
+
+.md-typeset figcaption::before {
+  content: "Figura " counter(figura) ". ";
+  font-weight: 700;
+  color: #6B1F1F;
+}
+
+.admonition-title::before,
+.admonition-title::after {
+  display: none !important;
+  content: none !important;
 }

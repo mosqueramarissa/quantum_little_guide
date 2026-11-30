@@ -25,6 +25,7 @@ plugins:
   - mkdocs-jupyter
 
 markdown_extensions:
+  - md_in_html
   - admonition
   - pymdownx.details
   - pymdownx.superfences
@@ -37,15 +38,16 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
-  - Inicio: docs/index.md
+  - Inicio: index.md
   
   - Preliminares: preliminares/preliminares.md
 
   - Capítulos:
-      - 1 Qubits, superposición y entrelazamiento: capitulos/1_qubits.md
+      - 1 Introducción: capitulos/1_introduction.md
       - 2 Compuertas cuánticas y la fragilidad de la información: capitulos/2_quantum_gates.md
       - 3 Códigos clásicos y álgebra lineal binaria: capitulos/3_classic_codes.md
       - 4 El formalismo estabilizador y la extracción de síndromes: capitulos/4_stabilizers.md
@@ -55,15 +57,12 @@ nav:
       - 8 Grafos de interacción física y arquitecturas de hardware: capitulos/8_physics_interaction_graphs.md
       - 9 Embeddings heurísticos, Estrategias de colocación de qubits: capitulos/9_heuristics_embeddings.md
       - 10 Enrutamiento mediante compuertas SWAP y la sobrecarga de conectividad: capitulos/10_SWAP_gates.md
-      - 11 Propagación de errores en simulaciones y análisis final: docs/capitulos/11_error_in_simulations.md
+      - 11 Propagación de errores en simulaciones y análisis final: capitulos/11_error_in_simulations.md
  
-  - Resultados:
-      - Resultados: resultados/index.md
- 
-  - Conclusiones:
-      - Conclusiones: conclusiones/index.md
- 
-  - Recursos:
-      - Recursos: recursos/index.md
-  
-  - Glosario: docs/glosario.md
+  - Resultados: resultados/index.md
+
+  - Conclusiones: conclusiones/index.md
+
+  - Recursos: recursos/index.md
+
+  - Glosario: glosario.md
