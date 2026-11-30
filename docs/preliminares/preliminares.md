@@ -267,7 +267,7 @@ $$
 
 vemos inmediatamente que $|0\rangle$ es un eigenvector de $Z$ con eigenvalor $+1$, y $|1\rangle$ es un eigenvector de $Z$ con eigenvalor $-1$. Cuando un operador $M$ deja un estado completamente invariante; es decir, cuando el eigenvalor es estrictamente $+1$ ($M|\psi\rangle = |\psi\rangle$), decimos que el operador $M$ *estabiliza* (stabilizes) al estado $|\psi\rangle$.
 
-Una matriz cuadrada $M$ se dice *diagonalizable* si existe una base formada íntegramente por sus eigenvectores; en esa base, la matriz se representa con sus eigenvalores en la diagonal principal y ceros fuera de ella. Las matrices de Pauli son matrices hermíticas ($M^\dagger = M$) y unitarias ($M^\dagger M = I$). Por el teorema espectral, todo operador hermítico es diagonalizable, tiene eigenvalores reales (para $X, Y, Z$ sus eigenvalores son siempre $+1$ y $-1$) y sus eigenvectores correspondientes a distintos eigenvalores son siempre ortogonales entre sí. Además, si hablamos de la matriz de Pauli elevada al cuadrado, esta es igual a la identidad:
+Una matriz cuadrada $M$ se dice *diagonalizable* si existe una base formada íntegramente por sus eigenvectores; en esa base, la matriz se representa con sus eigenvalores en la diagonal principal y ceros fuera de ella. Las matrices de Pauli son matrices hermíticas ($M^\dagger = M$) y unitarias ($M^\dagger M = I$). Por el teorema espectral, todo operador hermítico es diagonalizable, tiene eigenvalores reales (para $X, Y, Z$ sus eigenvalores son siempre $+1$ y $-1$) y sus eigenvectores correspondientes a distintos eigenvalores son siempre ortogonales entre sí. Además, si hablamos de la matrices de Pauli elevadas al cuadrado, estas son iguales a la identidad:
 
 $$
 \begin{equation}

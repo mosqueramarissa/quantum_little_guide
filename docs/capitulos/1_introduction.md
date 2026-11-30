@@ -160,13 +160,13 @@ Es fundamental recalcar que $I, X, Y, Z$ no son valores booleanos ($0$ o $1$) ni
 
 
 
-\subsection{Conmutación y Anticonmutación}
+#### Conmutación y Anticonmutación
 
 En el álgebra de matrices, el orden de la multiplicación importa. Dados dos operadores $A$ y $B$:
-\begin{itemize}
-    \item Decimos que $A$ y $B$ \textbf{conmutan} (\textit{commute}) si el orden no altera el producto: $AB = BA$, lo que equivale a que su conmutador sea cero ($[A, B] = AB - BA = 0$). En mecánica cuántica, dos observables que conmutan pueden diagonalizarse simultáneamente, lo que significa físicamente que podemos medir ambos sin que la medición de uno perturbe el resultado del otro.
-    \item Decimos que $A$ y $B$ \textbf{anticonmutan} (\textit{anticommute}) si al invertir el orden aparece un signo negativo: $AB = -BA$, lo que equivale a que su anticonmutador sea cero ($\{A, B\} = AB + BA = 0$).
-\end{itemize}
+
+- Decimos que $A$ y $B$ *conmutan* (commute) si el orden no altera el producto: $AB = BA$, lo que equivale a que su conmutador sea cero ($[A, B] = AB - BA = 0$). En mecánica cuántica, dos observables que conmutan pueden diagonalizarse simultáneamente, lo que significa físicamente que se pueden medir ambos sin que la medición de uno perturbe el resultado del otro.
+- Decimos que $A$ y $B$ *anticonmutan* (anticommute) si al invertir el orden aparece un signo negativo: $AB = -BA$, lo que equivale a que su anticonmutador sea cero ($\{A, B\} = AB + BA = 0$).
+
 
 Calculemos a mano el producto entre $X$ y $Z$ en ambos órdenes para verificar esta propiedad esencial:
 \begin{align}

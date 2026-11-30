@@ -41,6 +41,11 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
+exclude_docs: |
+  borradores/
+  *.tmp
+  archivo_sin_usar.md
+
 nav:
   - Inicio: index.md
   
@@ -58,11 +63,9 @@ nav:
       - 9 Embeddings heurísticos, Estrategias de colocación de qubits: capitulos/9_heuristics_embeddings.md
       - 10 Enrutamiento mediante compuertas SWAP y la sobrecarga de conectividad: capitulos/10_SWAP_gates.md
       - 11 Propagación de errores en simulaciones y análisis final: capitulos/11_error_in_simulations.md
- 
-  - Resultados: resultados/index.md
-
-  - Conclusiones: conclusiones/index.md
 
   - Recursos: recursos/index.md
 
   - Glosario: glosario.md
+
+
