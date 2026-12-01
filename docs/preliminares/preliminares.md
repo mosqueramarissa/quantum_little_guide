@@ -409,7 +409,7 @@ Esta identidad es una herramienta algebraica indispensable que se inserta frecue
 ---
 ## 0.9 The trace
 
-La traza de una matriz cuadrada $A$, denotada como $	ext{Tr}(A)$, se define como la suma de los elementos de su diagonal principal. En notación de Dirac con respecto a una base ortonormal $\{\vert{}i\rangle\}$:
+La traza de una matriz cuadrada $A$, denotada como $ ext{Tr}(A)$, se define como la suma de los elementos de su diagonal principal. En notación de Dirac con respecto a una base ortonormal $\{\vert{}i\rangle\}$:
 
 $$	ext{Tr}(A) = \sum_i \langle i\vert{}A\vert{}i\rangle$$
 
