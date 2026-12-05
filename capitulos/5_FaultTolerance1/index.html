@@ -1,0 +1,1593 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../4_FundamentosCorreccionErrores1/">
+      
+      
+        <link rel="next" href="../../recursos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>5. Códigos CSS y la generación de códigos de superficie - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fundamentos-de-la-correccion-de-errores-cuanticos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Códigos CSS y la generación de códigos de superficie
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_CodigoEstabilizadorCSS1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_FundamentosCorreccionErrores1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capitulo-5-computacion-cuantica-tolerante-a-fallas-fault-tolerant-quantum-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capítulo 5: Computación Cuántica Tolerante a Fallas (Fault-Tolerant Quantum Computation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-la-memoria-cuantica-al-computo-tolerante-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la Memoria Cuántica al Cómputo Tolerante a Fallas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De la Memoria Cuántica al Cómputo Tolerante a Fallas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-principio-fundamental-de-la-tolerancia-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Principio Fundamental de la Tolerancia a Fallas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compuertas-transversales-transversal-gates-la-barrera-contra-la-propagacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compuertas Transversales (Transversal Gates): La Barrera contra la Propagación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compuertas Transversales (Transversal Gates): La Barrera contra la Propagación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definicion-formal-de-operacion-transversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definición Formal de Operación Transversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-algebraica-cuando-una-compuerta-transversal-preserva-el-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificación Algebraica: ¿Cuándo una Compuerta Transversal Preserva el Código?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-transversalidad-en-el-codigo-de-steane-llbracket-7-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1: Transversalidad en el Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-muro-de-la-universalidad-y-el-teorema-de-eastin-knill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Muro de la Universalidad y el Teorema de Eastin-Knill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-solucion-de-gottesman-teletransportacion-de-compuertas-gate-teleportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Solución de Gottesman: Teletransportación de Compuertas (Gate Teleportation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="La Solución de Gottesman: Teletransportación de Compuertas (Gate Teleportation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inyeccion-de-la-compuerta-t-mediante-estados-magicos-magic-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inyección de la Compuerta \(T\) mediante Estados Mágicos (Magic States)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extraccion-de-sindromes-tolerante-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extracción de Síndromes Tolerante a Fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-teorema-del-umbral-threshold-theorem-y-conexion-con-la-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Teorema del Umbral (Threshold Theorem) y Conexión con la Arquitectura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="El Teorema del Umbral (Threshold Theorem) y Conexión con la Arquitectura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concatenacion-y-supresion-doblemente-exponencial-del-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concatenación y Supresión Doblemente Exponencial del Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-hacia-el-diseno-de-codigos-qldpc-modernos-y-grafos-de-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Puente hacia el Diseño de Códigos qLDPC Modernos y Grafos de Hardware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capitulo-5-computacion-cuantica-tolerante-a-fallas-fault-tolerant-quantum-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capítulo 5: Computación Cuántica Tolerante a Fallas (Fault-Tolerant Quantum Computation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#de-la-memoria-cuantica-al-computo-tolerante-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la Memoria Cuántica al Cómputo Tolerante a Fallas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De la Memoria Cuántica al Cómputo Tolerante a Fallas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-principio-fundamental-de-la-tolerancia-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Principio Fundamental de la Tolerancia a Fallas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compuertas-transversales-transversal-gates-la-barrera-contra-la-propagacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compuertas Transversales (Transversal Gates): La Barrera contra la Propagación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compuertas Transversales (Transversal Gates): La Barrera contra la Propagación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definicion-formal-de-operacion-transversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definición Formal de Operación Transversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-algebraica-cuando-una-compuerta-transversal-preserva-el-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificación Algebraica: ¿Cuándo una Compuerta Transversal Preserva el Código?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-1-transversalidad-en-el-codigo-de-steane-llbracket-7-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 1: Transversalidad en el Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-2-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo 2: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-muro-de-la-universalidad-y-el-teorema-de-eastin-knill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Muro de la Universalidad y el Teorema de Eastin-Knill
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-solucion-de-gottesman-teletransportacion-de-compuertas-gate-teleportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Solución de Gottesman: Teletransportación de Compuertas (Gate Teleportation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="La Solución de Gottesman: Teletransportación de Compuertas (Gate Teleportation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inyeccion-de-la-compuerta-t-mediante-estados-magicos-magic-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inyección de la Compuerta \(T\) mediante Estados Mágicos (Magic States)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extraccion-de-sindromes-tolerante-a-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extracción de Síndromes Tolerante a Fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#el-teorema-del-umbral-threshold-theorem-y-conexion-con-la-arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Teorema del Umbral (Threshold Theorem) y Conexión con la Arquitectura
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="El Teorema del Umbral (Threshold Theorem) y Conexión con la Arquitectura">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concatenacion-y-supresion-doblemente-exponencial-del-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concatenación y Supresión Doblemente Exponencial del Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-hacia-el-diseno-de-codigos-qldpc-modernos-y-grafos-de-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Puente hacia el Diseño de Códigos qLDPC Modernos y Grafos de Hardware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fundamentos-de-la-correccion-de-errores-cuanticos">Fundamentos de la Corrección de Errores Cuánticos</h1>
+<h2 id="reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997">Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)</h2>
+<h3 id="capitulo-5-computacion-cuantica-tolerante-a-fallas-fault-tolerant-quantum-computation">Capítulo 5: Computación Cuántica Tolerante a Fallas (<em>Fault-Tolerant Quantum Computation</em>)</h3>
+<blockquote>
+<p><strong>Resumen:</strong> En este quinto y último capítulo culminamos la reconstrucción de los fundamentos de la tesis doctoral de Daniel Gottesman abordando la pregunta definitiva de la ingeniería cuántica: <em>¿cómo podemos realizar cálculos arbitrarios sobre información codificada cuando las propias compuertas lógicas, las preparaciones de estado y las mediciones de síndrome son ruidosas y cometen errores?</em> A lo largo del texto se define con rigor el criterio de <strong>tolerancia a fallas</strong> (<em>fault tolerance</em>), se demuestra por qué los circuitos convencionales de extracción de síndromes fallan ante errores propagados (<em>hook errors</em>), se introduce el concepto de <strong>compuertas transversales</strong> (<em>transversal gates</em>) aplicándolo paso a paso al código de Steane <span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span> y al código de cinco qubits <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span>, y se explica cómo superar el límite impuesto por el <strong>Teorema de Eastin-Knill</strong> mediante la inyección de estados auxiliares (<em>magic state injection</em> y <em>gate teleportation</em>) para implementar compuertas no-Clifford (como <span class="arithmatex">\(T\)</span> y <span class="arithmatex">\(\text{Toffoli}\)</span>). Finalmente, se presenta la intuición matemática del <strong>Teorema del Umbral</strong> (<em>Threshold Theorem</em>) y su relación directa con la arquitectura física de los procesadores cuánticos modernos.</p>
+</blockquote>
+<h2 id="de-la-memoria-cuantica-al-computo-tolerante-a-fallas">De la Memoria Cuántica al Cómputo Tolerante a Fallas</h2>
+<p>En los Capítulos 2, 3 y 4 asumimos implícitamente un escenario idealizado: codificábamos un estado <span class="arithmatex">\(|\overline{\psi}\rangle \in V_{\mathcal{S}}\)</span>, esperábamos a que ocurriera un error de canal <span class="arithmatex">\(E\)</span>, y luego ejecutábamos un circuito de extracción de síndromes y corrección <strong>libre de errores</strong> para restaurar el estado.</p>
+<p>Sin embargo, en un procesador cuántico real, <strong>los circuitos de corrección de errores y las compuertas que procesan los datos están construidos exactamente con los mismos qubits y compuertas físicas ruidosas</strong>. Si el propio circuito encargado de detectar y corregir errores introduce más fallas de las que elimina, o si al aplicar una compuerta lógica <span class="arithmatex">\(\overline{U}\)</span> sobre los qubits codificados un solo error físico se multiplica en varios errores simultáneos, el código colapsa por completo.</p>
+<h3 id="el-principio-fundamental-de-la-tolerancia-a-fallas">El Principio Fundamental de la Tolerancia a Fallas</h3>
+<p>Daniel Gottesman (1997), y en su artículo fundacional sobre computación tolerante a fallas (1998), establece una definición operativa precisa de lo que significa que un procedimiento sea <strong>tolerante a fallas</strong> (<em>fault-tolerant</em>):</p>
+<blockquote>
+<p><strong>Definición (Procedimiento Tolerante a Fallas para Distancia</strong> <span class="arithmatex">\(d = 3\)</span><strong>):</strong> Un circuito o gadget que implementa una operación lógica (como una compuerta, una preparación de estado o una extracción de síndrome) sobre bloques de código de distancia <span class="arithmatex">\(d = 3\)</span> (<span class="arithmatex">\(t = 1\)</span>) es <em>tolerante a fallas</em> si <strong>la ocurrencia de una falla física en una única ubicación</strong> (<em>single-location fault</em>, ya sea en una compuerta, un paso de inactividad, una preparación o una medición) <strong>produce como máximo un único error de qubit dentro de cada bloque de código al finalizar el procedimiento</strong>.</p>
+</blockquote>
+<p>Observa la potencia de esta regla:</p>
+<ul>
+<li>
+<p>Si entra un bloque limpio (<span class="arithmatex">\(0\)</span> errores) y ocurre <span class="arithmatex">\(1\)</span> falla interna durante la compuerta lógica, el bloque sale con a lo sumo <span class="arithmatex">\(1\)</span> error, el cual será limpiado sin problemas en el siguiente ciclo de corrección de errores.</p>
+</li>
+<li>
+<p>Si entra un bloque que ya traía <span class="arithmatex">\(1\)</span> error previo y la compuerta lógica funciona sin fallas (<span class="arithmatex">\(0\)</span> fallas internas), la compuerta <strong>no debe multiplicar</strong> ese error preexistente en <span class="arithmatex">\(2\)</span> o más errores dentro del mismo bloque.</p>
+</li>
+</ul>
+<h2 id="compuertas-transversales-transversal-gates-la-barrera-contra-la-propagacion">Compuertas Transversales (<em>Transversal Gates</em>): La Barrera contra la Propagación</h2>
+<p>¿Cómo podemos diseñar una compuerta lógica <span class="arithmatex">\(\overline{U}\)</span> sobre <span class="arithmatex">\(n\)</span> qubits físicos de modo que sea físicamente imposible que un error en el qubit <span class="arithmatex">\(j\)</span> se propague al qubit <span class="arithmatex">\(l\)</span> (<span class="arithmatex">\(l \neq j\)</span>) dentro del mismo bloque?</p>
+<p>La respuesta es la <strong>transversalidad</strong> (<em>transversality</em>) (Gottesman, 1997, 1998).</p>
+<h3 id="definicion-formal-de-operacion-transversal">Definición Formal de Operación Transversal</h3>
+<p>Una compuerta lógica <span class="arithmatex">\(\overline{U}\)</span> se denomina <strong>transversal</strong> si puede ejecutarse aplicando compuertas físicas independientes qubit por qubit:</p>
+<ol>
+<li><strong>Para compuertas de un solo qubit lógico:</strong> Se aplica un producto tensorial de compuertas locales de un solo qubit sobre cada uno de los <span class="arithmatex">\(n\)</span> qubits físicos del bloque:</li>
+</ol>
+<p>$$
+   \overline{U} = U_1 \otimes U_2 \otimes \dots \otimes U_n.
+   $$</p>
+<p>Como no hay ninguna compuerta de dos qubits conectando distintos qubits dentro del bloque, <strong>la propagación de errores entre qubits del mismo bloque es estrictamente cero</strong>.</p>
+<ol>
+<li><strong>Para compuertas entre dos qubits lógicos (Bloque A y Bloque B):</strong> Se aplican <span class="arithmatex">\(n\)</span> compuertas de dos qubits en paralelo, conectando exclusivamente el <span class="arithmatex">\(j\)</span>-ésimo qubit físico del Bloque A con el <span class="arithmatex">\(j\)</span>-ésimo qubit físico del Bloque B para cada <span class="arithmatex">\(j \in \{1, \dots, n\}\)</span>:</li>
+</ol>
+<p>$$
+   \overline{U}<em>{AB} = \bigotimes</em>{j=1}^{n} U_{(A_j, B_j)}.
+   $$</p>
+<p>Si ocurre una falla en la compuerta que une el qubit <span class="arithmatex">\(3\)</span> del Bloque A con el qubit <span class="arithmatex">\(3\)</span> del Bloque B, ambos bloques reciben a lo sumo <strong>un único error</strong> (en su posición <span class="arithmatex">\(3\)</span>). El error jamás salta hacia las posiciones <span class="arithmatex">\(1, 2, 4, \dots, n\)</span>.</p>
+<h3 id="verificacion-algebraica-cuando-una-compuerta-transversal-preserva-el-codigo">Verificación Algebraica: ¿Cuándo una Compuerta Transversal Preserva el Código?</h3>
+<p>Para que un operador transversal <span class="arithmatex">\(U_{\text{trans}}\)</span> implemente una operación lógica válida sobre nuestro código estabilizador <span class="arithmatex">\(\mathcal{S}\)</span>, debe cumplir dos requisitos algebraicos (Capítulo 4):</p>
+<ol>
+<li><strong>Preservar el espacio del código (</strong><span class="arithmatex">\(V_{\mathcal{S}}\)</span><strong>):</strong> Debe mapear el grupo estabilizador en sí mismo bajo conjugación:</li>
+</ol>
+<p>$$
+   U_{\text{trans}} \, \mathcal{S} \, U_{\text{trans}}^\dagger = \mathcal{S}.
+   $$</p>
+<p><em>(Es decir, para cada generador</em> <span class="arithmatex">\(g_i \in \mathcal{S}\)</span><em>, el operador transformado</em> <span class="arithmatex">\(U_{\text{trans}} g_i U_{\text{trans}}^\dagger\)</span> <em>debe seguir perteneciendo a</em> <span class="arithmatex">\(\mathcal{S}\)</span><em>)</em>.</p>
+<ol>
+<li><strong>Inducir la transformación lógica deseada sobre</strong> <span class="arithmatex">\(\overline{X}\)</span> <strong>y</strong> <span class="arithmatex">\(\overline{Z}\)</span><strong>:</strong> Por ejemplo, para implementar una compuerta Hadamard lógica <span class="arithmatex">\(\overline{H}\)</span>, debe intercambiar <span class="arithmatex">\(\overline{X} \leftrightarrow \overline{Z}\)</span> (módulo elementos de <span class="arithmatex">\(\mathcal{S}\)</span>).</li>
+</ol>
+<h3 id="ejemplo-1-transversalidad-en-el-codigo-de-steane-llbracket-7-1-3-rrbracket">Ejemplo 1: Transversalidad en el Código de Steane <span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span></h3>
+<p>El código CSS de Steane <span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span> (estudiado en el Capítulo 3) posee una simetría extraordinaria porque sus generadores tipo <span class="arithmatex">\(X\)</span> y tipo <span class="arithmatex">\(Z\)</span> tienen exactamente el mismo soporte (las filas de la matriz de Hamming <span class="arithmatex">\([7, 4, 3]\)</span>):</p>
+<div class="arithmatex">\[
+\begin{align*}
+g_1 &amp;= X_1 X_3 X_5 X_7, &amp; g_4 &amp;= Z_1 Z_3 Z_5 Z_7, \\
+g_2 &amp;= X_2 X_3 X_6 X_7, &amp; g_5 &amp;= Z_2 Z_3 Z_6 Z_7, \\
+g_3 &amp;= X_4 X_5 X_6 X_7, &amp; g_6 &amp;= Z_4 Z_5 Z_6 Z_7.
+\end{align*}
+\]</div>
+<p>Comprobemos qué ocurre cuando aplicamos una compuerta Hadamard a cada uno de los 7 qubits: <span class="arithmatex">\(H^{\otimes 7} = H_1 \otimes H_2 \otimes H_3 \otimes H_4 \otimes H_5 \otimes H_6 \otimes H_7\)</span>:</p>
+<ul>
+<li>Recordando que <span class="arithmatex">\(H X H^\dagger = Z\)</span> y <span class="arithmatex">\(H Z H^\dagger = X\)</span>, al conjugar el primer generador obtenemos:</li>
+</ul>
+<p>$$
+  H^{\otimes 7} g_1 (H^{\otimes 7})^\dagger = H^{\otimes 7} (X_1 X_3 X_5 X_7) (H^{\otimes 7})^\dagger = Z_1 Z_3 Z_5 Z_7 = g_4 \in \mathcal{S}.
+  $$</p>
+<ul>
+<li>
+<p>Del mismo modo, <span class="arithmatex">\(g_2 \leftrightarrow g_5\)</span> y <span class="arithmatex">\(g_3 \leftrightarrow g_6\)</span>. El conjunto completo de generadores permanece invariante.</p>
+</li>
+<li>
+<p>Sobre los operadores lógicos <span class="arithmatex">\(\overline{X} = X^{\otimes 7}\)</span> y <span class="arithmatex">\(\overline{Z} = Z^{\otimes 7}\)</span>:</p>
+</li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  H^{\otimes 7} \overline{X} (H^{\otimes 7})^\dagger &amp;= Z^{\otimes 7} = \overline{Z}, \
+  H^{\otimes 7} \overline{Z} (H^{\otimes 7})^\dagger &amp;= X^{\otimes 7} = \overline{X}.
+  \end{align</em>}
+  $$</p>
+<p>¡Por lo tanto, <span class="arithmatex">\(\overline{H} = H^{\otimes 7}\)</span> es <strong>exactamente transversal</strong> en el código de Steane!</p>
+<p>De forma análoga, en el código de Steane son transversales <strong>todas las compuertas del Grupo de Clifford</strong>:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\overline{X} = X^{\otimes 7}\)</span> y <span class="arithmatex">\(\overline{Z} = Z^{\otimes 7}\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(\overline{H} = H^{\otimes 7}\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(\overline{S} = (S^\dagger)^{\otimes 7}\)</span> <em>(porque cada generador tiene peso</em> <span class="arithmatex">\(4\)</span><em>, y</em> <span class="arithmatex">\((S^\dagger X S)^{\otimes 4} = (-Y)^{\otimes 4} = (-1)^4 Y^{\otimes 4} = +Y^{\otimes 4}\)</span><em>, manteniendo el signo positivo)</em></p>
+</li>
+<li>
+<p><span class="arithmatex">\(\overline{\text{CNOT}}_{A \to B} = \bigotimes_{j=1}^{7} \text{CNOT}_{A_j \to B_j}\)</span> <em>(válido en todo código CSS porque las filas de</em> <span class="arithmatex">\(H_X\)</span> <em>y</em> <span class="arithmatex">\(H_Z\)</span> <em>se suman módulo 2 sobre cada bloque sin mezclar</em> <span class="arithmatex">\(X\)</span> <em>con</em> <span class="arithmatex">\(Z\)</span><em>)</em>.</p>
+</li>
+</ul>
+<h3 id="ejemplo-2-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket">Ejemplo 2: El Código de Cinco Qubits <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span></h3>
+<p>En el código <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span>, los generadores mezclan <span class="arithmatex">\(X\)</span> y <span class="arithmatex">\(Z\)</span> (por ejemplo, <span class="arithmatex">\(M_1 = X_1 Z_2 Z_3 X_4\)</span>). Si aplicamos <span class="arithmatex">\(H^{\otimes 5}\)</span>, <span class="arithmatex">\(M_1\)</span> se transforma en <span class="arithmatex">\(Z_1 X_2 X_3 Z_4\)</span>, que <strong>no pertenece</strong> a <span class="arithmatex">\(\mathcal{S}\)</span>. Por ello, <span class="arithmatex">\(H^{\otimes 5}\)</span> no es transversal por sí sola.</p>
+<p>Sin embargo, Gottesman (1997) demuestra que si definimos la rotación cíclica de Pauli <span class="arithmatex">\(K = S H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ i &amp; -i \end{pmatrix}\)</span> (que permuta cíclicamente <span class="arithmatex">\(X \mapsto Y \mapsto Z \mapsto X\)</span>), entonces el operador transversal <span class="arithmatex">\(K^{\otimes 5}\)</span> sí preserva el estabilizador de 5 qubits e implementa una compuerta lógica de Clifford de orden 3. Además, cualquier código estabilizador admite la compuerta <span class="arithmatex">\(\overline{\text{CNOT}}\)</span> transversal entre tres bloques auxiliares preparables (usando la identidad de circuito de Gottesman para códigos no-CSS).</p>
+<h2 id="el-muro-de-la-universalidad-y-el-teorema-de-eastin-knill">El Muro de la Universalidad y el Teorema de Eastin-Knill</h2>
+<p>Hemos visto que el código de Steane permite ejecutar <span class="arithmatex">\(\overline{H}\)</span>, <span class="arithmatex">\(\overline{S}\)</span> y <span class="arithmatex">\(\overline{\text{CNOT}}\)</span> de manera transversal. ¿Significa esto que ya podemos ejecutar cualquier algoritmo cuántico (como el algoritmo de factorización de Shor) usando solo compuertas transversales?</p>
+<p><strong>La respuesta es no.</strong> Por el <strong>Teorema de Gottesman-Knill</strong> (Gottesman, 1999), cualquier circuito compuesto exclusivamente por preparaciones en <span class="arithmatex">\(|0\rangle\)</span>, compuertas del Grupo de Clifford (<span class="arithmatex">\(H, S, \text{CNOT}\)</span>) y mediciones en la base de Pauli puede simularse eficientemente en una computadora clásica en tiempo polinomial. Para alcanzar la <strong>computación cuántica universal</strong>, necesitamos añadir al menos una compuerta fuera del Grupo de Clifford, típicamente la compuerta de fase <span class="arithmatex">\(\pi/8\)</span> (compuerta <span class="arithmatex">\(T\)</span>) o la compuerta controlada-controlada-NOT (<span class="arithmatex">\(\text{Toffoli}\)</span>):</p>
+<div class="arithmatex">\[
+\begin{align*}
+T &amp;= \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{i\pi/4} \end{pmatrix}, \\
+\text{Toffoli}|a, b, c\rangle &amp;= |a, b, c \oplus (a \cdot b)\rangle.
+\end{align*}
+\]</div>
+<p>Si intentamos aplicar <span class="arithmatex">\(T^{\otimes 7}\)</span> sobre el código de Steane, el generador <span class="arithmatex">\(X^{\otimes 4}\)</span> se transforma en <span class="arithmatex">\((T X T^\dagger)^{\otimes 4} = \left(\frac{X + Y}{\sqrt{2}}\right)^{\otimes 4}\)</span>, lo cual saca al estado del espacio del código <span class="arithmatex">\(V_{\mathcal{S}}\)</span> y destruye la protección.</p>
+<p>De hecho, este obstáculo es una ley fundamental de la naturaleza formalizada posteriormente en el <strong>Teorema de Eastin-Knill</strong> (Eastin y Knill, 2009): <strong>ningún código corrector de errores cuánticos capaz de detectar errores locales arbitrarios puede implementar un conjunto universal de compuertas lógicas mediante operaciones puramente transversales</strong>.</p>
+<h2 id="la-solucion-de-gottesman-teletransportacion-de-compuertas-gate-teleportation">La Solución de Gottesman: Teletransportación de Compuertas (<em>Gate Teleportation</em>)</h2>
+<p>Para sortear esta barrera sin perder la tolerancia a fallas, Gottesman (1997), junto con Chuang (Gottesman y Chuang, 1999), introdujo una de las ideas más brillantes de la computación cuántica: <strong>transferir la complejidad de la compuerta no-Clifford desde los datos hacia un estado auxiliar preparado fuera de línea (<em>offline</em>), y luego inyectar esa compuerta usando únicamente operaciones de Clifford transversales y mediciones</strong>.</p>
+<h3 id="inyeccion-de-la-compuerta-t-mediante-estados-magicos-magic-states">Inyección de la Compuerta <span class="arithmatex">\(T\)</span> mediante Estados Mágicos (<em>Magic States</em>)</h3>
+<p>Veamos paso a paso cómo ejecutar la compuerta lógica <span class="arithmatex">\(\overline{T}\)</span> sobre un qubit de datos codificado <span class="arithmatex">\(|\overline{\psi}\rangle = \alpha|\overline{0}\rangle + \beta|\overline{1}\rangle\)</span> utilizando un estado auxiliar conocido como <strong>estado mágico</strong> (<em>magic state</em>):</p>
+<div class="arithmatex">\[
+|\overline{A}\rangle = \overline{T}|\overline{+}\rangle = \frac{1}{\sqrt{2}}\left( |\overline{0}\rangle + e^{i\pi/4}|\overline{1}\rangle \right).
+\]</div>
+<p>Supongamos que ya hemos preparado y verificado tolerante a fallas el bloque auxiliar <span class="arithmatex">\(|\overline{A}\rangle\)</span> (mediante protocolos de destilación de estados mágicos; Bravyi y Kitaev, 2005). Ejecutamos el siguiente circuito:</p>
+<ol>
+<li><strong>Estado inicial de los dos bloques lógicos (Datos <span class="arithmatex">\(\otimes\)</span> Auxiliar):</strong></li>
+</ol>
+<p>$$
+   |\Psi_0\rangle = \left(\alpha|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D\right) \otimes \frac{1}{\sqrt{2}}\left(|\overline{0}\rangle_A + e^{i\pi/4}|\overline{1}\rangle_A\right).
+   $$</p>
+<p>Expandiendo el producto tensorial:</p>
+<p>$$
+   |\Psi_0\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{0}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{1}\rangle \right).
+   $$</p>
+<ol>
+<li><strong>Aplicamos una</strong> <span class="arithmatex">\(\overline{\text{CNOT}}_{D \to A}\)</span> <strong>transversal</strong> (control en Datos <span class="arithmatex">\(D\)</span>, target en Auxiliar <span class="arithmatex">\(A\)</span>):
+   La compuerta voltea el segundo registro cuando el primer registro es <span class="arithmatex">\(|\overline{1}\rangle\)</span>:</li>
+</ol>
+<p>$$
+   |\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{1}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{0}\rangle \right).
+   $$</p>
+<p>Reagrupemos los términos factorizando los estados del registro auxiliar <span class="arithmatex">\(A\)</span>:</p>
+<p>$$
+   |\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D \right) \otimes |\overline{0}\rangle_A + \frac{1}{\sqrt{2}}\left( \alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D \right) \otimes |\overline{1}\rangle_A.
+   $$</p>
+<ol>
+<li>
+<p><strong>Medición transversal del bloque Auxiliar</strong> <span class="arithmatex">\(A\)</span> <strong>en la base</strong> <span class="arithmatex">\(\overline{Z}\)</span><strong>:</strong>
+   Medimos individualmente los <span class="arithmatex">\(n\)</span> qubits físicos del bloque <span class="arithmatex">\(A\)</span> en la base computacional <span class="arithmatex">\(\{0, 1\}\)</span>, corregimos clásicamente cualquier error individual mediante votación/paridad, y leemos el bit lógico <span class="arithmatex">\(m \in \{0, 1\}\)</span>:</p>
+</li>
+<li>
+<p><strong>Si</strong> <span class="arithmatex">\(m = 0\)</span> <strong>(probabilidad 50%):</strong> El registro de datos <span class="arithmatex">\(D\)</span> colapsa exactamente a:</p>
+<p>$$
+ \alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D = \overline{T}|\overline{\psi}\rangle_D.
+ $$</p>
+<p>¡Hemos aplicado <span class="arithmatex">\(\overline{T}\)</span> sin tocar jamás los datos con compuertas no-Clifford!</p>
+</li>
+<li>
+<p><strong>Si</strong> <span class="arithmatex">\(m = 1\)</span> <strong>(probabilidad 50%):</strong> El registro de datos <span class="arithmatex">\(D\)</span> colapsa a:</p>
+<p>$$
+ \alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D = e^{i\pi/4}\left( \alpha|\overline{0}\rangle_D + \beta e^{-i\pi/4}|\overline{1}\rangle_D \right) = e^{i\pi/4}\overline{T}^\dagger|\overline{\psi}\rangle_D.
+ $$</p>
+<p>Como <span class="arithmatex">\(\overline{T} = \overline{S} \, \overline{T}^\dagger\)</span> (puesto que <span class="arithmatex">\(e^{i\pi/2} \cdot e^{-i\pi/4} = e^{i\pi/4}\)</span>), basta con aplicar una compuerta de fase <span class="arithmatex">\(\overline{S}\)</span> <strong>que sí es transversal</strong> para corregir el resultado y obtener <span class="arithmatex">\(\overline{T}|\overline{\psi}\rangle_D\)</span> (ignorando la fase global <span class="arithmatex">\(e^{i\pi/4}\)</span>).</p>
+</li>
+</ol>
+<p>Gottesman (1997) desarrolla exactamente esta misma técnica para construir la compuerta lógica <span class="arithmatex">\(\overline{\text{Toffoli}}\)</span> usando un estado auxiliar de tres bloques lógicos <span class="arithmatex">\(|\overline{\text{Tof}}\rangle = \frac{1}{2}\sum_{a,b \in \{0,1\}} |\overline{a}, \overline{b}, \overline{a \cdot b}\rangle\)</span> y correcciones condicionales exclusivamente de Clifford.</p>
+<h2 id="extraccion-de-sindromes-tolerante-a-fallas">Extracción de Síndromes Tolerante a Fallas</h2>
+<p>Como vimos al final del Capítulo 4, el último eslabón para cerrar el ciclo de tolerancia a fallas es asegurar que la propia medición de los estabilizadores <span class="arithmatex">\(g_1, \dots, g_{n-k}\)</span> no propague errores de peso <span class="arithmatex">\(\ge 2\)</span> dentro del bloque de datos (<em>hook errors</em>).</p>
+<p>Gottesman (1997) destaca dos soluciones clásicas para evitar que un error en un qubit ancilla se copie a múltiples qubits de datos:</p>
+<ol>
+<li><strong>Ancillas de Shor (<em>Shor Ancilla States</em> / Estados Gato Verificados) (Shor, 1996):</strong>
+   En lugar de usar <span class="arithmatex">\(1\)</span> solo qubit ancilla para medir un estabilizador de peso <span class="arithmatex">\(w\)</span> (por ejemplo, <span class="arithmatex">\(X_1 X_3 X_5 X_7\)</span>, donde <span class="arithmatex">\(w = 4\)</span>), preparamos un estado entrelazado de <span class="arithmatex">\(w\)</span> qubits ancilla conocido como <strong>estado gato</strong> (<em>cat state</em>):</li>
+</ol>
+<p>$$
+   |\text{cat}_w\rangle = \frac{1}{\sqrt{2}}\left( |00\dots 0\rangle + |11\dots 1\rangle \right).
+   $$</p>
+<ul>
+<li>
+<p>Antes de tocar los datos, realizamos una <strong>verificación de paridad</strong> entre los ancillas para descartar cualquier estado gato donde haya ocurrido un error <span class="arithmatex">\(X\)</span> múltiple durante su preparación.</p>
+</li>
+<li>
+<p>Luego, ejecutamos <span class="arithmatex">\(w\)</span> compuertas <span class="arithmatex">\(\text{CNOT}\)</span> <strong>transversales</strong> (el <span class="arithmatex">\(j\)</span>-ésimo qubit del estado gato interactúa únicamente con el <span class="arithmatex">\(j\)</span>-ésimo qubit del soporte del estabilizador).</p>
+</li>
+<li>
+<p>Como cada ancilla toca un solo qubit de datos, <strong>un error en cualquier ancilla contamina a lo sumo un único qubit de datos</strong>.</p>
+</li>
+<li>
+<p>Finalmente, medimos los <span class="arithmatex">\(w\)</span> ancillas individualmente en la base <span class="arithmatex">\(X\)</span> (<span class="arithmatex">\(\{ |+\rangle, |-\rangle \}\)</span>) y multiplicamos sus signos (paridad clásica) para obtener el síndrome sin haber creado nunca un cuello de botella de propagación.</p>
+</li>
+<li>
+<p><strong>Extracción mediante Teletransportación de Steane y Knill:</strong>
+   Para códigos CSS, Andrew Steane (1997) demostró que podemos preparar un bloque auxiliar completo en <span class="arithmatex">\(|\overline{+}\rangle\)</span> (o <span class="arithmatex">\(|\overline{0}\rangle\)</span>), acoplarlo transversalmente con <span class="arithmatex">\(\overline{\text{CNOT}}\)</span> al bloque de datos, y medir transversalmente el bloque auxiliar, extrayendo todos los síndromes <span class="arithmatex">\(X\)</span> (o <span class="arithmatex">\(Z\)</span>) de un solo golpe sin ningún <em>hook error</em>.</p>
+</li>
+</ul>
+<h2 id="el-teorema-del-umbral-threshold-theorem-y-conexion-con-la-arquitectura">El Teorema del Umbral (<em>Threshold Theorem</em>) y Conexión con la Arquitectura</h2>
+<p>Gottesman (1997), en un resultado desarrollado en profundidad por Aharonov y Ben-Or (1997), Kitaev (1997) y Preskill, reúne toda la maquinaria anterior en el resultado más importante de la computación cuántica física: el <strong>Teorema del Umbral</strong> (<em>Accuracy Threshold Theorem</em>).</p>
+<h3 id="concatenacion-y-supresion-doblemente-exponencial-del-error">Concatenación y Supresión Doblemente Exponencial del Error</h3>
+<p>Supongamos que la probabilidad de que ocurra una falla física por compuerta o paso de tiempo en nuestro hardware es <span class="arithmatex">\(p\)</span>.</p>
+<ul>
+<li>
+<p>Si ejecutamos un circuito tolerante a fallas sobre un código de distancia <span class="arithmatex">\(d = 3\)</span> (que corrige <span class="arithmatex">\(t = 1\)</span> error), la única forma de que ocurra un <strong>error lógico</strong> es que fallen <strong>al menos dos ubicaciones independientes</strong> dentro del mismo bloque extendido.</p>
+</li>
+<li>
+<p>Si hay <span class="arithmatex">\(C\)</span> pares posibles de ubicaciones críticas dentro del gadget tolerante a fallas, la probabilidad de falla lógica tras un ciclo completo es aproximadamente:</p>
+</li>
+</ul>
+<p>$$
+  p_{\text{lógico}}^{(1)} \approx C p^2.
+  $$</p>
+<ul>
+<li>Observa la desigualdad crítica: si <span class="arithmatex">\(C p^2 &lt; p\)</span>, es decir, si la tasa de error físico de nuestro hardware está por debajo de un <strong>umbral crítico</strong> (<em>error threshold</em>):</li>
+</ul>
+<p>$$
+  p &lt; p_{\text{th}} \approx \frac{1}{C},
+  $$</p>
+<p>entonces <strong>el qubit lógico codificado es más confiable que un qubit físico sin codificar</strong>.</p>
+<ul>
+<li>Si ahora tomamos cada uno de los <span class="arithmatex">\(n\)</span> qubits de nuestro código y volvemos a codificarlos usando otro nivel del mismo código (<strong>concatenación de códigos</strong>, <em>code concatenation</em>), tras <span class="arithmatex">\(L\)</span> niveles de concatenación la tasa de error lógico cae de manera <strong>doblemente exponencial</strong>:</li>
+</ul>
+<p>$$
+  p_{\text{lógico}}^{(L)} \approx \frac{(C p)^{2^L}}{C}.
+  $$</p>
+<p>Esto demuestra matemáticamente que, siempre que <span class="arithmatex">\(p &lt; p_{\text{th}}\)</span>, es posible ejecutar algoritmos cuánticos arbitrariamente largos con una probabilidad de error tan cercana a cero como se desee usando una sobrecarga polilogarítmica de recursos.</p>
+<h3 id="puente-hacia-el-diseno-de-codigos-qldpc-modernos-y-grafos-de-hardware">Puente hacia el Diseño de Códigos qLDPC Modernos y Grafos de Hardware</h3>
+<p>La teoría establecida por Gottesman (1997) sienta las bases directas de los desafíos actuales en arquitectura cuántica:</p>
+<ol>
+<li>
+<p><strong>El costo de los códigos concatenados y de superficie:</strong> Aunque los códigos de superficie tienen un umbral alto (<span class="arithmatex">\(p_{\text{th}} \approx 1\%\)</span>), codifican apenas <span class="arithmatex">\(k = 1\)</span> qubit lógico por bloque (<span class="arithmatex">\(k/n \to 0\)</span>), exigiendo miles de qubits físicos por cada qubit lógico útil.</p>
+</li>
+<li>
+<p><strong>La promesa de los códigos qLDPC:</strong> Como estudiaste en la bibliografía de Tillich y Zémor (2014) y Breuckmann y Eberhardt (2021), los códigos cuánticos de comprobación de paridad de baja densidad (<em>qLDPC</em>) alcanzan una <strong>tasa de codificación constante</strong> (<span class="arithmatex">\(k/n = \Theta(1)\)</span>) manteniendo el peso de cada estabilizador acotado por una constante.</p>
+</li>
+<li>
+<p><strong>El compromiso físico del hardware (<em>Hardware-Aware Trade-off</em>):</strong> Sin embargo, tal como demostramos en los Capítulos 4 y 5, las propiedades matemáticas de un código (<span class="arithmatex">\(n, k, d\)</span>) no garantizan por sí solas su rendimiento físico. Si las interacciones del Grafo de Tanner de un código qLDPC exigen insertar numerosas compuertas <span class="arithmatex">\(\text{SWAP}\)</span> en una topología física restringida (como una cuadrícula 2D o <em>heavy-hex</em>), tanto la constante combinatoria <span class="arithmatex">\(C\)</span> de pares de fallas como la profundidad del circuito aumentan, degradando el umbral efectivo <span class="arithmatex">\(p_{\text{th}}\)</span> y favoreciendo los errores correlacionados. Comprender y optimizar este equilibrio entre conectividad del código, enrutamiento en el hardware y propagación de errores a nivel de circuito es precisamente la frontera actual de la investigación en corrección de errores cuánticos.</p>
+</li>
+</ol>
+<h2 id="referencias-bibliograficas">Referencias Bibliográficas</h2>
+<ol>
+<li>
+<p><strong>D. Gottesman</strong>, <em>Stabilizer Codes and Quantum Error Correction</em>, Tesis doctoral, California Institute of Technology (Caltech), 1997. Disponible en: <a href="https://arxiv.org/abs/quant-ph/9705052">https://arxiv.org/abs/quant-ph/9705052</a>.</p>
+</li>
+<li>
+<p><strong>P. W. Shor</strong>, "Fault-tolerant quantum computation", en <em>Proceedings of the 37th Annual Symposium on Foundations of Computer Science (FOCS)</em>, IEEE, pp. 56–65, 1996.</p>
+</li>
+<li>
+<p><strong>D. Gottesman</strong>, "Theory of fault-tolerant quantum computation", <em>Physical Review A</em>, vol. 57, núm. 1, pp. 127–137, 1998.</p>
+</li>
+<li>
+<p><strong>D. Gottesman</strong>, "The Heisenberg representation of quantum computers", en <em>Group22: Proceedings of the XXII International Colloquium on Group Theoretical Methods in Physics</em>, International Press, pp. 32–43, 1999.</p>
+</li>
+<li>
+<p><strong>B. Eastin y E. Knill</strong>, "Restrictions on transversal encoded quantum gate sets", <em>Physical Review Letters</em>, vol. 102, núm. 11, 110502, 2009.</p>
+</li>
+<li>
+<p><strong>D. Gottesman e I. L. Chuang</strong>, "Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations", <em>Nature</em>, vol. 402, pp. 390–393, 1999.</p>
+</li>
+<li>
+<p><strong>S. Bravyi y A. Kitaev</strong>, "Universal quantum computation with ideal Clifford gates and noisy ancillas", <em>Physical Review A</em>, vol. 71, núm. 2, 022316, 2005.</p>
+</li>
+<li>
+<p><strong>A. M. Steane</strong>, "Active stabilization, quantum computation, and quantum state synthesis", <em>Physical Review Letters</em>, vol. 78, núm. 11, pp. 2252–2255, 1997.</p>
+</li>
+<li>
+<p><strong>D. Aharonov y M. Ben-Or</strong>, "Fault-tolerant quantum computation with constant error", en <em>Proceedings of the 29th Annual ACM Symposium on Theory of Computing (STOC)</em>, pp. 176–188, 1997.</p>
+</li>
+<li>
+<p><strong>A. Y. Kitaev</strong>, "Quantum computations: algorithms and error correction", <em>Russian Mathematical Surveys</em>, vol. 52, núm. 6, pp. 1191–1249, 1997.</p>
+</li>
+<li>
+<p><strong>J. Preskill</strong>, <em>Lecture Notes for Ph219: Quantum Computation</em>, California Institute of Technology (Caltech).</p>
+</li>
+<li>
+<p><strong>J.-P. Tillich y G. Zémor</strong>, "Quantum LDPC codes with positive rate and minimum distance proportional to the square root of the blocklength", <em>IEEE Transactions on Information Theory</em>, vol. 60, núm. 2, pp. 1193–1202, 2014.</p>
+</li>
+<li>
+<p><strong>N. P. Breuckmann y J. N. Eberhardt</strong>, "Quantum low-density parity-check codes", <em>PRX Quantum</em>, vol. 2, núm. 4, 040101, 2021.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

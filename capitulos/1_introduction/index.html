@@ -1,0 +1,1525 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../../preliminares/preliminares/">
+      
+      
+        <link rel="next" href="../2_CodigosEstabilizadores/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1. Introducción - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#la-fragilidad-de-la-computacion-cuantica" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Introducción
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estados-mixtos-y-decoherencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estados Mixtos y Decoherencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estados Mixtos y Decoherencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operadores-lineales-y-las-matrices-de-pauli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores Lineales y las Matrices de Pauli
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operadores Lineales y las Matrices de Pauli">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#matrices-de-pauli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrices de Pauli
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conmutacion-y-anticonmutacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conmutación y Anticonmutación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistemas-de-multiples-qubits-el-producto-tensorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistemas de Múltiples Qubits: El Producto Tensorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistemas de Múltiples Qubits: El Producto Tensorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#construccion-del-espacio-compuesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción del Espacio Compuesto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores-sobre-multiples-qubits-y-peso-de-un-operador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores sobre Múltiples Qubits y Peso de un Operador
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discretizacion-de-errores-y-codigos-clasicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discretización de Errores y Códigos Clásicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discretización de Errores y Códigos Clásicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-bastan-las-matrices-de-pauli-para-modelar-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por qué Bastan las Matrices de Pauli para Modelar Errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-con-los-codigos-lineales-clasicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión con los Códigos Lineales Clásicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-codigo-de-repeticion-cuantico-de-3-qubits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Código de Repetición Cuántico de 3 Qubits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_CodigoEstabilizadorCSS1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_FundamentosCorreccionErrores1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_FaultTolerance1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estados-mixtos-y-decoherencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estados Mixtos y Decoherencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estados Mixtos y Decoherencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operadores-lineales-y-las-matrices-de-pauli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores Lineales y las Matrices de Pauli
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operadores Lineales y las Matrices de Pauli">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#matrices-de-pauli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrices de Pauli
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conmutacion-y-anticonmutacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conmutación y Anticonmutación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sistemas-de-multiples-qubits-el-producto-tensorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistemas de Múltiples Qubits: El Producto Tensorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sistemas de Múltiples Qubits: El Producto Tensorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#construccion-del-espacio-compuesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción del Espacio Compuesto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operadores-sobre-multiples-qubits-y-peso-de-un-operador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operadores sobre Múltiples Qubits y Peso de un Operador
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discretizacion-de-errores-y-codigos-clasicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discretización de Errores y Códigos Clásicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discretización de Errores y Códigos Clásicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-bastan-las-matrices-de-pauli-para-modelar-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por qué Bastan las Matrices de Pauli para Modelar Errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-con-los-codigos-lineales-clasicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión con los Códigos Lineales Clásicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-codigo-de-repeticion-cuantico-de-3-qubits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Código de Repetición Cuántico de 3 Qubits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="la-fragilidad-de-la-computacion-cuantica">La fragilidad de la computación cuántica</h1>
+<p>Para comprender por qué existe la teoría de corrección de errores cuánticos, es conveniente comparar primero cómo se almacena información en una computadora clásica frente a una computadora cuántica. En el mundo clásico, la unidad mínima de información es el <em>bit</em>, un sistema físico que solo puede encontrarse en uno de dos estados macroscópicos bien diferenciados: 0 o 1 (e.g., ausencia o presencia de voltaje en un transistor). Si una pequeña fluctuación térmica altera ligeramente el voltaje, el sistema sigue reconociendo si se trata de un 0 o de un 1; existe una barrera energética natural que protege el dato. Además, si deseamos proteger aún más ese bit contra fallos catastróficos, basta con copiarlo varias veces (e.g., guardar 000 en lugar de 0) y aplicar una regla de votación por mayoría. En la computación cuántica, la unidad fundamental de información es el <em>qubit</em> (quantum bit). A diferencia del bit clásico, un qubit no está restringido a estar exclusivamente en el estado 0 o en el 1; sino que, puede existir en una combinación lineal continua de ambos, fenómeno conocido como <em>superposition</em>. Esta cualidad matemática es precisamente la que otorga a las computadoras cuánticas su poder de procesamiento, pero es también su talón de aquiles.</p>
+<p>El entorno físico y sus elementos, como lo son: campos electromagnéticos residuales, vibraciones térmicas y radiación, que rodean al procesador cuántico interactúan inevitablemente con los qubits. En la física cuántica, cuando un qubit interactúa accidentalmente con su entorno, ambos sistemas quedan correlacionados mediante un fenómeno llamado <em>entrelazamiento</em>. Desde el punto de vista del procesador, esta interacción origina el <em>ruido</em>. A medida que el qubit se entrelaza con el ambiente, la información sobre su estado de superposición se fuga hacia el exterior, destruyendo las fragiles relaciones entre sus componentes. Este proceso de pérdida de información cuántica hacia el entorno se denomina <em>decoherencia</em>. Al intentar aplicar las estrategias clásicas de protección a un sistema cuántico, surgen tres obstáculos físicos fundamentales que Gottesman (1997) destaca en la introducción de su tesis:</p>
+<div class="admonition note">
+<ol>
+<li><strong>Imposibilidad de clonar información cuántica</strong>: El teorema de no clonación, demostrado por Wootters y Zurek en 1982, establece que es físicamente imposible construir una máquina que tome un estado cuántico arbitrario y desconocido <span class="arithmatex">\(|\psi\rangle\)</span> y produzca una copia idéntica <span class="arithmatex">\(|\psi\rangle \otimes |\psi\rangle\)</span>. Por lo tanto, no podemos proteger un qubit simplemente copiándolo tres veces.</li>
+<li><strong>El carácter destructivo de la medición</strong>: En un circuito clásico podemos leer el valor de un bit, compararlo con otro y verificar si ocurrió un error sin alterar su valor. En mecánica cuántica, observar o medir directamente un qubit en superposición provoca el colapso irreversible de su estado hacia uno de los estados base (<span class="arithmatex">\(0\)</span> o <span class="arithmatex">\(1\)</span>), destruyendo la información cuántica que se pretendía conservar.</li>
+<li><strong>Continuidad de los errores</strong>: Un bit clásico solo puede sufrir un tipo de error: invertirse (<span class="arithmatex">\(0 \leftrightarrow 1\)</span>). Un qubit, al vivir en un espacio continuo, puede sufrir rotaciones arbitrarias e infinitesimales en su amplitud o en su fase. Parecería, a primera vista, que se necesitaría corregir una infinidad continua de posibles errores.</li>
+</ol>
+</div>
+<p>Los primeros códigos de corrección de errores cuánticos fueron descubiertos por Shor (1994) y Steane (1996), los cuales demostraron que estos tres obstáculos pueden superarse. Veremos que, mediante el entrelazamiento controlado de varios qubits físicos, es posible codificar un estado lógico sin clonarlo; que podemos extraer información sobre el error (el síndrome) sin medir ni colapsar el dato lógico; y que, el acto mismo de medir el síndrome proyecta los errores continuos hacia un conjunto discreto y manejable de errores fundamentales.</p>
+<h2 id="estados-mixtos-y-decoherencia">Estados Mixtos y Decoherencia</h2>
+<p>Cuando un sistema cuántico está completamente aislado y conocemos con certeza su vector de estado <span class="arithmatex">\(|\psi\rangle\)</span>, decimos que está en un <em>estado puro</em>. Sin embargo, cuando ocurre ruido y el qubit se entrelaza con el entorno no observado, perdemos el conocimiento exacto de sus fases relativas. El sistema ya no puede describirse mediante un único ket <span class="arithmatex">\(|\psi\rangle\)</span>, sino como una mezcla estadística clásica de varios estados puros <span class="arithmatex">\(\{|\psi_i\rangle\}\)</span> con probabilidades asociadas <span class="arithmatex">\(\{p_i\}\)</span> (llamada un <em>ensemble of pure states</em>). A esta descripción estadística se le denomina <em>estado mixto</em> (mixed state), y se representa matemáticamente mediante una matriz llamada operador densidad (<span class="arithmatex">\(\rho = \sum_i p_i |\psi_i\rangle\langle\psi_i|\)</span>). El propósito de un código corrector de errores es detectar y revertir las perturbaciones antes de que degraden los estados puros en estados mixtos irrecuperables.</p>
+<h3 id="operadores-lineales-y-las-matrices-de-pauli">Operadores Lineales y las Matrices de Pauli</h3>
+<p>En mecánica cuántica, toda transformación física que actúa sobre un qubit (ya sea una compuerta lógica programada por nosotros o un error producido por el ruido) se representa mediante una matriz cuadrada que multiplica al vector de estado por la izquierda. A estas matrices se les llama <strong>operadores lineales</strong>.</p>
+<h4 id="matrices-de-pauli">Matrices de Pauli</h4>
+<p>El conjunto de operadores más importante está formado por las cuatro matrices de Pauli para un solo qubit: la matriz identidad <span class="arithmatex">\(I\)</span> y las matrices <span class="arithmatex">\(\sigma_x, \sigma_y, \sigma_z\)</span> </p>
+<div class="arithmatex">\[
+\begin{align}
+    I &amp;= \begin{pmatrix} 
+        1 &amp; 0 \\ 
+        0 &amp; 1 
+    \end{pmatrix}, \qquad \qquad
+    X = \sigma_x = \begin{pmatrix}
+        0 &amp; 1 \\ 
+        1 &amp; 0 \end{pmatrix}\\
+    Y &amp;= \sigma_y = \begin{pmatrix} 
+        0 &amp; -i \\
+        i &amp; 0 \end{pmatrix}, \qquad
+    Z = \sigma_z = \begin{pmatrix}
+        1 &amp; 0 \\ 
+        0 &amp; -1 
+    \end{pmatrix}
+\end{align}
+\]</div>
+<p>Es fundamental recalcar que <span class="arithmatex">\(I, X, Y, Z\)</span> no son valores booleanos (<span class="arithmatex">\(0\)</span> o <span class="arithmatex">\(1\)</span>) ni números escalares; son matrices de <span class="arithmatex">\(2 \times 2\)</span> que transforman vectores. Veamos con exactitud cómo actúa cada una sobre los estados de la base computacional realizando la multiplicación matriz-vector paso a paso:</p>
+<ul>
+<li>
+<p>El operador Identidad (<span class="arithmatex">\(I\)</span>):} Deja cualquier estado completamente intacto.</p>
+<div class="arithmatex">\[
+\begin{align}
+    I|0\rangle &amp;= \begin{pmatrix}
+    1 &amp; 0 \\ 
+    0 &amp; 1 
+    \end{pmatrix} \begin{pmatrix} 
+    1 \\ 
+    0 
+    \end{pmatrix} = \begin{pmatrix}
+    1 \\
+    0 \end{pmatrix} = |0\rangle\\
+    I|1\rangle &amp;= \begin{pmatrix}
+    1 &amp; 0 \\ 
+    0 &amp; 1 
+    \end{pmatrix} \begin{pmatrix}
+    0 \\
+    1
+    \end{pmatrix} = \begin{pmatrix}
+    0 \\
+    1 
+    \end{pmatrix} = |1\rangle
+\end{align}
+\]</div>
+</li>
+<li>
+<p>El operador <span class="arithmatex">\(X\)</span> (<em>Bit-flip</em>): Intercambia los estados <span class="arithmatex">\(|0\rangle\)</span> y <span class="arithmatex">\(|1\rangle\)</span>, actuando como la compuerta lógica NOT clásica.</p>
+<div class="arithmatex">\[
+\begin{align}
+X|0\rangle &amp;= \begin{pmatrix}
+    0 &amp; 1 \\ 
+    1 &amp; 0 
+\end{pmatrix} \begin{pmatrix} 
+    1 \\ 
+    0 
+\end{pmatrix} = \begin{pmatrix}
+    0 \\ 
+    1 
+\end{pmatrix} = |1\rangle\\
+X|1\rangle &amp;= \begin{pmatrix} 
+    0 &amp; 1 \\ 
+    1 &amp; 0 
+\end{pmatrix} \begin{pmatrix} 
+    0 \\ 
+    1 
+\end{pmatrix} = \begin{pmatrix}
+    1 \\ 
+    0
+\end{pmatrix} = |0\rangle
+\end{align}
+\]</div>
+</li>
+<li>
+<p>El operador <span class="arithmatex">\(Z\)</span> (<em>Phase-flip</em>): Deja el estado <span class="arithmatex">\(|0\rangle\)</span> intacto, pero multiplica el estado <span class="arithmatex">\(|1\rangle\)</span> por un signo negativo (<span class="arithmatex">\(-1\)</span>).</p>
+<div class="arithmatex">\[
+\begin{align}
+    Z|0\rangle &amp;= \begin{pmatrix} 
+        1 &amp; 0 \\ 
+        0 &amp; -1 
+    \end{pmatrix} \begin{pmatrix} 
+        1 \\ 
+        0 
+    \end{pmatrix} = \begin{pmatrix} 
+        1 \\
+        0 
+    \end{pmatrix} = |0\rangle\\
+    Z|1\rangle &amp;= \begin{pmatrix} 
+        1 &amp; 0 \\
+        0 &amp; -1 
+    \end{pmatrix} \begin{pmatrix} 
+        0 \\ 
+        1 
+    \end{pmatrix} = \begin{pmatrix} 
+        0 \\ 
+        -1 
+    \end{pmatrix} = -|1\rangle
+\end{align}
+\]</div>
+</li>
+<li>
+<p>El operador <span class="arithmatex">\(Y\)</span> (Error combinado de bit y fase): Invierte el estado y añade un factor imaginario <span class="arithmatex">\(\pm i\)</span>, ya que algebraicamente <span class="arithmatex">\(Y = iXZ\)</span>.</p>
+<div class="arithmatex">\[
+\begin{align}
+    Y|0\rangle &amp;= \begin{pmatrix} 
+        0 &amp; -i \\ 
+        i &amp; 0 
+    \end{pmatrix} \begin{pmatrix} 
+        1 \\ 
+        0 
+    \end{pmatrix} = \begin{pmatrix} 
+        0 \\ 
+        i
+    \end{pmatrix} = i|1\rangle\\
+    Y|1\rangle &amp;= \begin{pmatrix} 
+        0 &amp; -i \\
+        i &amp; 0 
+    \end{pmatrix} \begin{pmatrix} 
+        0 \\ 
+        1 
+    \end{pmatrix} = \begin{pmatrix} 
+        -i \\ 
+        0 
+    \end{pmatrix} = -i|0\rangle
+\end{align}
+\]</div>
+</li>
+</ul>
+<h4 id="conmutacion-y-anticonmutacion">Conmutación y Anticonmutación</h4>
+<p>En el álgebra de matrices, el orden de la multiplicación importa. Dados dos operadores <span class="arithmatex">\(A\)</span> y <span class="arithmatex">\(B\)</span>:</p>
+<ul>
+<li>Decimos que <span class="arithmatex">\(A\)</span> y <span class="arithmatex">\(B\)</span> <em>conmutan</em> (commute) si el orden no altera el producto: <span class="arithmatex">\(AB = BA\)</span>, lo que equivale a que su conmutador sea cero (<span class="arithmatex">\([A, B] = AB - BA = 0\)</span>). En mecánica cuántica, dos observables que conmutan pueden diagonalizarse simultáneamente, lo que significa físicamente que se pueden medir ambos sin que la medición de uno perturbe el resultado del otro.</li>
+<li>Decimos que <span class="arithmatex">\(A\)</span> y <span class="arithmatex">\(B\)</span> <em>anticonmutan</em> (anticommute) si al invertir el orden aparece un signo negativo: <span class="arithmatex">\(AB = -BA\)</span>, lo que equivale a que su anticonmutador sea cero (<span class="arithmatex">\(\{A, B\} = AB + BA = 0\)</span>).</li>
+</ul>
+<p>Calculemos a mano el producto entre <span class="arithmatex">\(X\)</span> y <span class="arithmatex">\(Z\)</span> en ambos órdenes para verificar esta propiedad esencial:</p>
+<div class="arithmatex">\[
+\begin{align}
+    XZ &amp;= \begin{pmatrix} 
+        0 &amp; 1 \\ 
+        1 &amp; 0 
+    \end{pmatrix} \begin{pmatrix} 
+        1 &amp; 0 \\ 
+        0 &amp; -1 
+    \end{pmatrix} = \begin{pmatrix} 
+        (0)(1)+(1)(0) &amp; (0)(0)+(1)(-1) \\ 
+        (1)(1)+(0)(0) &amp; (1)(0)+(0)(-1) 
+    \end{pmatrix} = \begin{pmatrix} 
+        0 &amp; -1 \\ 
+        1 &amp; 0 
+    \end{pmatrix}, \\
+    ZX &amp;= \begin{pmatrix} 
+        1 &amp; 0 \\ 
+        0 &amp; -1
+    \end{pmatrix} \begin{pmatrix} 
+        0 &amp; 1 \\ 
+        1 &amp; 0 
+    \end{pmatrix} = \begin{pmatrix} 
+        (1)(0)+(0)(1) &amp; (1)(1)+(0)(0) \\ 
+        (0)(0)+(-1)(1) &amp; (0)(1)+(-1)(0) 
+    \end{pmatrix} = \begin{pmatrix} 
+        0 &amp; 1 \\ 
+        -1 &amp; 0 
+    \end{pmatrix}
+\end{align}
+\]</div>
+<p>Comparando ambas matrices resultantes, observamos que todas sus entradas tienen signos opuestos; por lo tanto, <span class="arithmatex">\(XZ = -ZX\)</span>. De manera análoga, cualquier par de matrices de Pauli distintas (<span class="arithmatex">\(X, Y, Z\)</span>) anticonmutan entre sí:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    XY = -YX, \qquad YZ = -ZY, \qquad ZX = -XZ,
+\end{equation}
+\]</div>
+<p>mientras que toda matriz de Pauli conmuta consigo misma y con la identidad <span class="arithmatex">\(I\)</span>.</p>
+<h2 id="sistemas-de-multiples-qubits-el-producto-tensorial">Sistemas de Múltiples Qubits: El Producto Tensorial</h2>
+<p>Un código corrector de errores protege información utilizando varios qubits físicos simultáneamente. Para describir matemáticamente un sistema compuesto por <span class="arithmatex">\(n\)</span> qubits, necesitamos la operación conocida como <em>producto tensorial</em>, denotado por el símbolo <span class="arithmatex">\(\otimes\)</span>.</p>
+<h3 id="construccion-del-espacio-compuesto">Construcción del Espacio Compuesto</h3>
+<p>Si un qubit vive en un espacio vectorial de dimensión <span class="arithmatex">\(2\)</span>, el espacio de Hilbert de dos qubits se construye mediante el producto tensorial <span class="arithmatex">\(\mathbb{C}^2 \otimes \mathbb{C}^2\)</span>, cuya dimensión se multiplica: <span class="arithmatex">\(2 \times 2 = 4\)</span>. Para <span class="arithmatex">\(n\)</span> qubits, la dimensión del espacio total crece exponencialmente como <span class="arithmatex">\(2^n\)</span>.</p>
+<p>Dado un primer qubit en el estado <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> y un segundo qubit en el estado <span class="arithmatex">\(|\phi\rangle = \gamma|0\rangle + \delta|1\rangle\)</span>, el estado combinado del sistema de dos qubits es <span class="arithmatex">\(|\psi\rangle \otimes |\phi\rangle\)</span>. El producto tensorial es bilineal y distributivo, operando exactamente igual que la multiplicación algebraica de binomios, pero respetando el orden posicional de los qubits (el primer símbolo siempre corresponde al qubit 1 y el segundo al qubit 2):</p>
+<div class="arithmatex">\[
+\begin{align}
+|\psi\rangle \otimes |\phi\rangle &amp;= (\alpha|0\rangle + \beta|1\rangle) \otimes (\gamma|0\rangle + \delta|1\rangle) \nonumber \\
+&amp;= \alpha\gamma (|0\rangle \otimes |0\rangle) + \alpha\delta (|0\rangle \otimes |1\rangle) + \beta\gamma (|1\rangle \otimes |0\rangle) + \beta\delta (|1\rangle \otimes |1\rangle)
+\end{align}
+\]</div>
+<p>Por convención tipográfica, abreviamos <span class="arithmatex">\(|0\rangle \otimes |0\rangle\)</span> como <span class="arithmatex">\(|00\rangle\)</span>, <span class="arithmatex">\(|0\rangle \otimes |1\rangle\)</span> como <span class="arithmatex">\(|01\rangle\)</span>, y así sucesivamente. De este modo, los cuatro vectores de la base computacional para dos qubits son <span class="arithmatex">\(\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}\)</span>. Cuando tenemos cinco qubits en el estado base cero, escribimos:</p>
+<div class="arithmatex">\[
+\begin{equation}
+|00000\rangle = |0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle
+\end{equation}
+\]</div>
+<p>que representa un único vector columna de dimensión <span class="arithmatex">\(2^5 = 32\)</span> con un <span class="arithmatex">\(1\)</span> en su primera entrada y treinta y un ceros en las restantes.</p>
+<p>Es importante notar que existen estados en el espacio compuesto que no pueden factorizarse como un producto tensorial simple <span class="arithmatex">\(|\psi\rangle \otimes |\phi\rangle\)</span> de estados individuales. El ejemplo paradigmático es el estado de Bell:</p>
+<div class="arithmatex">\[
+\begin{equation}
+|\Phi^+\rangle = \frac{1}{\sqrt{2}}|00\rangle + \frac{1}{\sqrt{2}}|11\rangle
+\end{equation}
+\]</div>
+<p>En este estado, los dos qubits están maximalmente entrelazados: ninguno posee un estado puro independiente por sí solo, pero sus resultados de medición están perfectamente correlacionados.</p>
+<h3 id="operadores-sobre-multiples-qubits-y-peso-de-un-operador">Operadores sobre Múltiples Qubits y Peso de un Operador</h3>
+<p>Cuando queremos aplicar un operador distinto a cada qubit de un sistema de <span class="arithmatex">\(n\)</span> qubits, formamos el producto tensorial de <span class="arithmatex">\(n\)</span> operadores individuales. Por ejemplo, en un sistema de <span class="arithmatex">\(5\)</span> qubits, el operador:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    M_1 = X \otimes Z \otimes Z \otimes X \otimes I
+\end{equation}
+\]</div>
+<p>indica que aplicamos <span class="arithmatex">\(X\)</span> al primer qubit, <span class="arithmatex">\(Z\)</span> al segundo, <span class="arithmatex">\(Z\)</span> al tercero, <span class="arithmatex">\(X\)</span> al cuarto e <span class="arithmatex">\(I\)</span> (ninguna acción) al quinto. En la notación compacta de Gottesman (1997), se omiten los símbolos <span class="arithmatex">\(\otimes\)</span> entre operadores y se escribe simplemente <span class="arithmatex">\(XZZXI\)</span>, o bien se indican mediante subíndices los qubits sobre los que actúan operadores no triviales: <span class="arithmatex">\(X_1 Z_2 Z_3 X_4\)</span>.</p>
+<p>La regla operativa fundamental para aplicar un operador compuesto a un estado compuesto es que \textbf{cada matriz actúa exclusivamente sobre el qubit que ocupa su misma posición}:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    (A_1 \otimes A_2 \otimes \dots \otimes A_n) (|\psi_1\rangle \otimes |\psi_2\rangle \otimes \dots \otimes |\psi_n\rangle) = (A_1|\psi_1\rangle) \otimes (A_2|\psi_2\rangle) \otimes \dots \otimes (A_n|\psi_n\rangle)
+\end{equation}
+\]</div>
+<p>Además, cualquier factor escalar (como un signo <span class="arithmatex">\(-1\)</span> o un factor <span class="arithmatex">\(i\)</span>) que surja en cualquiera de los qubits individuales se factoriza y se extrae al frente de todo el producto tensorial, ya que es una propiedad global del estado compuesto.</p>
+<p>Veamos un ejemplo completo paso a paso para consolidar esta mecánica. Calculemos la acción del operador <span class="arithmatex">\(M_1 = X \otimes Z \otimes Z \otimes X \otimes I\)</span> sobre el estado <span class="arithmatex">\(|01001\rangle\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align}
+    M_1 |01001\rangle &amp;= (X|0\rangle) \otimes (Z|1\rangle) \otimes (Z|0\rangle) \otimes (X|0\rangle) \otimes (I|1\rangle) \nonumber \\
+    &amp;= |1\rangle \otimes (-|1\rangle) \otimes |0\rangle \otimes |1\rangle \otimes |1\rangle \nonumber \\
+    &amp;= - (|1\rangle \otimes |1\rangle \otimes |0\rangle \otimes |1\rangle \otimes |1\rangle) = -|11011\rangle
+\end{align}
+\]</div>
+<p>Obsérvese que la aplicación de <span class="arithmatex">\(M_1\)</span> sobre un estado de <span class="arithmatex">\(5\)</span> qubits devuelve otro estado de <span class="arithmatex">\(5\)</span> qubits (no un sistema de <span class="arithmatex">\(10\)</span> qubits). Asimismo, si aplicamos dos operadores sucesivamente, como en <span class="arithmatex">\(M_1 M_2 |\psi\rangle\)</span>, la multiplicación matricial se evalúa estrictamente de derecha a izquierda: primero <span class="arithmatex">\(M_2\)</span> transforma al vector <span class="arithmatex">\(|\psi\rangle\)</span>, y luego <span class="arithmatex">\(M_1\)</span> actúa sobre el vector resultante.</p>
+<p>Finalmente, definimos un concepto métrico indispensable en la teoría de códigos: el <em>peso de un operador</em>,  denotado como <span class="arithmatex">\(\text{wt}(P)\)</span>. El peso de un operador de Pauli de <span class="arithmatex">\(n\)</span> qubits es simplemente el número de posiciones en las que actúa una matriz distinta de la identidad <span class="arithmatex">\(I\)</span> (es decir, cuántas matrices <span class="arithmatex">\(X, Y\)</span> o <span class="arithmatex">\(Z\)</span> contiene). Por ejemplo, el operador</p>
+<div class="arithmatex">\[M_1 = X \otimes Z \otimes Z \otimes X \otimes I\]</div>
+<p>tiene peso <span class="arithmatex">\(\text{wt}(M_1) = 4\)</span>, mientras que un error aislado en el primer qubit, </p>
+<div class="arithmatex">\[E = X \otimes I \otimes I \otimes I \otimes I\]</div>
+<p>tiene peso <span class="arithmatex">\(\text{wt}(E) = 1\)</span>.</p>
+<h2 id="discretizacion-de-errores-y-codigos-clasicos">Discretización de Errores y Códigos Clásicos</h2>
+<p>Continuando el plantamiento lógico de Deutsch
+En la sección de la i planteamos una paradoja aparente: los errores físicos en un sistema cuántico son continuos (rotaciones arbitrarias), mientras que las matrices de Pauli forman un conjunto discreto. ¿Cómo es posible corregir cualquier error continuo usando únicamente operadores de Pauli?</p>
+<h3 id="por-que-bastan-las-matrices-de-pauli-para-modelar-errores">Por qué Bastan las Matrices de Pauli para Modelar Errores</h3>
+<p>La clave matemática reside en que las cuatro matrices <span class="arithmatex">\(\{I, X, Y, Z\}\)</span> forman una <em>base completa</em> para el espacio vectorial de todas las matrices complejas de <span class="arithmatex">\(2 \times 2\)</span>. Esto significa que cualquier operador lineal arbitrario <span class="arithmatex">\(E\)</span> que represente una interacción de ruido sobre un solo qubit puede escribirse exactamente como una combinación lineal de las matrices de Pauli:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    E = c_I I + c_X X + c_Y Y + c_Z Z
+\end{equation}
+\]</div>
+<p>donde <span class="arithmatex">\(c_I, c_X, c_Y, c_Z\)</span> son coeficientes complejos.</p>
+<p>Cuando el error continuo <span class="arithmatex">\(E\)</span> afecta a un qubit en el estado <span class="arithmatex">\(|\psi\rangle\)</span>, el estado resultante es una superposición:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    E|\psi\rangle = c_I (I|\psi\rangle) + c_X (X|\psi\rangle) + c_Y (Y|\psi\rangle) + c_Z (Z|\psi\rangle)
+\end{equation}
+\]</div>
+<p>Cuando ejecutamos el circuito de diagnóstico (extracción de síndrome) midiendo unos qubits auxiliares llamados <strong>ancillas</strong>, el acto de medir proyecta esta superposición continua hacia uno de los términos discretos: el sistema colapsa o bien al estado sin error (<span class="arithmatex">\(I|\psi\rangle\)</span>), o bien a un error puro de bit (<span class="arithmatex">\(X|\psi\rangle\)</span>), de fase (<span class="arithmatex">\(Z|\psi\rangle\)</span>) o combinado (<span class="arithmatex">\(Y|\psi\rangle\)</span>). A este fenómeno fundamental se le conoce como \textbf{discretización de errores}. En consecuencia, si diseñamos un código cuántico capaz de corregir los errores discretos de Pauli <span class="arithmatex">\(X\)</span>, <span class="arithmatex">\(Y\)</span> y <span class="arithmatex">\(Z\)</span>, el código corregirá automáticamente cualquier error continuo arbitrario.</p>
+<h3 id="conexion-con-los-codigos-lineales-clasicos">Conexión con los Códigos Lineales Clásicos</h3>
+<p>Antes de construir códigos cuánticos, Gottesman recuerda la estructura de los códigos lineales clásicos, pues los códigos estabilizadores son su generalización directa al ámbito no conmutativo.</p>
+<p>En la teoría clásica de la información, trabajamos sobre el cuerpo finito binario <span class="arithmatex">\(\mathbb{F}_2 = \{0, 1\}\)</span>, donde la suma se realiza módulo <span class="arithmatex">\(2\)</span> (operación lógica XOR: <span class="arithmatex">\(1 \oplus 1 = 0\)</span>). Un código lineal clásico <span class="arithmatex">\(C\)</span> con parámetros <span class="arithmatex">\([n, k, d]\)</span> codifica un mensaje de <span class="arithmatex">\(k\)</span> bits en una palabra de código (<em>codeword</em>) de <span class="arithmatex">\(n\)</span> bits físicos, formando un subespacio vectorial de dimensión <span class="arithmatex">\(k\)</span> dentro de <span class="arithmatex">\(\mathbb{F}_2^n\)</span>.</p>
+<p>Un código lineal clásico se define mediante su <strong>matriz de comprobación de paridad</strong> <span class="arithmatex">\(H\)</span>, de dimensiones <span class="arithmatex">\((n-k) \times n\)</span>. Un vector binario <span class="arithmatex">\(\vec{v} \in \mathbb{F}_2^n\)</span> pertenece al código <span class="arithmatex">\(C\)</span> si y solo si satisface las <span class="arithmatex">\(n-k\)</span> ecuaciones de paridad simultáneamente:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    H \vec{v} = \vec{0} \pmod 2
+\end{equation}
+\]</div>
+<p>Si ocurre un error representado por un vector binario <span class="arithmatex">\(\vec{e} \in \mathbb{F}_2^n\)</span> (donde un <span class="arithmatex">\(1\)</span> indica qué bit se invirtió), el vector recibido es <span class="arithmatex">\(\vec{r} = \vec{v} \oplus \vec{e}\)</span>. Al multiplicar por la matriz <span class="arithmatex">\(H\)</span>, obtenemos el \textbf{síndrome} <span class="arithmatex">\(\vec{s}\)</span>:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    \vec{s} = H\vec{r} = H(\vec{v} \oplus \vec{e}) = H\vec{v} \oplus H\vec{e} = H\vec{e} \pmod 2
+\end{equation}
+\]</div>
+<p>El síndrome <span class="arithmatex">\(\vec{s}\)</span> depende exclusivamente del error <span class="arithmatex">\(\vec{e}\)</span> y no revela nada sobre qué palabra de código <span class="arithmatex">\(\vec{v}\)</span> estaba almacenada.</p>
+<p>La \textbf{distancia} <span class="arithmatex">\(d\)</span> del código es el peso mínimo (número de unos) de una palabra de código no nula. Un código de distancia <span class="arithmatex">\(d\)</span> puede detectar cualquier error de peso hasta <span class="arithmatex">\(d-1\)</span> y corregir cualquier error de peso hasta <span class="arithmatex">\(t = \lfloor (d-1)/2 \rfloor\)</span>.</p>
+<h3 id="el-codigo-de-repeticion-cuantico-de-3-qubits">El Código de Repetición Cuántico de 3 Qubits</h3>
+<p>Para ilustrar cómo se traslada esta lógica al mundo cuántico sin violar el teorema de no clonación ni colapsar la superposición, consideremos el ejemplo elemental que prepara el terreno para el Capítulo 2: proteger un qubit arbitrario <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> contra un único error de tipo <em>bit-flip</em> (<span class="arithmatex">\(X\)</span>).</p>
+<p>En lugar de clonar <span class="arithmatex">\(|\psi\rangle\)</span>, mapeamos los estados de la base computacional a estados codificados de tres qubits:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    |0\rangle \longrightarrow |\overline{0}\rangle = |000\rangle, \qquad |1\rangle \longrightarrow |\overline{1}\rangle = |111\rangle
+\end{equation}
+\]</div>
+<p>Por linealidad, el estado lógico codificado es el estado entrelazado:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    |\overline{\psi}\rangle = \alpha|000\rangle + \beta|111\rangle
+\end{equation}
+\]</div>
+<p>Obsérvese que <span class="arithmatex">\(|\overline{\psi}\rangle\)</span> no es igual a <span class="arithmatex">\(|\psi\rangle \otimes |\psi\rangle \otimes |\psi\rangle\)</span>; no hemos violado el teorema de no clonación. Ahora bien, si queremos saber si ocurrió un error <span class="arithmatex">\(X\)</span> en alguno de los tres qubits, <strong>no</strong> debemos medir los qubits individualmente, pues al hacerlo colapsaríamos la superposición <span class="arithmatex">\(\alpha|000\rangle + \beta|111\rangle\)</span> destruyendo los coeficientes <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(\beta\)</span>.</p>
+<p>En su lugar, medimos únicamente la <em>pariedad</em> entre pares de qubits utilizando los operadores de Pauli <span class="arithmatex">\(Z_1 Z_2 = Z \otimes Z \otimes I\)</span> y <span class="arithmatex">\(Z_2 Z_3 = I \otimes Z \otimes Z\)</span>. Ahora, comprobemos cómo actúan estos dos operadores sobre cualquier estado válido <span class="arithmatex">\(|\overline{\psi}\rangle\)</span> sin error:</p>
+<div class="arithmatex">\[
+\begin{align}
+    (Z_1 Z_2) |\overline{\psi}\rangle &amp;= \alpha (Z|0\rangle \otimes Z|0\rangle \otimes I|0\rangle) + \beta (Z|1\rangle \otimes Z|1\rangle \otimes I|1\rangle) \nonumber \\
+    &amp;= \alpha |000\rangle + \beta (-|1\rangle \otimes -|1\rangle \otimes |1\rangle) = \alpha|000\rangle + \beta|111\rangle = +1 |\overline{\psi}\rangle
+\end{align}
+\]</div>
+<p>De igual manera, <span class="arithmatex">\((Z_2 Z_3)|\overline{\psi}\rangle = +1 |\overline{\psi}\rangle\)</span>. Ambos operadores tienen eigenvalor <span class="arithmatex">\(+1\)</span> para todo el subespacio codificado: ambos <em>estabilizan</em> al código.</p>
+<p>Supongamos ahora que ocurre un error <em>bit-flip</em> en el primer qubit, representado por el operador <span class="arithmatex">\(E = X_1 = X \otimes I \otimes I\)</span>. El estado corrompido es:</p>
+<div class="arithmatex">\[
+\begin{equation}
+|\psi_{\text{err}}\rangle = X_1 |\overline{\psi}\rangle = \alpha|100\rangle + \beta|011\rangle
+\end{equation}
+\]</div>
+<p>Si medimos el operador <span class="arithmatex">\(Z_1 Z_2\)</span> sobre este estado corrompido (utilizando un qubit ancilla para no tocar los datos directamente), obtenemos:</p>
+<div class="arithmatex">\[
+\begin{align}
+    (Z_1 Z_2) |\psi_{\text{err}}\rangle &amp;= \alpha (Z|1\rangle \otimes Z|0\rangle \otimes I|0\rangle) + \beta (Z|0\rangle \otimes Z|1\rangle \otimes I|1\rangle) \nonumber \\
+    &amp;= \alpha (-|100\rangle) + \beta (-|011\rangle) = -1 |\psi_{\text{err}}\rangle
+\end{align}
+\]</div>
+<p>El eigenvalor de <span class="arithmatex">\(Z_1 Z_2\)</span> ha cambiado de <span class="arithmatex">\(+1\)</span> a <span class="arithmatex">\(-1\)</span>, mientras que el eigenvalor de <span class="arithmatex">\(Z_2 Z_3\)</span> permanece en <span class="arithmatex">\(+1\)</span>. Este par de resultados <span class="arithmatex">\((-1, +1)\)</span> constituye el <strong>síndrome cuántico</strong>. Nos indica con certeza absoluta que el error ocurrió en el primer qubit y, lo más extraordinario, deja intacta la superposición original con sus amplitudes <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(\beta\)</span>. Bastará aplicar la compuerta <span class="arithmatex">\(X_1\)</span> para restaurar el estado <span class="arithmatex">\(|\overline{\psi}\rangle\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error ocurrido (<span class="arithmatex">\(E\)</span>)</th>
+<th style="text-align: center;">Eigenvalor de <span class="arithmatex">\(Z_1 Z_2\)</span></th>
+<th style="text-align: right;">Eigenvalor de <span class="arithmatex">\(Z_2 Z_3\)</span></th>
+<th style="text-align: right;">Acción de recuperación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sin error (<span class="arithmatex">\(I \otimes I \otimes I\)</span>)</td>
+<td style="text-align: center;"><span class="arithmatex">\(+1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(+1\)</span></td>
+<td style="text-align: right;">Ninguna (<span class="arithmatex">\(I\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Error en qubit 1 (<span class="arithmatex">\(X_1\)</span>)</td>
+<td style="text-align: center;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(+1\)</span></td>
+<td style="text-align: right;">Aplicar <span class="arithmatex">\(X_1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Error en qubit 2 (<span class="arithmatex">\(X_2\)</span>)</td>
+<td style="text-align: center;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: right;">Aplicar <span class="arithmatex">\(X_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Error en qubit 3 (<span class="arithmatex">\(X_3\)</span>)</td>
+<td style="text-align: center;"><span class="arithmatex">\(+1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: right;">Aplicar <span class="arithmatex">\(X_3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>En lugar de rastrear las amplitudes exponenciales <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(\beta\)</span> del vector de estado, podemos definir un código cuántico por el conjunto de operadores de Pauli que lo estabilizan (<span class="arithmatex">\(Z_1 Z_2\)</span> y <span class="arithmatex">\(Z_2 Z_3\)</span>) y diagnosticar los errores analizando si anticonmutan con dichos estabilizadores. En el Capítulo 2 formalizaremos esta idea construyendo el <strong>Grupo de Pauli</strong> <span class="arithmatex">\(\mathcal{P}_n\)</span> y los <strong>Subgrupos Estabilizadores</strong> <span class="arithmatex">\(S\)</span>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
