@@ -1,8 +1,8 @@
-En el capítulo anterior aprendimos que un solo qubit vive en un espacio vectorial complejo bidimensional $\mathcal{H} \cong \mathbb{C}^2$, y que un sistema de $n$ qubits se construye mediante el producto tensorial $\mathcal{H}^{\otimes n} \cong \mathbb{C}^{2^n}$. Si tenemos $n = 5$ qubits, como en el famoso código de cinco qubits de Laflamme et al. y Gottesman, un único vector de estado (*ket*) requiere escribir $2^5 = 32$ números complejos (llamados *probability amplitudes*). Si escalamos a $n = 50$ qubits, necesitaríamos $2^{50} \approx 1.12 \times 10^{15}$ amplitudes complejas para escribir un solo estado.
+Como hemos visto, un solo qubit vive en un espacio vectorial complejo bidimensional $\mathcal{H} \cong \mathbb{C}^2$, y que un sistema de $n$ qubits se construye mediante el producto tensorial $\mathcal{H}^{\otimes n} \cong \mathbb{C}^{2^n}$. Si tenemos $n = 5$ qubits, como en el famoso código de cinco qubits de Laflamme et al. y Gottesman, un único vector de estado (*ket*) requiere escribir $2^5 = 32$ números complejos (llamados *probability amplitudes*). Si escalamos a $n = 50$ qubits, necesitaríamos $2^{50} \approx 1.12 \times 10^{15}$ amplitudes complejas para escribir un solo estado.
 
 Intentar diseñar códigos de corrección de errores, rastrear cómo un error transforma un estado y verificar si la información sigue intacta manipulando vectores columna de tamaño $2^n$ es completamente inviable tanto a mano como en una computadora clásica.
 
-La genialidad de Daniel Gottesman [1] (y paralelamente de Calderbank, Rains, Shor y Sloane [2]) consistió en invertir la perspectiva: **en lugar de describir un estado cuántico enumerando sus coordenadas en el espacio de Hilbert, lo describimos mediante los operadores matriciales que lo dejan exactamente igual**.
+Lo que hicieron: Gottesman, Calderbank, Rains, Shor y Sloane consistió en invertir la perspectiva: **en lugar de describir un estado cuántico enumerando sus coordenadas en el espacio de Hilbert, lo describieron mediante los operadores matriciales que lo dejan exactamente igual**.
 
 Para entender esta idea con una analogía geométrica en $\mathbb{R}^3$, supongamos que queremos especificar el eje vertical $z$. Podríamos dar una lista de puntos que pertenecen a él, o podríamos decir: *"es el único conjunto de vectores en el espacio que permanece completamente inmóvil cuando aplicamos una rotación alrededor del eje $z$"*. En mecánica cuántica, decir que un operador $M$ deja invariante a un vector $|\psi\rangle$ significa que $|\psi\rangle$ es un *eigenvector* de $M$ con *eigenvalor* estrictamente igual a $+1$:
 
@@ -22,24 +22,26 @@ Para un solo qubit, partimos de las cuatro matrices fundamentales de $2 \times 2
 
 $$
 \begin{align}
-I = \begin{pmatrix} 
+I &= \begin{pmatrix} 
 1 & 0 \\ 
 0 & 1 
 \end{pmatrix} \qquad
 \sigma_x = \begin{pmatrix} 
 0 & 1 \\ 
 1 & 0 \end{pmatrix} \\
-\sigma_y = \begin{pmatrix}
+\sigma_y &= \begin{pmatrix}
 0 & -i \\
 i & 0 
-\end{pmatrix}, \qquad
+\end{pmatrix} \qquad
 \sigma_z = \begin{pmatrix}
 1 & 0 \\ 
 0 & -1 
 \end{pmatrix}
+\end{align}
 $$
 
 Para que un conjunto de matrices forme un **grupo** en el sentido estricto del álgebra abstracta, el conjunto debe ser cerrado bajo la multiplicación matricial: si multiplicas dos elementos cualesquiera del grupo, el resultado debe seguir perteneciendo al grupo. Como ya se demostró en el capítulo anterior:
+
 $$
 \begin{align}
     \sigma_x \sigma_z = \begin{pmatrix}
@@ -70,43 +72,57 @@ Por lo tanto, $\sigma_x \sigma_z = -i\sigma_y$, mientras que $\sigma_z \sigma_x 
 
 Debido a que al multiplicar las matrices de Pauli aparecen factores escalares de $-1$, $+i$ y $-i$, estamos obligados a incluir las cuatro fases $\{\pm 1, \pm i\}$ en la definición del grupo para garantizar la cerradura algebraica. Así, el *single-qubit Pauli group* $\mathcal{P}_1$ consta de $4 \times 4 = 16$ elementos:
 
-$$\mathcal{P}_1 = \{\pm I, \pm iI, \pm \sigma_x, \pm i \sigma_x, \pm \sigma_y, \pm i \sigma_y, \pm \sigma_z, \pm i \sigma_z\}.$$
+$$
+\mathcal{P}_1 = \{\pm I, \pm iI, \pm \sigma_x, \pm i \sigma_x, \pm \sigma_y, \pm i \sigma_y, \pm \sigma_z, \pm i \sigma_z\}
+$$
 
-### 2.2 Propiedades algebraicas de $\mathcal{P}_1$
+### Propiedades algebraicas de $\mathcal{P}_1$
 
-Todo operador $P \in \{I, X, Y, Z\}$ satisface las siguientes propiedades fundamentales que usaremos constantemente:
+Todo operador $P \in \{I, \sigma_x, \sigma_y, \sigma_z\}$ satisface las siguientes propiedades fundamentales que usaremos constantemente:
 
-1. **Son involuciones (su cuadrado es la identidad):**
-   $$I^2 = X^2 = Y^2 = Z^2 = I.$$
-   Físicamente, esto significa que si ocurre un error de volteo de bit ($X$) y nosotros volvemos a aplicar otra compuerta $X$ sobre el mismo qubit, el error se cancela ($X \cdot X = I$).
+1. **Son involuciones (su cuadrado es la identidad):** Físicamente, esto significa que si ocurre un error de volteo de bit ($\sigma_x$) y nosotros volvemos a aplicar otra compuerta $\sigma_x$ sobre el mismo qubit, el error se cancela: $\sigma_x \cdot \sigma_x = I$.
+   
+    $$
+    I^2 = \sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I
+    $$
 
-2. **Son matrices hermíticas ($P^\dagger = P$) y unitarias ($P^\dagger P = I$):** Al ser hermíticas, sus *eigenvalues* son siempre números reales. En concreto, para $X$, $Y$ y $Z$, sus *eigenvalues* son exclusivamente $+1$ y $-1$.
+2. **Son matrices hermíticas ($P^\dagger = P$) y unitarias ($P^\dagger P = I$):** Al ser hermíticas, sus eigenvalues son siempre números reales. En concreto, para $\sigma_x$, $\sigma_y$ y $\sigma_z$, sus eigenvalues son exclusivamente $+1$ y $-1$.
 
-3. **Anticonmutación por pares:** Dos matrices distintas de $\{X, Y, Z\}$ siempre **anticonmutan** (*anticommute*). Recordemos la diferencia precisa entre no conmutar y anticonmutar:
-   * Conmutar (*commute*): $AB = BA$, o equivalentemente $[A, B] = AB - BA = 0$.
-   * Anticonmutar (*anticommute*): $AB = -BA$, o equivalentemente $\{A, B\} = AB + BA = 0$.
+3. **Anticonmutación por pares:** Dos matrices distintas de $\{\sigma_x, \sigma_y, \sigma_z\}$ siempre **anticonmutan**. Recordemos la diferencia precisa entre no conmutar y anticonmutar:
 
-   Específicamente, para las matrices de Pauli se cumple:
-   $$XZ = -ZX, \qquad XY = -YX, \qquad YZ = -ZY.$$
-   Por supuesto, la matriz identidad $I$ conmuta con todas ellas ($IX = XI$, $IY = YI$, $IZ = ZI$).
+    * Conmutar: $AB = BA$, o equivalentemente $[A, B] = AB - BA = 0$.
 
-### 2.3 Extensión a $n$ qubits: El grupo $\mathcal{P}_n$
+    * Anticonmutar: $AB = -BA$, o equivalentemente $\{A, B\} = AB + BA = 0$
 
-Cuando tenemos un registro de $n$ qubits, el **grupo de Pauli de $n$ qubits** (*n-qubit Pauli group*), denotado como $\mathcal{P}_n$ (o $G_n$ en algunos textos como Nielsen & Chuang [3]), se define como el conjunto de todos los productos tensoriales (*tensor products*) de $n$ matrices elegidas de $\{I, X, Y, Z\}$, multiplicados por una fase global en $\{\pm 1, \pm i\}$:
+    Específicamente, para las matrices de Pauli se cumple:
 
-$$\mathcal{P}_n = \left\{ i^c (P_1 \otimes P_2 \otimes \dots \otimes P_n) \;\middle|\; P_j \in \{I, X, Y, Z\}, \; c \in \{0, 1, 2, 3\} \right\}.$$
+    $$
+    \sigma_x \sigma_z  = -\sigma_z \sigma_x , \qquad \sigma_x \sigma_y  = -\sigma_y \sigma_x , \qquad \sigma_y \sigma_z  = -\sigma_z \sigma_y
+    $$
+   
+   Por supuesto, la matriz identidad $I$ conmuta con todas ellas, $I\sigma_x  = \sigma_x I$, $I\sigma_y  = \sigma_y I$, $I\sigma_z  = \sigma_z I$.
+
+### Extensión a $n$ qubits: El grupo $\mathcal{P}_n$
+
+Cuando tenemos un registro de $n$ qubits, el **grupo de Pauli de $n$ qubits**, denotado como $\mathcal{P}_n$ (o $G_n$ en algunos textos como Nielsen & Chuang), se define como el conjunto de todos los productos tensoriales de $n$ matrices elegidas de $\{I,\sigma_x, \sigma_y, \sigma_z\}$, multiplicados por una fase global en $\{\pm 1, \pm i\}$:
+
+$$
+\mathcal{P}_n = \left\{ i^c (P_1 \otimes P_2 \otimes \dots \otimes P_n) \;\middle|\; P_j \in \{I, \sigma_x, \sigma_y, \sigma_z\}, \; c \in \{0, 1, 2, 3\} \right\}
+$$
 
 El número total de elementos en $\mathcal{P}_n$ es $4 \cdot 4^n = 4^{n+1}$.
 
 #### Notación compacta en la tesis de Gottesman
-Escribir el símbolo $\otimes$ entre cada operador resulta muy largo cuando $n$ es grande. Por ello, en la literatura de corrección de errores existen dos abreviaturas estándar que debes reconocer de inmediato:
-* **Cadena de caracteres:** Se omiten los signos $\otimes$. Por ejemplo, para $n = 5$, el operador $X \otimes Z \otimes Z \otimes X \otimes I$ se escribe simplemente como $XZZXI$.
-* **Notación con subíndices de posición:** Se escriben únicamente los operadores distintos de la identidad indicando el índice del qubit sobre el que actúan. Así, el mismo operador $X \otimes Z \otimes Z \otimes X \otimes I$ se escribe como $X_1 Z_2 Z_3 X_4$ (el quinto qubit lleva implícita la identidad $I_5$).
+Escribir el símbolo $\otimes$ entre cada operador resulta muy largo cuando $n$ es grande. Por ello, en la literatura de corrección de errores existen dos abreviaturas estándar que se deben de reconocer inmediatamente:
 
-#### Definición de Peso (*Weight of an Operator*)
-El **peso** (*weight*), denotado $\text{wt}(P)$, de un operador $P \in \mathcal{P}_n$ es el número de qubits en los que actúa de manera no trivial (es decir, el número de posiciones donde la matriz de Pauli es $X$, $Y$ o $Z$, excluyendo la identidad $I$). Por ejemplo, $\text{wt}(X_1 Z_2 Z_3 X_4 I_5) = 4$, mientras que $\text{wt}(I_1 I_2 Z_3 I_4 I_5) = 1$. Como veremos más adelante, el peso de un operador determina cuántos qubits físicos resultan afectados simultáneamente por un error.
+* **Cadena de caracteres:** Se omiten los signos $\otimes$. Por ejemplo, para $n = 5$, el operador $\sigma_x \otimes \sigma_z \otimes \sigma_z \otimes \sigma_x \otimes I$ se escribe simplemente como $\sigma_x \sigma_z \sigma_z \sigma_x I$.
 
-### 2.4 La dicotomía fundamental de $\mathcal{P}_n$: Conmutar o Anticonmutar
+* **Notación con subíndices de posición:** Se escriben únicamente los operadores distintos de la identidad indicando el índice del qubit sobre el que actúan. Así, el mismo operador $\sigma_x \otimes \sigma_z \otimes \sigma_z \otimes \sigma_x \otimes I$ se escribe como $\sigma_{x1} \sigma_{z2} \sigma_{z3} \sigma_{x4}$ (el quinto qubit lleva implícita la identidad $I_5$).
+
+#### Definición de Peso
+El **peso** (*weight*), denotado $\text{wt}(P)$, de un operador $P \in \mathcal{P}_n$ es el número de qubits en los que actúa de manera no trivial. Se podría decir que sería, el número de posiciones donde la matriz de Pauli es $\sigma_x, \sigma_y,$ o $\sigma_z$, excluyendo la identidad $I$. Por ejemplo, $\text{wt}(\sigma_{x1} \sigma_{z2} \sigma_{z3} \sigma_{x4} I_5) = 4$, mientras que $\text{wt}(I_1 I_2 \sigma{z}_3 I_4 I_5) = 1$. Como veremos más adelante, el peso de un operador determina cuántos qubits físicos resultan afectados simultáneamente por un error.
+
+### La dicotomía fundamental de $\mathcal{P}_n$
 
 Para multiplicar dos operadores en $\mathcal{P}_n$, aplicamos la regla fundamental del producto tensorial: **la multiplicación se realiza posición por posición (qubit por qubit)**. Si $A = A_1 \otimes A_2 \otimes \dots \otimes A_n$ y $B = B_1 \otimes B_2 \otimes \dots \otimes B_n$, entonces:
 
@@ -114,41 +130,52 @@ $$AB = (A_1 B_1) \otimes (A_2 B_2) \otimes \dots \otimes (A_n B_n).$$
 
 Esta propiedad tiene una consecuencia extraordinaria: **dos elementos cualesquiera $A, B \in \mathcal{P}_n$ o bien conmutan ($AB = BA$), o bien anticonmutan ($AB = -BA$).** No existe ningún caso intermedio.
 
-¿Cómo sabemos rápidamente a mano si dos operadores largos en $\mathcal{P}_n$ conmutan o anticonmutan? Contamos el número de posiciones (qubits) en las que ambos operadores tienen matrices de Pauli **distintas de la identidad y distintas entre sí** (por ejemplo, una $X$ arriba y una $Z$ abajo, o una $X$ arriba y una $Y$ abajo).
+¿Cómo sabemos rápidamente a mano si dos operadores largos en $\mathcal{P}_n$ conmutan o anticonmutan? Contamos el número de posiciones (qubits) en las que ambos operadores tienen matrices de Pauli **distintas de la identidad y distintas entre sí**. Por ejemplo, una $\sigma_x$ arriba y una $\sigma_z$ abajo, o una $\sigma_x$ arriba y una $\sigma_y$ abajo).
+
 * Cada posición donde los operadores individuales anticonmutan aporta un factor $(-1)$ al intercambiar el orden.
+
 * Si hay $m$ posiciones donde los operadores individuales anticonmutan, al intercambiar el orden completo de $A$ y $B$ acumulamos $(-1)^m$.
+
 * Si $m$ es **par** ($0, 2, 4, \dots$), entonces $(-1)^m = +1$, por lo que $A$ y $B$ **conmutan** ($AB = BA$).
+
 * Si $m$ es **impar** ($1, 3, 5, \dots$), entonces $(-1)^m = -1$, por lo que $A$ y $B$ **anticonmutan** ($AB = -BA$).
 
 #### Ejemplo operado paso a paso
-Determinemos si los operadores $M_1 = X \otimes Z \otimes Z \otimes X \otimes I$ y $M_2 = I \otimes X \otimes Z \otimes Z \otimes X$ conmutan o anticonmutan:
+Determinemos si los operadores $M_1 = \sigma_x \otimes \sigma_z \otimes \sigma_z \otimes \sigma_x \otimes I$ y $M_2 = I \otimes \sigma_x \otimes \sigma_z \otimes \sigma_z \otimes \sigma_x$ conmutan o anticonmutan:
 
-$$M_1 M_2 = (XI) \otimes (ZX) \otimes (ZZ) \otimes (XZ) \otimes (IX).$$
+$$M_1 M_2 = (\sigma_x I) \otimes (\sigma_z \sigma_x) \otimes (\sigma_z \sigma_z) \otimes (\sigma_x \sigma_z) \otimes (I \sigma_x).$$
 
 Analizamos cada uno de los cinco qubits al invertir el orden de multiplicación:
-1. Qubit 1: $XI = IX$ (conmutan, factor $+1$).
-2. Qubit 2: $ZX = -XZ$ (anticonmutan, factor $-1$).
-3. Qubit 3: $ZZ = ZZ$ (son iguales, conmutan, factor $+1$).
-4. Qubit 4: $XZ = -ZX$ (anticonmutan, factor $-1$).
-5. Qubit 5: $IX = XI$ (conmutan, factor $+1$).
+
+1. Qubit 1: $\sigma_x I = I \sigma_x$ (conmutan, factor $+1$).
+
+2. Qubit 2: $\sigma_z \sigma_x = -\sigma_x \sigma_z$ (anticonmutan, factor $-1$).
+
+3. Qubit 3: $\sigma_z \sigma_z  = \sigma_z \sigma_z$ (son iguales, conmutan, factor $+1$).
+
+4. Qubit 4: $\sigma_x \sigma_z = - \sigma_z \sigma_x$ (anticonmutan, factor $-1$).
+
+5. Qubit 5: $I\sigma_x  = \sigma_xI$ (conmutan, factor $+1$).
 
 Multiplicando todos los factores obtenidos: $(+1) \cdot (-1) \cdot (+1) \cdot (-1) \cdot (+1) = (-1)^2 = +1$. Como hubo exactamente $m = 2$ posiciones anticonmutativas (qubits 2 y 4), los dos signos negativos se cancelan y concluimos que $M_1 M_2 = M_2 M_1$. Es decir, $M_1$ y $M_2$ **conmutan**.
 
 ---
 
-## 3. El Subgrupo Estabilizador ($\mathcal{S}$) y el Espacio del Código ($V_{\mathcal{S}}$)
+## El Subgrupo Estabilizador ($\mathcal{S}$) y el Espacio del Código ($V_{\mathcal{S}}$)
 
 Ahora estamos en condiciones de enunciar la definición central del Capítulo 2 de Gottesman [1].
 
-### 3.1 Definición formal
+### Definición formal
 
-Sea $\mathcal{S}$ un subgrupo del grupo de Pauli de $n$ qubits ($\mathcal{S} \subset \mathcal{P}_n$). Definimos el **espacio del código** (*code space*), denotado como $V_{\mathcal{S}}$ (o $T$ en la notación original de Gottesman), como el conjunto de todos los vectores de estado $|\psi\rangle \in \mathcal{H}^{\otimes n}$ que son fijados (estabilizados) por **cada uno** de los elementos de $\mathcal{S}$:
+!!! note "Defición"
+
+    Sea $\mathcal{S}$ un subgrupo del grupo de Pauli de $n$ qubits $\mathcal{P}_n$, es decir, $\mathcal{S} \subset \mathcal{P}_n$. Definimos el **espacio del código** (*code space*), denotado como $V_{\mathcal{S}}$ (o $T$ en la notación original de Gottesman), como el conjunto de todos los vectores de estado $|\psi\rangle \in \mathcal{H}^{\otimes n}$ que son fijados (estabilizados) por **cada uno** de los elementos de $\mathcal{S}$:
 
 $$V_{\mathcal{S}} = \left\{ |\psi\rangle \in \mathcal{H}^{\otimes n} \;\middle|\; M|\psi\rangle = |\psi\rangle \quad \forall M \in \mathcal{S} \right\}.$$
 
 Al subgrupo $\mathcal{S}$ se le denomina el **estabilizador** (*stabilizer}) del código, y a cualquier vector $|\psi\rangle \in V_{\mathcal{S}}$ se le llama una **palabra de código** (*codeword*).
 
-### 3.2 Las dos condiciones algebraicas inviolables sobre $\mathcal{S}$
+### Las dos condiciones algebraicas inviolables sobre $\mathcal{S}$
 
 Para que el espacio del código $V_{\mathcal{S}}$ sea no trivial (es decir, para que contenga al menos un estado cuántico válido distinto del vector nulo cero), el subgrupo $\mathcal{S}$ **debe satisfacer estrictamente dos condiciones**:
 
@@ -170,12 +197,12 @@ Igualando el lado derecho de ambas expresiones, obtenemos:
 
 $$|\psi\rangle = -|\psi\rangle \implies 2|\psi\rangle = 0 \implies |\psi\rangle = 0.$$
 
-> **¡Cuidado con una confusión muy frecuente!** El símbolo $0$ a la derecha de $|\psi\rangle = 0$ **no** representa el estado base $|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, sino el **vector nulo** $\begin{pmatrix} 0 \\ \vdots \\ 0 \end{pmatrix}$ cuya norma es cero. Un vector nulo no es un estado cuántico físico válido (ya que la probabilidad total $\langle \psi | \psi \rangle$ debe ser igual a $1$). Por tanto, si $-I \in \mathcal{S}$, el espacio del código colapsa al vector cero: $V_{\mathcal{S}} = \{0\}$, dejando el código completamente vacío.
+> Ahora, el símbolo $0$ a la derecha de $|\psi\rangle = 0$ **no** representa el **vector nulo** cuya norma es cero. Un vector nulo no es un estado cuántico físico válido, ya que la probabilidad total $\langle \psi | \psi \rangle$ debe ser igual a $1$. Por lo tanto, si $-I \in \mathcal{S}$, el espacio del código colapsa al vector cero: $V_{\mathcal{S}} = \{0\}$, dejando el código completamente vacío.
 
-*Corolario inmediato:* Ningún elemento $M \in \mathcal{S}$ puede tener fase $\pm i$ (pues si $iP \in \mathcal{S}$, como $\mathcal{S}$ es un grupo cerrado bajo multiplicación, $(iP)^2 = i^2 P^2 = (-1)I = -I \in \mathcal{S}$, lo cual está prohibido). Además, ningún elemento $M \in \mathcal{S}$ puede ser de la forma $-P$ con $P^2 = I$ distinto de $-I$ sin violar la estructura, y todo $M \in \mathcal{S}$ debe ser hermítico y cumplir $M^2 = I$.
+Ningún elemento $M \in \mathcal{S}$ puede tener fase $\pm i$, pues si $iP \in \mathcal{S}$, como $\mathcal{S}$ es un grupo cerrado bajo multiplicación, $(iP)^2 = i^2 P^2 = (-1)I = -I \in \mathcal{S}$, lo cual está prohibido. Además, ningún elemento $M \in \mathcal{S}$ puede ser de la forma $-P$ con $P^2 = I$ distinto de $-I$ sin violar la estructura, y todo $M \in \mathcal{S}$ debe ser hermítico y cumplir $M^2 = I$.
 
 #### Demostración de la Condición 2 ($\mathcal{S}$ debe ser abeliano)
-En álgebra abstracta, un grupo recibe el nombre de **abeliano** (*Abelian group*) si su operación es conmutativa, es decir, si $AB = BA$ para cualesquiera dos elementos $A, B$ del grupo. (No debe confundirse con números primos ni con grupos cíclicos).
+En álgebra abstracta, un grupo recibe el nombre de **abeliano** si su operación es conmutativa, es decir, si $AB = BA$ para cualesquiera dos elementos $A, B$ del grupo.
 
 Supongamos que $\mathcal{S}$ no fuera abeliano. Como todos los elementos de $\mathcal{P}_n$ o bien conmutan o bien anticonmutan, existirían al menos dos operadores $M_1, M_2 \in \mathcal{S}$ que anticonmutan: $M_1 M_2 = -M_2 M_1$.
 Si $|\psi\rangle \in V_{\mathcal{S}}$, entonces $M_1|\psi\rangle = |\psi\rangle$ y $M_2|\psi\rangle = |\psi\rangle$. Evaluemos ahora $M_1 M_2 |\psi\rangle$ de dos formas:
@@ -185,7 +212,7 @@ $$M_1 M_2 |\psi\rangle = -M_2(M_1|\psi\rangle) = -M_2(|\psi\rangle) = -|\psi\ran
 
 Nuevamente llegamos a la contradicción $|\psi\rangle = -|\psi\rangle \implies |\psi\rangle = 0$. Desde el punto de vista de la mecánica cuántica, dos operadores hermíticos que conmutan son **simultáneamente diagonalizables**, lo que garantiza que comparten una base común de *eigenvectors* y que podemos medirlos simultáneamente sin que una medición destruya el resultado de la otra.
 
-### 3.3 Generadores del Estabilizador y Dimensión del Espacio del Código
+### Generadores del Estabilizador y Dimensión del Espacio del Código
 
 Un subgrupo $\mathcal{S}$ puede contener muchos elementos, pero no necesitamos listarlos todos. Un conjunto de operadores $\{g_1, g_2, \dots, g_r\} \subset \mathcal{S}$ se llama un conjunto de **generadores** (*generators}) de $\mathcal{S}$, y escribimos $\mathcal{S} = \langle g_1, g_2, \dots, g_r \rangle$, si todo elemento $M \in \mathcal{S}$ puede expresarse como un producto de estos generadores.
 
@@ -193,9 +220,13 @@ Decimos que los generadores son **independientes** si al eliminar cualquiera de 
 
 #### ¿Cuántos qubits lógicos codifica el código?
 Esta es una de las fórmulas más importantes de toda la tesis de Gottesman [1]. Supongamos que tenemos $n$ qubits físicos, por lo que el espacio de Hilbert completo tiene dimensión $2^n$.
+
 * Cada generador independiente $g_i$ es un operador de Pauli (distinto de $\pm I$) cuyos *eigenvalues* son $+1$ y $-1$, cada uno con multiplicidad exactamente la mitad del espacio.
+
 * Al imponer la condición $g_1|\psi\rangle = |\psi\rangle$, restringimos los estados válidos al *eigenspace* de $+1$ de $g_1$, reduciendo la dimensión del espacio a la mitad: $\frac{2^n}{2} = 2^{n-1}$.
+
 * Al imponer el segundo generador independiente $g_2|\psi\rangle = |\psi\rangle$, cortamos nuevamente la dimensión a la mitad: $2^{n-2}$.
+
 * Después de imponer $r$ generadores independientes, la dimensión del espacio del código $V_{\mathcal{S}}$ es exactamente:
   $$\dim(V_{\mathcal{S}}) = 2^{n - r}.$$
 
@@ -207,50 +238,73 @@ $$2^{n - r} = 2^k \implies r = n - k.$$
 
 ---
 
-## 4. Ejemplo Completo a Mano: El Código de Repetición de 3 Qubits
+## Ejemplo Completo a Mano: El Código de Repetición de 3 Qubits
 
 Para fijar todas las definiciones anteriores, analicemos el código estabilizador más sencillo posible: el código que protege $k = 1$ qubit lógico frente a errores de volteo de bit ($X$) utilizando $n = 3$ qubits físicos.
 
 Como $n = 3$ y $k = 1$, necesitamos $r = n - k = 3 - 1 = 2$ generadores independientes. Elegimos:
 
-$$g_1 = Z_1 Z_2 = Z \otimes Z \otimes I, \qquad g_2 = Z_2 Z_3 = I \otimes Z \otimes Z.$$
+$$
+g_1 = Z_1 Z_2 = Z \otimes Z \otimes I, \qquad g_2 = Z_2 Z_3 = I \otimes Z \otimes Z
+$$
 
 Verifiquemos primero que definen un estabilizador válido:
+
 1. **¿Conmutan $g_1$ y $g_2$?** En el qubit 1 tenemos $Z$ e $I$ (conmutan); en el qubit 2 tenemos $Z$ y $Z$ (son iguales, conmutan); en el qubit 3 tenemos $I$ y $Z$ (conmutan). Por tanto, $g_1 g_2 = g_2 g_1$.
+
 2. **¿Son independientes y no generan $-I$?** El producto $g_1 g_2 = (Z \otimes Z \otimes I)(I \otimes Z \otimes Z) = Z \otimes I \otimes Z = Z_1 Z_3$ es un operador nuevo. El grupo completo es $\mathcal{S} = \{I, Z_1 Z_2, Z_2 Z_3, Z_1 Z_3\}$, que tiene $2^2 = 4$ elementos y claramente $-I \notin \mathcal{S}$.
 
 Ahora encontremos explícitamente qué vectores base de los $2^3 = 8$ estados posibles $\{|000\rangle, |001\rangle, \dots, |111\rangle\}$ pertenecen al espacio del código $V_{\mathcal{S}}$. Recordemos que $Z|0\rangle = +|0\rangle$ y $Z|1\rangle = -|1\rangle$.
 
 Evaluemos $g_1 = Z_1 Z_2$ y $g_2 = Z_2 Z_3$ sobre los candidatos:
+
 * **Para $|000\rangle$:**
-  $$g_1|000\rangle = (Z|0\rangle) \otimes (Z|0\rangle) \otimes (I|0\rangle) = (+|0\rangle) \otimes (+|0\rangle) \otimes |0\rangle = +|000\rangle,$$
-  $$g_2|000\rangle = (I|0\rangle) \otimes (Z|0\rangle) \otimes (Z|0\rangle) = |0\rangle \otimes (+|0\rangle) \otimes (+|0\rangle) = +|000\rangle.$$
-  Ambos generadores dan $+1$. Así que $|000\rangle \in V_{\mathcal{S}}$.
+
+$$
+\begin{align*}
+    g_1|000\rangle &= (Z|0\rangle) \otimes (Z|0\rangle) \otimes (I|0\rangle) = (+|0\rangle) \otimes (+|0\rangle) \otimes |0\rangle = +|000\rangle\\
+    g_2|000\rangle &= (I|0\rangle) \otimes (Z|0\rangle) \otimes (Z|0\rangle) = |0\rangle \otimes (+|0\rangle) \otimes (+|0\rangle) = +|000\rangle
+\end{align*}
+$$
+
+Ambos generadores dan $+1$. Así que $|000\rangle \in V_{\mathcal{S}}$.
 
 * **Para $|111\rangle$:**
-  $$g_1|111\rangle = (Z|1\rangle) \otimes (Z|1\rangle) \otimes (I|1\rangle) = (-|1\rangle) \otimes (-|1\rangle) \otimes |1\rangle = (-1)^2 |111\rangle = +|111\rangle,$$
-  $$g_2|111\rangle = (I|1\rangle) \otimes (Z|1\rangle) \otimes (Z|1\rangle) = |1\rangle \otimes (-|1\rangle) \otimes (-|1\rangle) = (-1)^2 |111\rangle = +|111\rangle.$$
-  Ambos generadores dan $+1$. Así que $|111\rangle \in V_{\mathcal{S}}$.
+
+$$
+\begin{align*}
+g_1|111\rangle &= (Z|1\rangle) \otimes (Z|1\rangle) \otimes (I|1\rangle) = (-|1\rangle) \otimes (-|1\rangle) \otimes |1\rangle = (-1)^2 |111\rangle = +|111\rangle\\
+ g_2|111\rangle &= (I|1\rangle) \otimes (Z|1\rangle) \otimes (Z|1\rangle) = |1\rangle \otimes (-|1\rangle) \otimes (-|1\rangle) = (-1)^2 |111\rangle = +|111\rangle
+\end{align*}
+$$
+ 
+ Ambos generadores dan $+1$. Así que $|111\rangle \in V_{\mathcal{S}}$.
 
 * **Para cualquier otro estado base, como $|100\rangle$:**
-  $$g_1|100\rangle = (Z|1\rangle) \otimes (Z|0\rangle) \otimes (I|0\rangle) = (-|1\rangle) \otimes |0\rangle \otimes |0\rangle = -|100\rangle \neq +|100\rangle.$$
-  Por lo tanto, $|100\rangle \notin V_{\mathcal{S}}$ (y lo mismo ocurre con $|010\rangle, |001\rangle, |110\rangle, |101\rangle, |011\rangle$).
 
-Como la combinación lineal de dos *eigenvectors* con el mismo *eigenvalue* $+1$ sigue teniendo *eigenvalue* $+1$, cualquier estado lógico codificado $|\psi\rangle \in V_{\mathcal{S}}$ tiene la forma:
+$$
+g_1|100\rangle = (Z|1\rangle) \otimes (Z|0\rangle) \otimes (I|0\rangle) = (-|1\rangle) \otimes |0\rangle \otimes |0\rangle = -|100\rangle \neq +|100\rangle
+$$
 
-$$|\psi\rangle = \alpha |\overline{0}\rangle + \beta |\overline{1}\rangle = \alpha |000\rangle + \beta |111\rangle,$$
+Por lo tanto, $|100\rangle \notin V_{\mathcal{S}}$ y lo mismo ocurre con $|010\rangle, |001\rangle, |110\rangle, |101\rangle, |011\rangle$.
+
+Como la combinación lineal de dos eigenvectors con el mismo eigenvalue $+1$ sigue teniendo eigenvalue $+1$, cualquier estado lógico codificado $|\psi\rangle \in V_{\mathcal{S}}$ tiene la forma:
+
+$$
+|\psi\rangle = \alpha |\overline{0}\rangle + \beta |\overline{1}\rangle = \alpha |000\rangle + \beta |111\rangle
+$$
 
 donde $|\overline{0}\rangle = |000\rangle$ y $|\overline{1}\rangle = |111\rangle$ son los estados base lógicos (*logical basis states*), y $\alpha, \beta \in \mathbb{C}$ cumplen $|\alpha|^2 + |\beta|^2 = 1$.
 
 ---
 
-## 5. Cómo se Detectan los Errores: El Síndrome de Error (*Error Syndrome*)
+## Cómo se Detectan los Errores: El Síndrome de Error (*Error Syndrome*)
 
 Supongamos que hemos codificado nuestro qubit lógico en una superposición $|\psi\rangle = \alpha|000\rangle + \beta|111\rangle \in V_{\mathcal{S}}$. Recuerda una regla sagrada de la mecánica cuántica: **no podemos medir directamente los qubits de datos para comparar si son iguales**, porque medirlos colapsaría la superposición hacia $|000\rangle$ o hacia $|111\rangle$, destruyendo irremediablemente las amplitudes $\alpha$ y $\beta$.
 
 En su lugar, medimos los observables correspondientes a los generadores del estabilizador $g_1, g_2, \dots, g_{n-k}$ (utilizando qubits auxiliares llamados *ancilla qubits*).
 
-### 5.1 El mecanismo algebraico de la detección
+### El mecanismo algebraico de la detección
 
 Supongamos que un error representado por un operador de Pauli $E \in \mathcal{P}_n$ ocurre sobre nuestro estado codificado $|\psi\rangle \in V_{\mathcal{S}}$, transformándolo en el estado corrupto:
 
@@ -270,7 +324,7 @@ $$|\psi_{\text{err}}\rangle = E|\psi\rangle.$$
 
 La lista ordenada de los $n - k$ resultados de medición $(\lambda_1, \lambda_2, \dots, \lambda_{n-k})$, donde cada $\lambda_i \in \{+1, -1\}$ (o equivalentemente un vector binario $\vec{s} \in \mathbb{F}_2^{n-k}$), se denomina el **síndrome de error** (*error syndrome*) asociado al error $E$.
 
-### 5.2 Tabla de síndromes en el código de 3 qubits
+### Tabla de síndromes en el código de 3 qubits
 
 Apliquemos este mecanismo a nuestro código de 3 qubits con $g_1 = Z_1 Z_2$ y $g_2 = Z_2 Z_3$ frente a errores de volteo de bit de peso $1$:
 
@@ -300,11 +354,11 @@ Como cada síndrome en la tabla es único, el decodificador clásico lee el sín
 
 ---
 
-## 6. Operadores Lógicos, el Normalizador $N(\mathcal{S})$ y la Degeneración
+## Operadores Lógicos, el Normalizador $N(\mathcal{S})$ y la Degeneración
 
 En la segunda mitad del Capítulo 2, Gottesman [1] responde a una pregunta profunda: *¿Cómo podemos realizar cálculos sobre la información codificada sin sacarla del espacio protegido $V_{\mathcal{S}}$, y qué errores son imposibles de detectar?*
 
-### 6.1 El Normalizador $N(\mathcal{S})$ y los Operadores Lógicos (*Logical Operators*)
+### El Normalizador $N(\mathcal{S})$ y los Operadores Lógicos (*Logical Operators*)
 
 Supongamos que tenemos un operador $L \in \mathcal{P}_n$ que **conmuta con todos los elementos del estabilizador $\mathcal{S}$**. Al conjunto de todos los elementos de $\mathcal{P}_n$ que conmutan con cada elemento de $\mathcal{S}$ se le denomina en teoría de grupos el **centralizador** $C(\mathcal{S})$ de $\mathcal{S}$ en $\mathcal{P}_n$. Como en el grupo de Pauli conmutar y normalizar son equivalentes cuando $-I \notin \mathcal{S}$ (es decir, $L M L^\dagger = M$ para todo $M \in \mathcal{S}$), Gottesman lo denomina el **normalizador** (*normalizer*) de $\mathcal{S}$ en $\mathcal{P}_n$, denotado $N(\mathcal{S})$:
 
@@ -334,7 +388,7 @@ Recordemos $\mathcal{S} = \langle Z_1 Z_2, Z_2 Z_3 \rangle$, donde $|\overline{0
   \overline{Z}|\overline{1}\rangle = Z_1|111\rangle = -|111\rangle = -|\overline{1}\rangle.$$
   Observa además que $\overline{X}\overline{Z} = (X_1 X_2 X_3)(Z_1) = -Z_1(X_1 X_2 X_3) = -\overline{Z}\overline{X}$, reproduciendo exactamente el álgebra de un qubit lógico.
 
-### 6.2 Distancia del Código ($d$) y Parámetros $\llbracket n, k, d \rrbracket$
+### Distancia del Código ($d$) y Parámetros $\llbracket n, k, d \rrbracket$
 
 Si un error físico $E$ que ocurre en el hardware coincide con un operador lógico no trivial $E \in N(\mathcal{S}) \setminus \mathcal{S}$, entonces $E$ conmutará con todos los generadores del estabilizador (dando un síndrome de "todo bien", $+1$), pero habrá corrompido silenciosamente el dato lógico (por ejemplo, cambiando $|\overline{0}\rangle$ por $|\overline{1}\rangle$).
 
@@ -348,7 +402,7 @@ $$t = \left\lfloor \frac{d - 1}{2} \right\rfloor.$$
 
 En nuestro ejemplo de 3 qubits, $\overline{Z} = Z_1$ tiene peso $1$ y pertenece a $N(\mathcal{S}) \setminus \mathcal{S}$, por lo que su distancia general es $d = 1$ (ya que no protege contra errores de fase $Z$, aunque frente a errores puramente $X$ su distancia de bit-flip es $3$).
 
-### 6.3 Degeneración (*Degeneracy*): Un fenómeno puramente cuántico
+### Degeneración (*Degeneracy*): Un fenómeno puramente cuántico
 
 En la teoría clásica de códigos lineales, dos errores distintos $E_1 \neq E_2$ de peso bajo siempre producen síndromes distintos; si produjeran el mismo síndrome, el decodificador no sabría cuál corregir y fallaría. En la corrección de errores cuánticos aparece un fenómeno fascinante sin análogo clásico llamado **degeneración** (*degeneracy*).
 
@@ -369,26 +423,28 @@ El estado lógico queda perfectamente restaurado. Un código estabilizador se ll
 
 ---
 
-## 7. La Representación Simpléctica Binaria (El Puente hacia $\mathbb{F}_2$)
+## La Representación Simpléctica Binaria (El Puente hacia $\mathbb{F}_2$)
 
 En la sección final del Capítulo 2, Gottesman [1] (siguiendo a Calderbank et al. [2]) introduce una herramienta computacional indispensable: cómo traducir los operadores matriciales de $\mathcal{P}_n$ a simples vectores binarios sobre el cuerpo finito $\mathbb{F}_2 = \{0, 1\}$.
 
 Si ignoramos las fases globales $\{\pm 1, \pm i\}$, cada matriz de Pauli de un solo qubit puede representarse mediante un par de bits $(x \mid z) \in \mathbb{F}_2^2$ según la correspondencia:
 
 $$I \longleftrightarrow (0 \mid 0), \qquad
-X \longleftrightarrow (1 \mid 0), \qquad
-Z \longleftrightarrow (0 \mid 1), \qquad
-Y = iXZ \longleftrightarrow (1 \mid 1).$$
+\sigma_x \longleftrightarrow (1 \mid 0), \qquad
+\sigma_z \longleftrightarrow (0 \mid 1), \qquad
+\sigma_y = i\sigma_x \sigma_z \longleftrightarrow (1 \mid 1).$$
 
-Para un operador de $n$ qubits $P \in \mathcal{P}_n$, concatenamos los $n$ bits correspondientes a la parte $X$ a la izquierda y los $n$ bits correspondientes a la parte $Z$ a la derecha, formando un vector fila binario de longitud $2n$:
+Para un operador de $n$ qubits $P \in \mathcal{P}_n$, concatenamos los $n$ bits correspondientes a la parte $\sigma_x$ a la izquierda y los $n$ bits correspondientes a la parte $\sigma_z$ a la derecha, formando un vector fila binario de longitud $2n$:
 
 $$v(P) = (x_1, x_2, \dots, x_n \mid z_1, z_2, \dots, z_n) \in \mathbb{F}_2^{2n}.$$
 
-### 7.1 La matriz de paridad simpléctica (*Check Matrix*)
+### La matriz de paridad simpléctica (*Check Matrix*)
 
 Bajo este mapeo:
+
 * La **multiplicación de dos operadores** de Pauli $P$ y $Q$ (módulo fases) se convierte en la **suma bit a bit módulo 2 (XOR)** de sus vectores binarios:
   $$v(PQ) = v(P) \oplus v(Q).$$
+
 * La **condición de conmutación** entre $P$ y $Q$ se expresa mediante el **producto interno simpléctico** (*symplectic inner product*). Si $v(P) = (x \mid z)$ y $v(Q) = (x' \mid z')$, entonces $P$ y $Q$ conmutan si y solo si:
   $$x \cdot z' \oplus z \cdot x' = \sum_{j=1}^{n} (x_j z'_j + z_j x'_j) \equiv 0 \pmod 2.$$
 
