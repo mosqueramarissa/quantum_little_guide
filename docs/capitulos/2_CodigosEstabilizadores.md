@@ -169,7 +169,7 @@ Ahora estamos en condiciones de enunciar la definición central del Capítulo 2 
 
 !!! note "Defición"
 
-    Sea $\mathcal{S}$ un subgrupo del grupo de Pauli de $n$ qubits $\mathcal{P}_n$, es decir, $\mathcal{S} \subset \mathcal{P}_n$. Definimos el **espacio del código** (*code space*), denotado como $V_{\mathcal{S}}$ (o $T$ en la notación original de Gottesman), como el conjunto de todos los vectores de estado $|\psi\rangle \in \mathcal{H}^{\otimes n}$ que son fijados (estabilizados) por **cada uno** de los elementos de $\mathcal{S}$:
+    Sea $\mathcal{S}$ un subgrupo del grupo de Pauli de $n$ qubits $\mathcal{P}_n$, es decir, $\mathcal{S} \subset \mathcal{P}_n$. Definimos el **espacio del código**, denotado como $V_{\mathcal{S}}$ (o $T$ en la notación original de Gottesman), como el conjunto de todos los vectores de estado $|\psi\rangle \in \mathcal{H}^{\otimes n}$ que son fijados (estabilizados) por **cada uno** de los elementos de $\mathcal{S}$:
 
 $$V_{\mathcal{S}} = \left\{ |\psi\rangle \in \mathcal{H}^{\otimes n} \;\middle|\; M|\psi\rangle = |\psi\rangle \quad \forall M \in \mathcal{S} \right\}.$$
 
