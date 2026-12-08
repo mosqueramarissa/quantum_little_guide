@@ -1,0 +1,35 @@
+\documentclass[tikz, border=4pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, scale=0.65]
+  % Ejes con flechas
+  \draw[->] (-5.5,0) -- (11.2,0) node[below right] {$x$};
+  \draw[->] (0,-4.5) -- (0,10.2) node[below right] {$y$};
+
+  % Marcas (ticks) en los ejes
+  \foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10} {
+    \draw (\x,0.14) -- (\x,-0.14);
+  }
+  \foreach \y in {-4,-3,-2,-1,1,2,3,4,5,6,7,8,9} {
+    \draw (0.14,\y) -- (-0.14,\y);
+  }
+
+  % Coordenadas del punto (aprox. x = 5.75, y = 7.65)
+  \def\zx{5.75}
+  \def\zy{7.65}
+
+  % Segmento radial r y proyección vertical punteada
+  \draw[thick] (0,0) -- (\zx,\zy) node[midway, above left] {$r$};
+  \draw[dashed, thick] (\zx,0) -- (\zx,\zy) node[midway, right=4pt] {$r \sin \theta$};
+
+  % Arco del ángulo theta
+  \draw (2.6,0) arc (0:53.07:2.6);
+  \node at (2.8,1.35) {$\theta$};
+
+  % Etiqueta del punto y de la proyección horizontal
+  \node[above right] at (\zx,\zy) {$x + i\,y$};
+  \node[below=4pt] at (\zx/2, 0) {$r \cos \theta$};
+\end{tikzpicture}
+\end{document}

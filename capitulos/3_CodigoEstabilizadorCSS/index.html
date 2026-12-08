@@ -1,0 +1,2134 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../2_CodigosEstabilizadores/">
+      
+      
+        <link rel="next" href="../4_FundamentosCorreccionErrores/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>3. Códigos clásicos y álgebra lineal binaria - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fundamentos-de-la-correccion-de-errores-cuanticos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Códigos clásicos y álgebra lineal binaria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#de-los-operadores-a-los-vectores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De los Operadores a los Vectores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De los Operadores a los Vectores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#es-siempre-ley-que-overline0rangle-propto-sum_m-in-mathcals-m-00dots-0rangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Es siempre ley que \(|\overline{0}\rangle \propto \sum_{M \in \mathcal{S}} M |00\dots 0\rangle\)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estudio-detallado-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estudio Detallado: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estudio Detallado: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabla-de-generadores-y-operadores-logicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla de Generadores y Operadores Lógicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tabla de Generadores y Operadores Lógicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-de-conmutatividad-y-peso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificación de Conmutatividad y Peso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculo-explicito-a-mano-de-overline0rangle-y-overline1rangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo Explícito a Mano de \(|\overline{0}\rangle\) y \(|\overline{1}\rangle\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigos-css-calderbank-shor-steane-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos CSS (Calderbank-Shor-Steane Codes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Códigos CSS (Calderbank-Shor-Steane Codes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-idea-central-desacoplar-errores-sigma_x-y-errores-sigma_z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Idea Central: Desacoplar Errores \(\sigma_x\) y Errores \(\sigma_z\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repaso-rapido-de-codigos-clasicos-y-el-codigo-dual-cperp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repaso Rápido de Códigos Clásicos y el Código Dual (\(C^\perp\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construccion-formal-y-condicion-de-conmutatividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción Formal y Condición de Conmutatividad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Construcción Formal y Condición de Conmutatividad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-condicion-clasica-garantiza-que-los-generadores-sigma_x-y-sigma_z-conmuten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué condición clásica garantiza que los generadores \(\sigma_x\) y \(\sigma_z\) conmuten?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-llbracket-n-k-d-rrbracket-de-un-codigo-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros \(\llbracket n, k, d \rrbracket\) de un Código CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forma-explicita-de-los-estados-base-logicos-en-codigos-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forma Explícita de los Estados Base Lógicos en Códigos CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplo-completo-el-codigo-de-steane-llbracket-7-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo Completo: El Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplo Completo: El Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#construccion-a-partir-del-codigo-clasico-de-hamming-7-4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción a partir del Código Clásico de Hamming \([7, 4, 3]\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-6-generadores-del-codigo-de-steane-y-sus-estados-logicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 6 Generadores del Código de Steane y sus Estados Lógicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#otras-construcciones-clave-y-cotas-fundamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otras Construcciones Clave y Cotas Fundamentales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Otras Construcciones Clave y Cotas Fundamentales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-codigo-de-shor-de-9-qubits-llbracket-9-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Código de Shor de 9 Qubits \(\llbracket 9, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forma-estandar-de-un-codigo-estabilizador-standard-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forma Estándar de un Código Estabilizador (Standard Form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-cota-cuantica-de-hamming-quantum-hamming-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Cota Cuántica de Hamming (Quantum Hamming Bound)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_FundamentosCorreccionErrores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_FaultTolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_topologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7_surfacecodes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Códigos de Superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#de-los-operadores-a-los-vectores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De los Operadores a los Vectores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="De los Operadores a los Vectores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#es-siempre-ley-que-overline0rangle-propto-sum_m-in-mathcals-m-00dots-0rangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Es siempre ley que \(|\overline{0}\rangle \propto \sum_{M \in \mathcal{S}} M |00\dots 0\rangle\)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estudio-detallado-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estudio Detallado: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estudio Detallado: El Código de Cinco Qubits \(\llbracket 5, 1, 3 \rrbracket\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabla-de-generadores-y-operadores-logicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla de Generadores y Operadores Lógicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tabla de Generadores y Operadores Lógicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verificacion-de-conmutatividad-y-peso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificación de Conmutatividad y Peso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calculo-explicito-a-mano-de-overline0rangle-y-overline1rangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cálculo Explícito a Mano de \(|\overline{0}\rangle\) y \(|\overline{1}\rangle\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigos-css-calderbank-shor-steane-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Códigos CSS (Calderbank-Shor-Steane Codes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Códigos CSS (Calderbank-Shor-Steane Codes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-idea-central-desacoplar-errores-sigma_x-y-errores-sigma_z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Idea Central: Desacoplar Errores \(\sigma_x\) y Errores \(\sigma_z\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repaso-rapido-de-codigos-clasicos-y-el-codigo-dual-cperp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repaso Rápido de Códigos Clásicos y el Código Dual (\(C^\perp\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construccion-formal-y-condicion-de-conmutatividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción Formal y Condición de Conmutatividad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Construcción Formal y Condición de Conmutatividad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-condicion-clasica-garantiza-que-los-generadores-sigma_x-y-sigma_z-conmuten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué condición clásica garantiza que los generadores \(\sigma_x\) y \(\sigma_z\) conmuten?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-llbracket-n-k-d-rrbracket-de-un-codigo-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros \(\llbracket n, k, d \rrbracket\) de un Código CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forma-explicita-de-los-estados-base-logicos-en-codigos-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forma Explícita de los Estados Base Lógicos en Códigos CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplo-completo-el-codigo-de-steane-llbracket-7-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo Completo: El Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplo Completo: El Código de Steane \(\llbracket 7, 1, 3 \rrbracket\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#construccion-a-partir-del-codigo-clasico-de-hamming-7-4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construcción a partir del Código Clásico de Hamming \([7, 4, 3]\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#los-6-generadores-del-codigo-de-steane-y-sus-estados-logicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los 6 Generadores del Código de Steane y sus Estados Lógicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#otras-construcciones-clave-y-cotas-fundamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otras Construcciones Clave y Cotas Fundamentales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Otras Construcciones Clave y Cotas Fundamentales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-codigo-de-shor-de-9-qubits-llbracket-9-1-3-rrbracket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Código de Shor de 9 Qubits \(\llbracket 9, 1, 3 \rrbracket\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forma-estandar-de-un-codigo-estabilizador-standard-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forma Estándar de un Código Estabilizador (Standard Form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-cota-cuantica-de-hamming-quantum-hamming-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La Cota Cuántica de Hamming (Quantum Hamming Bound)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fundamentos-de-la-correccion-de-errores-cuanticos">Fundamentos de la Corrección de Errores Cuánticos</h1>
+<h2 id="de-los-operadores-a-los-vectores">De los Operadores a los Vectores</h2>
+<p>Por el momento, hemos aprendido que un código estabilizador <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span> queda completamente definido por su subgrupo abeliano <span class="arithmatex">\(\mathcal{S} \subset \mathcal{P}_n\)</span> generado por <span class="arithmatex">\(r = n - k\)</span> operadores independientes <span class="arithmatex">\(M_1, M_2, \dots, M_{n-k}\)</span>). Ahora, la duda que nos presenta Gottesman (1997) es la sigueinte: <strong>si conocemos los generadores <span class="arithmatex">\(M_1, \dots, M_{n-k}\)</span> y los operadores lógicos <span class="arithmatex">\(\overline{\sigma}_{xj}, \overline{\sigma}_{zj}\)</span>, ¿cómo  se puede escribir explícitamente los estados base lógicos <span class="arithmatex">\(|\overline{0}\rangle\)</span> y <span class="arithmatex">\(|\overline{1}\rangle\)</span> como superposiciones de estados computacionales?</strong></p>
+<p>Hay que recordar que el grupo completo <span class="arithmatex">\(\mathcal{S}\)</span> tiene exactamente <span class="arithmatex">\(|\mathcal{S}| = 2^{n-k}\)</span> elementos, formados por todos los productos posibles de los generadores incluyendo la identidad <span class="arithmatex">\(I\)</span>. Definamos el operador suma <span class="arithmatex">\(\Pi_{\mathcal{S}}\)</span> normalizado:</p>
+<div class="arithmatex">\[
+\Pi_{\mathcal{S}} = \frac{1}{|\mathcal{S}|} \sum_{M \in \mathcal{S}} M = \frac{1}{2^{n-k}} \sum_{M \in \mathcal{S}} M.
+\]</div>
+<p>Veamos qué ocurre si multiplicamos <span class="arithmatex">\(\Pi_{\mathcal{S}}\)</span> por la izquierda por <strong>cualquier</strong> elemento fijo <span class="arithmatex">\(N \in \mathcal{S}\)</span>:</p>
+<div class="arithmatex">\[
+N \Pi_{\mathcal{S}} = \frac{1}{2^{n-k}} \sum_{M \in \mathcal{S}} (N M).
+\]</div>
+<p>Por una propiedad elemental de la teoría de grupos (el <em>teorema de reordenamiento</em>), cuando <span class="arithmatex">\(M\)</span> recorre todos los elementos del grupo <span class="arithmatex">\(\mathcal{S}\)</span>, el producto <span class="arithmatex">\(N M\)</span> también recorre exactamente los mismos elementos del grupo <span class="arithmatex">\(\mathcal{S}\)</span>, simplemente permutados de orden. Por lo tanto:</p>
+<div class="arithmatex">\[
+N \Pi_{\mathcal{S}} = \Pi_{\mathcal{S}} \qquad \forall N \in \mathcal{S}.
+\]</div>
+<p>Esto tiene una consecuencia extraordinaria: <strong>si tomamos un estado inicial cualquiera <span class="arithmatex">\(|\phi\rangle \in \mathcal{H}^{\otimes n}\)</span> (llamado estado semilla) y le aplicamos la suma de todos los operadores de <span class="arithmatex">\(\mathcal{S}\)</span>, el vector resultante <span class="arithmatex">\(|\psi\rangle = \sum_{M \in \mathcal{S}} M |\phi\rangle\)</span> queda automáticamente estabilizado por todos los elementos de <span class="arithmatex">\(\mathcal{S}\)</span></strong> (siempre y cuando no se anule a cero):</p>
+<div class="arithmatex">\[
+N \left( \sum_{M \in \mathcal{S}} M |\phi\rangle \right) = \left( N \sum_{M \in \mathcal{S}} M \right) |\phi\rangle = \left( \sum_{M \in \mathcal{S}} M \right) |\phi\rangle.
+\]</div>
+<h3 id="es-siempre-ley-que-overline0rangle-propto-sum_m-in-mathcals-m-00dots-0rangle">¿Es siempre ley que <span class="arithmatex">\(|\overline{0}\rangle \propto \sum_{M \in \mathcal{S}} M |00\dots 0\rangle\)</span>?</h3>
+<p>Esta es una de las preguntas más importantes al estudiar las ecuaciones de Gottesman (1997). La respuesta tiene <strong>dos matices críticos</strong> que debes recordar siempre:</p>
+<ol>
+<li>
+<p><strong>Condición de no anulación (¿Qué pasa si <span class="arithmatex">\(|00\dots 0\rangle\)</span> es ortogonal al código?):</strong>
+   La fórmula <span class="arithmatex">\(|\psi\rangle = \sum_{M \in \mathcal{S}} M |00\dots 0\rangle\)</span> produce un estado válido en el espacio del código <span class="arithmatex">\(V_{\mathcal{S}}\)</span> <strong>si y solo si la suma no colapsa al vector nulo <span class="arithmatex">\(0\)</span></strong>.
+   <em>¿Cuándo podría colapsar a cero?</em> Supongamos que <span class="arithmatex">\(-\sigma_{z1}\)</span> perteneciera a <span class="arithmatex">\(\mathcal{S}\)</span>. Como <span class="arithmatex">\(\sigma_{z1}|00\dots 0\rangle = +|00\dots 0\rangle\)</span>, tendríamos <span class="arithmatex">\((-\sigma_{z1})|00\dots 0\rangle = -|00\dots 0\rangle\)</span>, y al sumar <span class="arithmatex">\(I|00\dots 0\rangle + (-\sigma_{z1})|00\dots 0\rangle = |00\dots 0\rangle - |00\dots 0\rangle = 0\)</span>. En ese caso, <span class="arithmatex">\(|00\dots 0\rangle\)</span> es ortogonal a todo el espacio <span class="arithmatex">\(V_{\mathcal{S}}\)</span>, y simplemente debemos elegir otro estado base semilla <span class="arithmatex">\(|\phi\rangle\)</span> (por ejemplo, <span class="arithmatex">\(|10\dots 0\rangle\)</span>) cuya proyección no sea cero.</p>
+</li>
+<li>
+<p><strong>Fijación de la base lógica (¿Cómo asegurarnos de que el estado obtenido sea específicamente <span class="arithmatex">\(|\overline{0}\rangle\)</span> y no <span class="arithmatex">\(|\overline{1}\rangle\)</span> o <span class="arithmatex">\(|\overline{+}\rangle\)</span>?):</strong>
+   Si <span class="arithmatex">\(k = 1\)</span>, el espacio <span class="arithmatex">\(V_{\mathcal{S}}\)</span> tiene dimensión <span class="arithmatex">\(2^1 = 2\)</span>. Para que un vector <span class="arithmatex">\(|\psi\rangle \in V_{\mathcal{S}}\)</span> sea específicamente el estado base lógico <span class="arithmatex">\(|\overline{0}\rangle\)</span>, además de ser estabilizado por <span class="arithmatex">\(\mathcal{S}\)</span>, debe ser un <em>eigenvector</em> con <em>eigenvalue</em> <span class="arithmatex">\(+1\)</span> del operador lógico <span class="arithmatex">\(\overline{\sigma}_z\)</span>:</p>
+</li>
+</ol>
+<p>$$
+   \overline{\sigma}_z |\overline{0}\rangle = +|\overline{0}\rangle.
+   $$</p>
+<p>Cuando el operador lógico <span class="arithmatex">\(\overline{\sigma}_z\)</span> está compuesto únicamente por matrices <span class="arithmatex">\(\sigma_z\)</span> e <span class="arithmatex">\(I\)</span> (por ejemplo, <span class="arithmatex">\(\overline{\sigma}_z = \sigma_z \otimes \sigma_z \otimes \sigma_z \otimes \sigma_z \otimes \sigma_z\)</span>, como ocurre en el código de cinco qubits y en todos los códigos CSS), el estado semilla <span class="arithmatex">\(|00\dots 0\rangle\)</span> ya cumple <span class="arithmatex">\(\overline{\sigma}_z|00\dots 0\rangle = +|00\dots 0\rangle\)</span>. Como <span class="arithmatex">\(\overline{\sigma}_z\)</span> conmuta con todos los elementos <span class="arithmatex">\(M \in \mathcal{S}\)</span>, se cumple automáticamente que:</p>
+<p>$$
+   \overline{\sigma}<em>z \left( \sum</em>{M \in \mathcal{S}} M |00\dots 0\rangle \right) = \sum_{M \in \mathcal{S}} M (\overline{\sigma}<em>z|00\dots 0\rangle) = +\sum</em>{M \in \mathcal{S}} M |00\dots 0\rangle.
+   $$</p>
+<p>¡Por eso, siempre que <span class="arithmatex">\(\overline{\sigma}_z\)</span> sea un producto tensorial de matrices <span class="arithmatex">\(\sigma_z\)</span> e <span class="arithmatex">\(I\)</span> y la suma no sea nula, es una ley exacta (salvo factor de normalización <span class="arithmatex">\(\frac{1}{\sqrt{2^{n-k}}}\)</span>) que:</p>
+<p>$$
+   \begin{align<em>}
+   |\overline{0}\rangle &amp;= \frac{1}{\sqrt{|\mathcal{S}|}} \sum_{M \in \mathcal{S}} M |00\dots 0\rangle, \
+   |\overline{1}\rangle &amp;= \overline{\sigma}_x |\overline{0}\rangle.
+   \end{align</em>}
+   $$</p>
+<hr />
+<h2 id="estudio-detallado-el-codigo-de-cinco-qubits-llbracket-5-1-3-rrbracket">Estudio Detallado: El Código de Cinco Qubits <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span></h2>
+<p>Gottesman (1997) presenta el código estabilizador más pequeño capaz de corregir cualquier error arbitrario de un solo qubit (<span class="arithmatex">\(\sigma_x\)</span>, <span class="arithmatex">\(\sigma_y\)</span> o <span class="arithmatex">\(\sigma_z\)</span>): el código <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span> (descubierto independientemente por Laflamme et al. y Bennett et al.).</p>
+<h3 id="tabla-de-generadores-y-operadores-logicos">Tabla de Generadores y Operadores Lógicos</h3>
+<p>Aquí tenemos <span class="arithmatex">\(n = 5\)</span> qubits físicos y <span class="arithmatex">\(k = 1\)</span> qubit lógico, por lo que necesitamos <span class="arithmatex">\(r = n - k = 4\)</span> generadores independientes <span class="arithmatex">\(\{M_1, M_2, M_3, M_4\}\)</span> (seguimos la notación original de Gottesman, <span class="arithmatex">\(\sigma_x\)</span>, <span class="arithmatex">\(\sigma_y\)</span> y <span class="arithmatex">\(\sigma_z\)</span>, con el índice de qubit en el subíndice):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operador</th>
+<th style="text-align: center;">Qubit 1</th>
+<th style="text-align: center;">Qubit 2</th>
+<th style="text-align: center;">Qubit 3</th>
+<th style="text-align: center;">Qubit 4</th>
+<th style="text-align: center;">Qubit 5</th>
+<th style="text-align: center;">Notación Compacta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(M_1\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(I\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{x1} \sigma_{z2} \sigma_{z3} \sigma_{x4}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(M_2\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(I\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{x2} \sigma_{z3} \sigma_{z4} \sigma_{x5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(M_3\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(I\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{x1} \sigma_{x3} \sigma_{z4} \sigma_{z5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(M_4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(I\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{z1} \sigma_{x2} \sigma_{x4} \sigma_{z5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\overline{\sigma}_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_x\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{x1} \sigma_{x2} \sigma_{x3} \sigma_{x4} \sigma_{x5}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(\overline{\sigma}_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_z\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\sigma_{z1} \sigma_{z2} \sigma_{z3} \sigma_{z4} \sigma_{z5}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Observa la simetría cíclica de los cuatro generadores: <span class="arithmatex">\(M_2\)</span> se obtiene desplazando cíclicamente una posición a la derecha los operadores de <span class="arithmatex">\(M_1\)</span>; <span class="arithmatex">\(M_3\)</span> desplaza una posición a <span class="arithmatex">\(M_2\)</span>; y <span class="arithmatex">\(M_4\)</span> desplaza una posición a <span class="arithmatex">\(M_3\)</span>.</p>
+<h4 id="verificacion-de-conmutatividad-y-peso">Verificación de Conmutatividad y Peso</h4>
+<ul>
+<li>
+<p>Cada generador tiene peso <span class="arithmatex">\(\text{wt}(M_i) = 4\)</span>.</p>
+</li>
+<li>
+<p>Comprobemos que <span class="arithmatex">\(M_1\)</span> y <span class="arithmatex">\(M_3\)</span> conmutan: en el qubit 1 ambos tienen <span class="arithmatex">\(\sigma_x\)</span> (conmutan); en el qubit 3 tenemos <span class="arithmatex">\(\sigma_z\)</span> arriba y <span class="arithmatex">\(\sigma_x\)</span> abajo (anticonmutan, factor <span class="arithmatex">\(-1\)</span>); en el qubit 4 tenemos <span class="arithmatex">\(\sigma_x\)</span> arriba y <span class="arithmatex">\(\sigma_z\)</span> abajo (anticonmutan, factor <span class="arithmatex">\(-1\)</span>). Total: <span class="arithmatex">\(m = 2\)</span> anticonmutaciones <span class="arithmatex">\(\implies (-1)^2 = +1\)</span>. Todos los pares <span class="arithmatex">\((M_i, M_j)\)</span> conmutan entre sí.</p>
+</li>
+<li>
+<p>Comprobemos que <span class="arithmatex">\(\overline{\sigma}_x\)</span> y <span class="arithmatex">\(\overline{\sigma}_z\)</span> conmutan con todos los <span class="arithmatex">\(M_i\)</span>: cada <span class="arithmatex">\(M_i\)</span> tiene exactamente dos matrices <span class="arithmatex">\(\sigma_z\)</span> (por lo que <span class="arithmatex">\(\overline{\sigma}_x\)</span> anticonmuta en 2 sitios <span class="arithmatex">\(\implies\)</span> conmuta) y exactamente dos matrices <span class="arithmatex">\(\sigma_x\)</span> (por lo que <span class="arithmatex">\(\overline{\sigma}_z\)</span> anticonmuta en 2 sitios <span class="arithmatex">\(\implies\)</span> conmuta).</p>
+</li>
+<li>
+<p>Además, <span class="arithmatex">\(\overline{\sigma}_x\)</span> y <span class="arithmatex">\(\overline{\sigma}_z\)</span> anticonmutan entre sí porque se cruzan en <span class="arithmatex">\(m = 5\)</span> qubits (número impar): <span class="arithmatex">\(\overline{\sigma}_x\overline{\sigma}_z = (-1)^5 \overline{\sigma}_z\overline{\sigma}_x = -\overline{\sigma}_z\overline{\sigma}_x\)</span>.</p>
+</li>
+</ul>
+<h3 id="calculo-explicito-a-mano-de-overline0rangle-y-overline1rangle">Cálculo Explícito a Mano de <span class="arithmatex">\(|\overline{0}\rangle\)</span> y <span class="arithmatex">\(|\overline{1}\rangle\)</span></h3>
+<p>Dado que <span class="arithmatex">\(|\mathcal{S}| = 2^4 = 16\)</span>, el estado lógico <span class="arithmatex">\(|\overline{0}\rangle\)</span> es la superposición normalizada de los <span class="arithmatex">\(16\)</span> términos obtenidos al aplicar cada elemento de <span class="arithmatex">\(\mathcal{S}\)</span> sobre el ket <span class="arithmatex">\(|00000\rangle = |0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle\)</span>:</p>
+<div class="arithmatex">\[
+|\overline{0}\rangle = \frac{1}{4} \sum_{M \in \mathcal{S}} M |00000\rangle.
+\]</div>
+<p>Recordemos las reglas fundamentales de multiplicación matriz-vector sobre cada qubit individual (¡nunca confundir con operaciones booleanas XOR ni con producto interno!):</p>
+<ul>
+<li>Para la identidad:</li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  I|0\rangle &amp;= |0\rangle, \
+  I|1\rangle &amp;= |1\rangle.
+  \end{align</em>}
+  $$</p>
+<ul>
+<li>Para la matriz <span class="arithmatex">\(\sigma_z\)</span>, que introduce un signo negativo solo si el qubit está en <span class="arithmatex">\(|1\rangle\)</span>:</li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  \sigma_z|0\rangle &amp;= |0\rangle, \
+  \sigma_z|1\rangle &amp;= -|1\rangle.
+  \end{align</em>}
+  $$</p>
+<ul>
+<li>Para la matriz <span class="arithmatex">\(\sigma_x\)</span>, que voltea el estado del qubit:</li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  \sigma_x|0\rangle &amp;= |1\rangle, \
+  \sigma_x|1\rangle &amp;= |0\rangle.
+  \end{align</em>}
+  $$</p>
+<p>Calculemos los 16 términos paso a paso agrupándolos por el número de generadores multiplicados:</p>
+<ol>
+<li><strong>Identidad (<span class="arithmatex">\(0\)</span> generadores):</strong></li>
+</ol>
+<p>$$
+   I |00000\rangle = |00000\rangle.
+   $$</p>
+<ol>
+<li>
+<p><strong>Generadores individuales (<span class="arithmatex">\(4\)</span> términos):</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 |00000\rangle = (\sigma_x|0\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (I|0\rangle) = |10010\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_2 |00000\rangle = (I|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_x|0\rangle) = |01001\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_3 |00000\rangle = (\sigma_x|0\rangle) \otimes (I|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|0\rangle) = |10100\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_4 |00000\rangle = (\sigma_z|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (I|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (\sigma_z|0\rangle) = |01010\rangle\)</span>.</p>
+</li>
+<li>
+<p><strong>Productos de dos generadores (<span class="arithmatex">\(6\)</span> términos, aplicando de derecha a izquierda):</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_2 |00000\rangle = M_1 (M_2|00000\rangle) = M_1 |01001\rangle = (\sigma_x|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_x|0\rangle) \otimes (I|1\rangle) = |1\rangle \otimes (-|1\rangle) \otimes |0\rangle \otimes |1\rangle \otimes |1\rangle = -|11011\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_3 |00000\rangle = M_1 |10100\rangle = (\sigma_x|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_x|0\rangle) \otimes (I|0\rangle) = |0\rangle \otimes |0\rangle \otimes (-|1\rangle) \otimes |1\rangle \otimes |0\rangle = -|00110\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_4 |00000\rangle = M_1 |01010\rangle = (\sigma_x|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_x|1\rangle) \otimes (I|0\rangle) = -|11000\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_2 M_3 |00000\rangle = M_2 |10100\rangle = (I|1\rangle) \otimes (\sigma_x|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_x|0\rangle) = -|11101\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_2 M_4 |00000\rangle = M_2 |01010\rangle = (I|0\rangle) \otimes (\sigma_x|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_x|0\rangle) = -|00011\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_3 M_4 |00000\rangle = M_3 |01010\rangle = (\sigma_x|0\rangle) \otimes (I|1\rangle) \otimes (\sigma_x|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_z|0\rangle) = -|11110\rangle\)</span>.</p>
+</li>
+<li>
+<p><strong>Productos de tres generadores (<span class="arithmatex">\(4\)</span> términos):</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_2 M_3 |00000\rangle = M_1 (-|11101\rangle) = - (\sigma_x|1\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_x|0\rangle) \otimes (I|1\rangle) = - (-1)^2 |01111\rangle = -|01111\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_2 M_4 |00000\rangle = M_1 (-|00011\rangle) = -|10001\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_3 M_4 |00000\rangle = M_1 (-|11110\rangle) = -|01100\rangle\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_2 M_3 M_4 |00000\rangle = M_2 (-|11110\rangle) = -|10111\rangle\)</span>.</p>
+</li>
+<li>
+<p><strong>Producto de los cuatro generadores (<span class="arithmatex">\(1\)</span> término):</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(M_1 M_2 M_3 M_4 |00000\rangle = M_1 (-|10111\rangle) = - (\sigma_x|1\rangle) \otimes (\sigma_z|0\rangle) \otimes (\sigma_z|1\rangle) \otimes (\sigma_x|1\rangle) \otimes (I|1\rangle) = - (-1) |00101\rangle = +|00101\rangle\)</span>.</p>
+</li>
+</ol>
+<p>Reuniendo los 16 términos con el factor de normalización <span class="arithmatex">\(\frac{1}{\sqrt{16}} = \frac{1}{4}\)</span>, obtenemos la célebre Ecuación (3.17) de la tesis de Gottesman (1997):</p>
+<div class="arithmatex">\[
+\begin{align*}
+|\overline{0}\rangle = \frac{1}{4} \Big( &amp;|00000\rangle + |10010\rangle + |01001\rangle + |10100\rangle + |01010\rangle \\
+&amp;- |11011\rangle - |00110\rangle - |11000\rangle - |11101\rangle - |00011\rangle - |11110\rangle \\
+&amp;- |01111\rangle - |10001\rangle - |01100\rangle - |10111\rangle + |00101\rangle \Big).
+\end{align*}
+\]</div>
+<p>Para obtener el estado lógico <span class="arithmatex">\(|\overline{1}\rangle = \overline{\sigma}_x|\overline{0}\rangle\)</span>, simplemente aplicamos <span class="arithmatex">\(\overline{\sigma}_x = \sigma_x \otimes \sigma_x \otimes \sigma_x \otimes \sigma_x \otimes \sigma_x\)</span> a cada término, lo cual invierte cada bit (<span class="arithmatex">\(0 \leftrightarrow 1\)</span>) conservando exactamente los mismos signos:</p>
+<div class="arithmatex">\[
+\begin{align*}
+|\overline{1}\rangle = \frac{1}{4} \Big( &amp;|11111\rangle + |01101\rangle + |10110\rangle + |01011\rangle + |10101\rangle \\
+&amp;- |00100\rangle - |11001\rangle - |00111\rangle - |00010\rangle - |11100\rangle - |00001\rangle \\
+&amp;- |10000\rangle - |01110\rangle - |10011\rangle - |01000\rangle + |11010\rangle \Big).
+\end{align*}
+\]</div>
+<p>Observa que <span class="arithmatex">\(|\overline{0}\rangle\)</span> es una superposición exclusiva de kets con <strong>peso de Hamming par</strong> (número par de unos), mientras que <span class="arithmatex">\(|\overline{1}\rangle\)</span> es una superposición exclusiva de kets con <strong>peso de Hamming impar</strong> (número impar de unos), lo que garantiza inmediatamente que <span class="arithmatex">\(\langle \overline{0} | \overline{1} \rangle = 0\)</span>.</p>
+<hr />
+<h2 id="codigos-css-calderbank-shor-steane-codes">Códigos CSS (<em>Calderbank-Shor-Steane Codes</em>)</h2>
+<p>Gottesman (1997) desarrolla una de las familias más importantes de toda la corrección de errores cuánticos: los <strong>códigos CSS</strong>, inventados independientemente por A. R. Calderbank y Peter Shor (1996) y por Andrew Steane (1996).</p>
+<h3 id="la-idea-central-desacoplar-errores-sigma_x-y-errores-sigma_z">La Idea Central: Desacoplar Errores <span class="arithmatex">\(\sigma_x\)</span> y Errores <span class="arithmatex">\(\sigma_z\)</span></h3>
+<p>Un código estabilizador general (como el de 5 qubits) mezcla matrices <span class="arithmatex">\(\sigma_x\)</span>, <span class="arithmatex">\(\sigma_y\)</span> y <span class="arithmatex">\(\sigma_z\)</span> dentro de un mismo generador. Los códigos CSS imponen una separación estructural limpia:</p>
+<ul>
+<li>
+<p>Un primer subconjunto de generadores contiene <strong>únicamente matrices <span class="arithmatex">\(\sigma_x\)</span> e <span class="arithmatex">\(I\)</span></strong> (los llamaremos generadores tipo <span class="arithmatex">\(\sigma_x\)</span>). Su función es detectar y corregir errores de fase (<span class="arithmatex">\(\sigma_z\)</span>).</p>
+</li>
+<li>
+<p>Un segundo subconjunto de generadores contiene <strong>únicamente matrices <span class="arithmatex">\(\sigma_z\)</span> e <span class="arithmatex">\(I\)</span></strong> (los llamaremos generadores tipo <span class="arithmatex">\(\sigma_z\)</span>). Su función es detectar y corregir errores de volteo de bit (<span class="arithmatex">\(\sigma_x\)</span>).</p>
+</li>
+<li>
+<p>Ningún generador mezcla <span class="arithmatex">\(\sigma_x\)</span> y <span class="arithmatex">\(\sigma_z\)</span>, y la matriz <span class="arithmatex">\(\sigma_y\)</span> nunca aparece en los generadores.</p>
+</li>
+</ul>
+<p>Esta separación permite construir códigos cuánticos directamente a partir de <strong>dos códigos lineales clásicos</strong> sobre <span class="arithmatex">\(\mathbb{F}_2 = \{0, 1\}\)</span>.</p>
+<h3 id="repaso-rapido-de-codigos-clasicos-y-el-codigo-dual-cperp">Repaso Rápido de Códigos Clásicos y el Código Dual (<span class="arithmatex">\(C^\perp\)</span>)</h3>
+<p>Antes de enunciar el teorema CSS, aseguremos la notación de teoría de códigos clásicos:</p>
+<ul>
+<li>
+<p>Un código lineal clásico <span class="arithmatex">\(C\)</span> con parámetros <span class="arithmatex">\([n, k, d]\)</span> es un subespacio vectorial de <span class="arithmatex">\(\mathbb{F}_2^n\)</span> de dimensión <span class="arithmatex">\(k\)</span>, formado por palabras de código <span class="arithmatex">\(\vec{v} \in \mathbb{F}_2^n\)</span> de longitud <span class="arithmatex">\(n\)</span>.</p>
+</li>
+<li>
+<p>El código <span class="arithmatex">\(C\)</span> se define mediante una <strong>matriz de comprobación de paridad</strong> (<em>parity-check matrix</em>) <span class="arithmatex">\(H\)</span> de dimensiones <span class="arithmatex">\((n - k) \times n\)</span>, tal que:</p>
+</li>
+</ul>
+<p>$$
+  \vec{v} \in C \iff H \vec{v}^T = \vec{0} \pmod 2.
+  $$</p>
+<ul>
+<li>El <strong>código dual</strong> (<em>dual code</em>) de <span class="arithmatex">\(C\)</span>, denotado como <span class="arithmatex">\(C^\perp\)</span>, es el conjunto de todos los vectores binarios <span class="arithmatex">\(\vec{w} \in \mathbb{F}_2^n\)</span> que son ortogonales módulo 2 a <strong>todas</strong> las palabras de código de <span class="arithmatex">\(C\)</span>:</li>
+</ul>
+<p>$$
+  C^\perp = \left{ \vec{w} \in \mathbb{F}<em>2^n \;\middle|\; \vec{w} \cdot \vec{v} = \sum</em>{j=1}^n w_j v_j \equiv 0 \pmod 2 \quad \forall \vec{v} \in C \right}.
+  $$</p>
+<ul>
+<li><strong>Propiedad fundamental de dualidad:</strong> Las filas de la matriz de paridad <span class="arithmatex">\(H\)</span> de <span class="arithmatex">\(C\)</span> son linealmente independientes, ortogonales a todas las palabras de <span class="arithmatex">\(C\)</span>, y generan exactamente el código dual <span class="arithmatex">\(C^\perp\)</span>. Por lo tanto, <span class="arithmatex">\(C^\perp\)</span> es un código clásico de parámetros <span class="arithmatex">\([n, n - k, d^\perp]\)</span>, cuya matriz generadora es <span class="arithmatex">\(H\)</span> y cuya matriz de comprobación de paridad es la matriz generadora <span class="arithmatex">\(G\)</span> de <span class="arithmatex">\(C\)</span>.</li>
+</ul>
+<h3 id="construccion-formal-y-condicion-de-conmutatividad">Construcción Formal y Condición de Conmutatividad</h3>
+<p>Sean <span class="arithmatex">\(C_1\)</span> y <span class="arithmatex">\(C_2\)</span> dos códigos lineales clásicos de longitud <span class="arithmatex">\(n\)</span> con parámetros <span class="arithmatex">\([n, k_1]\)</span> y <span class="arithmatex">\([n, k_2]\)</span>, respectivamente:</p>
+<ul>
+<li>
+<p>Sea <span class="arithmatex">\(H(C_1)\)</span> la matriz de comprobación de paridad de <span class="arithmatex">\(C_1\)</span>, de dimensiones <span class="arithmatex">\((n - k_1) \times n\)</span>.</p>
+</li>
+<li>
+<p>Sea <span class="arithmatex">\(H(C_2)\)</span> la matriz de comprobación de paridad de <span class="arithmatex">\(C_2\)</span>, de dimensiones <span class="arithmatex">\((n - k_2) \times n\)</span>.</p>
+</li>
+</ul>
+<p>Construimos el estabilizador cuántico CSS de la siguiente manera:</p>
+<ol>
+<li>
+<p>Por cada fila de <span class="arithmatex">\(H(C_1)\)</span>, creamos un <strong>generador tipo <span class="arithmatex">\(\sigma_z\)</span></strong> colocando una matriz <span class="arithmatex">\(\sigma_z\)</span> donde hay un <span class="arithmatex">\(1\)</span> y una matriz <span class="arithmatex">\(I\)</span> donde hay un <span class="arithmatex">\(0\)</span>. Esto produce <span class="arithmatex">\(n - k_1\)</span> generadores tipo <span class="arithmatex">\(\sigma_z\)</span> (es decir, <span class="arithmatex">\(H_Z = H(C_1)\)</span>).</p>
+</li>
+<li>
+<p>Por cada fila de <span class="arithmatex">\(H(C_2)\)</span>, creamos un <strong>generador tipo <span class="arithmatex">\(\sigma_x\)</span></strong> colocando una matriz <span class="arithmatex">\(\sigma_x\)</span> donde hay un <span class="arithmatex">\(1\)</span> y una matriz <span class="arithmatex">\(I\)</span> donde hay un <span class="arithmatex">\(0\)</span>. Esto produce <span class="arithmatex">\(n - k_2\)</span> generadores tipo <span class="arithmatex">\(\sigma_x\)</span> (es decir, <span class="arithmatex">\(H_X = H(C_2)\)</span>).</p>
+</li>
+</ol>
+<h4 id="que-condicion-clasica-garantiza-que-los-generadores-sigma_x-y-sigma_z-conmuten">¿Qué condición clásica garantiza que los generadores <span class="arithmatex">\(\sigma_x\)</span> y <span class="arithmatex">\(\sigma_z\)</span> conmuten?</h4>
+<p>Para que el subgrupo estabilizador sea abeliano, cada fila <span class="arithmatex">\(\vec{u}\)</span> de <span class="arithmatex">\(H_X = H(C_2)\)</span> debe ser ortogonal módulo 2 a cada fila <span class="arithmatex">\(\vec{v}\)</span> de <span class="arithmatex">\(H_Z = H(C_1)\)</span>:</p>
+<div class="arithmatex">\[
+H_X H_Z^T = H(C_2) H(C_1)^T = 0 \pmod 2.
+\]</div>
+<p>Recordemos qué significan las filas de <span class="arithmatex">\(H(C_2)\)</span> y <span class="arithmatex">\(H(C_1)\)</span>:</p>
+<ul>
+<li>
+<p>Las filas de <span class="arithmatex">\(H(C_2)\)</span> generan el subespacio <span class="arithmatex">\(C_2^\perp\)</span>.</p>
+</li>
+<li>
+<p>Un vector es ortogonal a todas las filas de <span class="arithmatex">\(H(C_1)\)</span> si y solo si pertenece al espacio nulo de <span class="arithmatex">\(H(C_1)\)</span>, que por definición es el código <span class="arithmatex">\(C_1\)</span>.</p>
+</li>
+</ul>
+<p>Por lo tanto, exigir que todas las filas de <span class="arithmatex">\(H(C_2)\)</span> sean ortogonales a todas las filas de <span class="arithmatex">\(H(C_1)\)</span> es <strong>exactamente equivalente</strong> a la condición de inclusión de subespacios:</p>
+<div class="arithmatex">\[
+C_2^\perp \subseteq C_1 \qquad (\text{o equivalentemente } C_1^\perp \subseteq C_2).
+\]</div>
+<h3 id="parametros-llbracket-n-k-d-rrbracket-de-un-codigo-css">Parámetros <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span> de un Código CSS</h3>
+<p>Cuando <span class="arithmatex">\(C_2^\perp \subseteq C_1\)</span>, tenemos un código estabilizador CSS válido sobre <span class="arithmatex">\(n\)</span> qubits físicos:</p>
+<ul>
+<li><strong>Número total de generadores independientes:</strong></li>
+</ul>
+<p>$$
+  r = (n - k_1) + (n - k_2) = 2n - k_1 - k_2.
+  $$</p>
+<ul>
+<li><strong>Número de qubits lógicos codificados (<span class="arithmatex">\(k\)</span>):</strong>
+  Aplicando la regla fundamental <span class="arithmatex">\(k = n - r\)</span>:</li>
+</ul>
+<p>$$
+  k = n - (2n - k_1 - k_2) = k_1 + k_2 - n.
+  $$</p>
+<p>(Para que <span class="arithmatex">\(k \ge 1\)</span>, necesitamos estrictamente que <span class="arithmatex">\(k_1 + k_2 &gt; n\)</span>).</p>
+<ul>
+<li><strong>Distancia mínima (<span class="arithmatex">\(d\)</span>):</strong>
+  Un operador lógico tipo <span class="arithmatex">\(\sigma_x\)</span> corresponde a una palabra en <span class="arithmatex">\(C_1 \setminus C_2^\perp\)</span>, y un operador lógico tipo <span class="arithmatex">\(\sigma_z\)</span> corresponde a una palabra en <span class="arithmatex">\(C_2 \setminus C_1^\perp\)</span>. Por tanto, la distancia del código CSS satisface:</li>
+</ul>
+<p>$$
+  d \ge \min \left{ \text{dist}(C_1 \setminus C_2^\perp), \; \text{dist}(C_2 \setminus C_1^\perp) \right} \ge \min(d_1, d_2),
+  $$</p>
+<p>donde <span class="arithmatex">\(d_1\)</span> y <span class="arithmatex">\(d_2\)</span> son las distancias mínimas de los códigos clásicos <span class="arithmatex">\(C_1\)</span> y <span class="arithmatex">\(C_2\)</span>.</p>
+<h3 id="forma-explicita-de-los-estados-base-logicos-en-codigos-css">Forma Explícita de los Estados Base Lógicos en Códigos CSS</h3>
+<p>Una propiedad estética notable de los códigos CSS es cómo lucen sus palabras de código en la base computacional (Gottesman, 1997; Nielsen y Chuang, 2010). Como <span class="arithmatex">\(C_2^\perp\)</span> es un subespacio de <span class="arithmatex">\(C_1\)</span>, podemos particionar <span class="arithmatex">\(C_1\)</span> en <strong>clases laterales</strong> (<em>cosets</em>) de <span class="arithmatex">\(C_2^\perp\)</span>. Para cada vector representante <span class="arithmatex">\(\vec{w} \in C_1 / C_2^\perp\)</span> (hay exactamente <span class="arithmatex">\(2^{k_1 - (n - k_2)} = 2^{k_1 + k_2 - n} = 2^k\)</span> clases laterales distintas), definimos el estado base lógico <span class="arithmatex">\(|\overline{w}\rangle\)</span>:</p>
+<div class="arithmatex">\[
+|\overline{w}\rangle = \frac{1}{\sqrt{|C_2^\perp|}} \sum_{\vec{v} \in C_2^\perp} |\vec{w} \oplus \vec{v}\rangle.
+\]</div>
+<ul>
+<li>
+<p><strong>¿Por qué lo estabilizan los generadores tipo <span class="arithmatex">\(\sigma_z\)</span>?</strong> Todo vector <span class="arithmatex">\(\vec{w} \oplus \vec{v}\)</span> pertenece a <span class="arithmatex">\(C_1\)</span>, por lo que tiene producto interno par con cada fila de <span class="arithmatex">\(H(C_1)\)</span> (los generadores <span class="arithmatex">\(\sigma_z\)</span>), dando eigenvalue <span class="arithmatex">\(+1\)</span>.</p>
+</li>
+<li>
+<p><strong>¿Por qué lo estabilizan los generadores tipo <span class="arithmatex">\(\sigma_x\)</span>?</strong> Aplicar un generador tipo <span class="arithmatex">\(\sigma_x\)</span> (una fila <span class="arithmatex">\(\vec{u} \in C_2^\perp\)</span>) suma <span class="arithmatex">\(\vec{u}\)</span> módulo 2 dentro del ket: <span class="arithmatex">\(|\vec{w} \oplus \vec{v} \oplus \vec{u}\rangle\)</span>. Como <span class="arithmatex">\(C_2^\perp\)</span> es un subespacio vectorial cerrado bajo suma, <span class="arithmatex">\(\vec{v} \oplus \vec{u}\)</span> simplemente permuta los términos de la suma dejando el estado completo idéntico.</p>
+</li>
+</ul>
+<hr />
+<h2 id="ejemplo-completo-el-codigo-de-steane-llbracket-7-1-3-rrbracket">Ejemplo Completo: El Código de Steane <span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span></h2>
+<p>El ejemplo arquetípico de código CSS en la tesis de Gottesman (1997) es el <strong>código de Steane de 7 qubits</strong> (Steane, 1996).</p>
+<h3 id="construccion-a-partir-del-codigo-clasico-de-hamming-7-4-3">Construcción a partir del Código Clásico de Hamming <span class="arithmatex">\([7, 4, 3]\)</span></h3>
+<p>Tomemos <span class="arithmatex">\(C_1 = C_2 = C_{\text{Ham}}\)</span>, el código lineal clásico de Hamming de parámetros <span class="arithmatex">\([7, 4, 3]\)</span>, cuya matriz de comprobación de paridad <span class="arithmatex">\(H\)</span> de tamaño <span class="arithmatex">\(3 \times 7\)</span> es:</p>
+<div class="arithmatex">\[
+H = \begin{pmatrix}
+1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\
+0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 1
+\end{pmatrix}.
+\]</div>
+<p>Verifiquemos la condición CSS:</p>
+<ol>
+<li>
+<p>El código dual <span class="arithmatex">\(C_{\text{Ham}}^\perp\)</span> es el código clásico Simplex <span class="arithmatex">\([7, 3, 4]\)</span>, generado por las 3 filas de <span class="arithmatex">\(H\)</span>.</p>
+</li>
+<li>
+<p>Calculemos el producto interno módulo 2 de las filas de <span class="arithmatex">\(H\)</span> consigo mismas y entre sí:</p>
+</li>
+<li>
+<p>Fila 1 <span class="arithmatex">\(\cdot\)</span> Fila 1 <span class="arithmatex">\(= 1 + 1 + 1 + 1 = 4 \equiv 0 \pmod 2\)</span>.</p>
+</li>
+<li>
+<p>Fila 1 <span class="arithmatex">\(\cdot\)</span> Fila 2 <span class="arithmatex">\(= 0 + 0 + 1 + 0 + 0 + 0 + 1 = 2 \equiv 0 \pmod 2\)</span>.</p>
+</li>
+<li>
+<p>Fila 1 <span class="arithmatex">\(\cdot\)</span> Fila 3 <span class="arithmatex">\(= 0 + 0 + 0 + 0 + 1 + 0 + 1 = 2 \equiv 0 \pmod 2\)</span>.</p>
+</li>
+<li>
+<p>Fila 2 <span class="arithmatex">\(\cdot\)</span> Fila 3 <span class="arithmatex">\(= 0 + 0 + 0 + 0 + 0 + 1 + 1 = 2 \equiv 0 \pmod 2\)</span>.</p>
+</li>
+</ol>
+<p>En resumen, <span class="arithmatex">\(H H^T = 0 \pmod 2\)</span>. Esto demuestra que <span class="arithmatex">\(C_{\text{Ham}}^\perp \subset C_{\text{Ham}}\)</span> (el código de Hamming es <em>dual-containing</em>).</p>
+<ol>
+<li>
+<p><strong>Cálculo de parámetros:</strong></p>
+</li>
+<li>
+<p><span class="arithmatex">\(n = 7\)</span> qubits físicos.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(k = k_1 + k_2 - n = 4 + 4 - 7 = 1\)</span> qubit lógico.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(d = 3\)</span> (corrige <span class="arithmatex">\(t = \lfloor (3-1)/2 \rfloor = 1\)</span> error cuántico arbitrario).</p>
+</li>
+</ol>
+<h3 id="los-6-generadores-del-codigo-de-steane-y-sus-estados-logicos">Los 6 Generadores del Código de Steane y sus Estados Lógicos</h3>
+<p>Obtenemos <span class="arithmatex">\(3\)</span> generadores tipo <span class="arithmatex">\(\sigma_x\)</span> y <span class="arithmatex">\(3\)</span> generadores tipo <span class="arithmatex">\(\sigma_z\)</span> leyendo directamente las filas de <span class="arithmatex">\(H\)</span>:</p>
+<div class="arithmatex">\[
+\begin{align*}
+g_1 &amp;= \sigma_{x1} \sigma_{x3} \sigma_{x5} \sigma_{x7}, &amp; g_4 &amp;= \sigma_{z1} \sigma_{z3} \sigma_{z5} \sigma_{z7}, \\
+g_2 &amp;= \sigma_{x2} \sigma_{x3} \sigma_{x6} \sigma_{x7}, &amp; g_5 &amp;= \sigma_{z2} \sigma_{z3} \sigma_{z6} \sigma_{z7}, \\
+g_3 &amp;= \sigma_{x4} \sigma_{x5} \sigma_{x6} \sigma_{x7}, &amp; g_6 &amp;= \sigma_{z4} \sigma_{z5} \sigma_{z6} \sigma_{z7}.
+\end{align*}
+\]</div>
+<p>Los operadores lógicos son <span class="arithmatex">\(\overline{\sigma}_x = \sigma_x^{\otimes 7}\)</span> y <span class="arithmatex">\(\overline{\sigma}_z = \sigma_z^{\otimes 7}\)</span>, que tienen peso <span class="arithmatex">\(7\)</span> (aunque multiplicándolos por elementos del estabilizador se pueden reducir a peso <span class="arithmatex">\(3\)</span>, confirmando <span class="arithmatex">\(d = 3\)</span>).</p>
+<p>Aplicando la fórmula de clases laterales con <span class="arithmatex">\(|C_{\text{Ham}}^\perp| = 2^3 = 8\)</span>, los dos estados base lógicos del código de Steane son superposiciones uniformes de <span class="arithmatex">\(8\)</span> términos cada una (todas con signo <span class="arithmatex">\(+\)</span>):</p>
+<div class="arithmatex">\[
+\begin{align*}
+|\overline{0}\rangle = \frac{1}{\sqrt{8}} \Big( &amp;|0000000\rangle + |1010101\rangle + |0110011\rangle + |1100110\rangle \\
+&amp;+ |0001111\rangle + |1011010\rangle + |0111100\rangle + |1101001\rangle \Big),
+\end{align*}
+\]</div>
+<div class="arithmatex">\[
+|\overline{1}\rangle = \overline{\sigma}_x|\overline{0}\rangle = \frac{1}{\sqrt{8}} \Big( |1111111\rangle + |0101010\rangle + |1001100\rangle + \dots + |0010110\rangle \Big).
+\]</div>
+<p>Observa cómo, a diferencia del código de 5 qubits donde aparecían signos negativos, <strong>en todo código CSS los estados base lógicos <span class="arithmatex">\(|\overline{0}\rangle\)</span> y <span class="arithmatex">\(|\overline{1}\rangle\)</span> tienen exclusivamente coeficientes reales positivos</strong> (porque los generadores tipo <span class="arithmatex">\(\sigma_x\)</span> solo permutan estados sin introducir fases, y <span class="arithmatex">\(|0\dots 0\rangle\)</span> ya tiene eigenvalue <span class="arithmatex">\(+1\)</span> para todos los generadores tipo <span class="arithmatex">\(\sigma_z\)</span>).</p>
+<hr />
+<h2 id="otras-construcciones-clave-y-cotas-fundamentales">Otras Construcciones Clave y Cotas Fundamentales</h2>
+<p>Para completar la visión panorámica de la tesis de Gottesman (1997), repasemos tres conceptos adicionales que conectan directamente con el diseño de códigos más grandes y con los capítulos siguientes:</p>
+<h3 id="el-codigo-de-shor-de-9-qubits-llbracket-9-1-3-rrbracket">El Código de Shor de 9 Qubits <span class="arithmatex">\(\llbracket 9, 1, 3 \rrbracket\)</span></h3>
+<p>El primer código corrector de errores cuánticos de la historia, propuesto por Peter Shor (1995), es también un código CSS (de parámetros <span class="arithmatex">\(\llbracket 9, 1, 3 \rrbracket\)</span>) que concatena un código de repetición de 3 qubits contra errores de fase (<span class="arithmatex">\(\sigma_z\)</span>) con tres bloques de repetición de 3 qubits contra errores de bit (<span class="arithmatex">\(\sigma_x\)</span>). Sus <span class="arithmatex">\(8\)</span> generadores son:</p>
+<ul>
+<li><strong>6 generadores tipo <span class="arithmatex">\(\sigma_z\)</span> (detectan bit-flips dentro de cada bloque de 3 qubits):</strong></li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  &amp;\sigma_{z1} \sigma_{z2}, \quad \sigma_{z2} \sigma_{z3}, \
+  &amp;\sigma_{z4} \sigma_{z5}, \quad \sigma_{z5} \sigma_{z6}, \
+  &amp;\sigma_{z7} \sigma_{z8}, \quad \sigma_{z8} \sigma_{z9}.
+  \end{align</em>}
+  $$</p>
+<ul>
+<li><strong>2 generadores tipo <span class="arithmatex">\(\sigma_x\)</span> (detectan phase-flips entre bloques):</strong></li>
+</ul>
+<p>$$
+  \begin{align<em>}
+  &amp;\sigma_{x1} \sigma_{x2} \sigma_{x3} \sigma_{x4} \sigma_{x5} \sigma_{x6}, \
+  &amp;\sigma_{x4} \sigma_{x5} \sigma_{x6} \sigma_{x7} \sigma_{x8} \sigma_{x9}.
+  \end{align</em>}
+  $$</p>
+<p>Este código es un ejemplo clásico de <strong>código degenerado</strong>: los operadores <span class="arithmatex">\(\sigma_{z1} \sigma_{z2}\)</span> tienen peso <span class="arithmatex">\(2 &lt; d = 3\)</span>, por lo que los errores de fase <span class="arithmatex">\(\sigma_{z1}\)</span>, <span class="arithmatex">\(\sigma_{z2}\)</span> y <span class="arithmatex">\(\sigma_{z3}\)</span> producen exactamente el mismo síndrome y tienen exactamente el mismo efecto sobre el espacio del código.</p>
+<h3 id="forma-estandar-de-un-codigo-estabilizador-standard-form">Forma Estándar de un Código Estabilizador (<em>Standard Form</em>)</h3>
+<p>Gottesman demuestra que, mediante operaciones gaussianas sobre <span class="arithmatex">\(\mathbb{F}_2\)</span> (intercambio de qubits y multiplicación de generadores entre sí, lo cual no cambia el grupo <span class="arithmatex">\(\mathcal{S}\)</span>), la matriz de comprobación simpléctica <span class="arithmatex">\(H = (H_X \mid H_Z)\)</span> de cualquier código estabilizador <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span> puede llevarse a una <strong>forma estándar</strong> de bloques:</p>
+<div class="arithmatex">\[
+H = \left(\begin{array}{ccc|ccc}
+I_r &amp; A_1 &amp; A_2 &amp; B &amp; C_1 &amp; C_2 \\
+0 &amp; 0 &amp; 0 &amp; D &amp; I_{n-k-r} &amp; E
+\end{array}\right),
+\]</div>
+<p>donde <span class="arithmatex">\(r = \text{rank}_{\mathbb{F}_2}(H_X)\)</span>. Esta descomposición matricial es extremadamente útil porque permite leer de inmediato los operadores lógicos <span class="arithmatex">\(\overline{\sigma}_{x,j}\)</span> y <span class="arithmatex">\(\overline{\sigma}_{z,j}\)</span> en tiempo polinomial y construir automáticamente los circuitos de codificación (tema del siguiente capítulo).</p>
+<h3 id="la-cota-cuantica-de-hamming-quantum-hamming-bound">La Cota Cuántica de Hamming (<em>Quantum Hamming Bound</em>)</h3>
+<p>¿Por qué el código de 5 qubits <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span> es el más pequeño posible para corregir un error arbitrario (<span class="arithmatex">\(t = 1\)</span>)? Gottesman deduce la cota de conteo de síndromes para códigos no degenerados que corrigen hasta <span class="arithmatex">\(t\)</span> errores en <span class="arithmatex">\(n\)</span> qubits:</p>
+<ul>
+<li>
+<p>Para cada peso <span class="arithmatex">\(j \in \{0, 1, \dots, t\}\)</span>, hay <span class="arithmatex">\(\binom{n}{j}\)</span> formas de elegir los qubits afectados, y en cada qubit afectado pueden ocurrir <span class="arithmatex">\(3\)</span> errores de Pauli distintos (<span class="arithmatex">\(\sigma_x\)</span>, <span class="arithmatex">\(\sigma_y\)</span> o <span class="arithmatex">\(\sigma_z\)</span>).</p>
+</li>
+<li>
+<p>Por lo tanto, el número total de errores distintos de peso <span class="arithmatex">\(\le t\)</span> es <span class="arithmatex">\(\sum_{j=0}^{t} 3^j \binom{n}{j}\)</span>.</p>
+</li>
+<li>
+<p>Como cada error no degenerado debe corresponder a un subespacio ortogonal de dimensión <span class="arithmatex">\(2^k\)</span> dentro del espacio total de dimensión <span class="arithmatex">\(2^n\)</span>, se debe cumplir:</p>
+</li>
+</ul>
+<p>$$
+  2^k \sum_{j=0}^{t} 3^j \binom{n}{j} \le 2^n \iff \sum_{j=0}^{t} 3^j \binom{n}{j} \le 2^{n-k}.
+  $$</p>
+<p>Sustituyendo <span class="arithmatex">\(k = 1\)</span> y <span class="arithmatex">\(t = 1\)</span>:</p>
+<ul>
+<li>
+<p>Para <span class="arithmatex">\(n = 4\)</span>: <span class="arithmatex">\(1 + 3(4) = 13 \le 2^{4-1} = 8\)</span> (<strong>falso</strong>, imposible).</p>
+</li>
+<li>
+<p>Para <span class="arithmatex">\(n = 5\)</span>: <span class="arithmatex">\(1 + 3(5) = 16 \le 2^{5-1} = 16\)</span> (<strong>se cumple con igualdad exacta</strong>, lo que convierte al código <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span> en un <strong>código cuántico perfecto</strong>).</p>
+</li>
+</ul>
+<hr />
+<h2 id="referencias-bibliograficas">Referencias Bibliográficas</h2>
+<ol>
+<li>
+<p><strong>D. Gottesman</strong>, <em>Stabilizer Codes and Quantum Error Correction</em>, Tesis doctoral, California Institute of Technology (Caltech), 1997. Disponible en: <a href="https://arxiv.org/abs/quant-ph/9705052">https://arxiv.org/abs/quant-ph/9705052</a>.</p>
+</li>
+<li>
+<p><strong>A. R. Calderbank y P. W. Shor</strong>, "Good quantum error-correcting codes exist", <em>Physical Review A</em>, vol. 54, núm. 2, pp. 1098–1105, 1996.</p>
+</li>
+<li>
+<p><strong>A. M. Steane</strong>, "Error Correcting Codes in Quantum Theory", <em>Physical Review Letters</em>, vol. 77, núm. 5, pp. 793–797, 1996.</p>
+</li>
+<li>
+<p><strong>M. A. Nielsen e I. L. Chuang</strong>, <em>Quantum Computation and Quantum Information</em> (10th Anniversary Edition), Cambridge University Press, 2010.</p>
+</li>
+<li>
+<p><strong>P. W. Shor</strong>, "Scheme for reducing decoherence in quantum computer memory", <em>Physical Review A</em>, vol. 52, núm. 4, pp. R2493–R2496, 1995.</p>
+</li>
+<li>
+<p><strong>J. Preskill</strong>, <em>Lecture Notes for Ph219: Quantum Computation</em>, California Institute of Technology (Caltech).</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

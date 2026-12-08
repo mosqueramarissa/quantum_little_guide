@@ -1,0 +1,1717 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../../capitulos/1_introduction/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Preliminares - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#preliminares" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Preliminares
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#01-numeros-complejos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 Números complejos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02-notacion-bra-ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Notación bra-ket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#03-daggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 Daggers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#04-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 Operators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-eigenvalores-y-eigenvectores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 Eigenvalores y eigenvectores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-espacio-vectorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 Espacio vectorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6 Espacio vectorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#061-producto-interno-y-ortogonalidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1 Producto Interno y Ortogonalidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#07-geometria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 Geometría
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#08-outer-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8 Outer products
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#09-the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9 The trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-some-useful-identities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.10 Some useful identities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-probabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.11 Probabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.11 Probabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/3_CodigoEstabilizadorCSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/4_FundamentosCorreccionErrores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/5_FaultTolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/6_topologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/7_surfacecodes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Códigos de Superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#01-numeros-complejos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 Números complejos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02-notacion-bra-ket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 Notación bra-ket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#03-daggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 Daggers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#04-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 Operators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-eigenvalores-y-eigenvectores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 Eigenvalores y eigenvectores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-espacio-vectorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 Espacio vectorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6 Espacio vectorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#061-producto-interno-y-ortogonalidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1 Producto Interno y Ortogonalidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#07-geometria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 Geometría
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#08-outer-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8 Outer products
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#09-the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9 The trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-some-useful-identities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.10 Some useful identities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-probabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.11 Probabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.11 Probabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="preliminares">Preliminares</h1>
+<h2 id="01-numeros-complejos">0.1 Números complejos</h2>
+<p>La mecánica cuántica se rige sobre el cuerpo de los números complejos, <span class="arithmatex">\(\mathbb{C}\)</span>. Un número complejo es la combinación de un número real con un imagainario. Mientras un número real es cualquier numéro que puedas pensar, como:</p>
+<div class="arithmatex">\[ 1, \quad 13.5, \quad -0.768, \quad \frac{3}{2}, \quad \sqrt{2}\]</div>
+<p>Los números imaginarios son aquellos que cuándo se elevan al cuadrado dan un resultado <em>negativo</em>. La unidad de un número imaginario es <span class="arithmatex">\(i\)</span></p>
+<div class="arithmatex">\[i = \sqrt{-1}\]</div>
+<p>Cuando elevamos <span class="arithmatex">\(i\)</span> al cudrado sucecede lo siguiente:</p>
+<div class="arithmatex">\[i^2 = -1\]</div>
+<p>Volviendo a los números complejo, así se ven,</p>
+<div class="arithmatex">\[ 1 + i, \quad 43 + 2i, \quad 0.95 - 3.2i, \quad -2 + \pi i\]</div>
+<p>Entonces, ya tenemos nuestra primera definición:</p>
+<div class="admonition note">
+<p class="admonition-title">Definición 1</p>
+<p>Un número complejo <span class="arithmatex">\(z\)</span> es definido como</p>
+<div class="arithmatex">\[\begin{equation}
+z = x + yi
+\end{equation}\]</div>
+<p>Donde <span class="arithmatex">\(x, y \in \mathbb{R}\)</span> e <span class="arithmatex">\(i\)</span> es la unidad imaginaria. Nos referimos a la parte real <span class="arithmatex">\(\mathbb{R}\)</span> y a la imaginaria de <span class="arithmatex">\(z\)</span> usando <em>Re</em> e <em>Im</em> de esta manera:</p>
+<div class="arithmatex">\[\begin{align}
+Re(z) = x \quad \text{and} \quad Im(z) &amp;= y
+\end{align}\]</div>
+</div>
+<p>Por lo tanto, los números complejos se expresan como <span class="arithmatex">\(z = Re(z) + iIm(z)\)</span></p>
+<p>También es común representar los números complejos <span class="arithmatex">\(z\)</span> con el punto <span class="arithmatex">\((x, y) = (Re(z), Im(z))\)</span> en el plano x,y; donde <span class="arithmatex">\(Re(z)\)</span> e <span class="arithmatex">\(Im(z)\)</span> serán llamadas <strong>coordinadas rectangulares</strong> de <span class="arithmatex">\(z\)</span>. En estos diagrmas, el eje-x será llamado el <em>eje real</em> y el eje-y será llamado el <em>eje imaginario</em></p>
+<figure>
+    <img alt="Números complejos cómo puntos sobre el plano" src="../figures/figura1.svg" />
+    <figcaption>Representación de números complejos cómo puntos sobre el plano-xy.</figcaption>
+</figure>
+<p>Una herramienta fundamental en la computación cuántica es el conjugado complejo, denotado como <span class="arithmatex">\(z^*\)</span>, el cual invierte el signo de la parte imaginaria.</p>
+<div class="arithmatex">\[\begin{equation}
+    z^* = x - yi
+\end{equation}\]</div>
+<p>En en plano complejo, el módulo es la distancia de un punto <span class="arithmatex">\((x, y)\)</span> al origen <span class="arithmatex">\((0, 0)\)</span>. Este mismo concepto, nos permite calcular probabilidades en sistemas cuánticos. Se define como el producto del número por su conjugado complejo:</p>
+<div class="arithmatex">\[\begin{align}
+    |z|^2 = z z^* &amp;= x^2 + y^2\\
+    |z| &amp;= \sqrt{x^2 + y^2}
+\end{align}\]</div>
+<figure>
+    <img alt="Módulo sobre el plano" src="../figures/figura2.svg" />
+    <figcaption>Representación del módulo sobre el plano-xy.</figcaption>
+</figure>
+<p>Un punto <span class="arithmatex">\((x, y)\)</span> en el plano-x,y también tiene coordenadas polares <span class="arithmatex">\((r, \theta)\)</span>, donde <span class="arithmatex">\(r\)</span> <em>(coordenada radial)</em> es la distancia al origen y <span class="arithmatex">\(\theta\)</span> <em>(coordenada angular)</em> es el ángulo entre el eje-x positivo y el segmento <span class="arithmatex">\(\bar{OP}\)</span> midiendo en sentido antihorario. Por lo tanto, se puede asignar a un número complejo <span class="arithmatex">\(z = x + iy\)</span> la coordenada polar del <span class="arithmatex">\(P = (x,y)\)</span> y viceversa.</p>
+<figure>
+    <img alt="Polares sobre el plano" src="../figures/figura3.svg" />
+    <figcaption>Representación coordenadas polares sobre el plano-xy.</figcaption>
+</figure>
+<p>Las ecuaciones que permiten hallar las coordenadas polares de un número complejo <span class="arithmatex">\(z\)</span> a partir de sus coordenadas rectangulares <span class="arithmatex">\((x, y)\)</span> se muestran a continuación:</p>
+<p>Si <span class="arithmatex">\(z = x + iy \neq 0\)</span>, establecemos</p>
+<div class="arithmatex">\[\begin{equation}
+    r = |z| = \sqrt{x^2 + y^2}
+\end{equation}\]</div>
+<div class="arithmatex">\[\begin{equation}
+    \theta = \begin{cases}
+        \tan^{-1} \frac{y}{x}, &amp; \text{si } x &gt; 0 \\
+        \tan^{-1} \frac{y}{x} + \pi, &amp; \text{si } x &lt; 0 \\
+        \pm \frac{\pi}{2}, &amp; \text{si } x = 0
+        \end{cases}
+\end{equation}\]</div>
+<p>Como podemos observar la coordenada radial de un número complejo es su módulo  y <span class="arithmatex">\(\theta\)</span> es la fase. Las fases relativas entre estados cuánticos son responsables de fenómenos como la interferencia, la cual es base para los algoritmos cuánticos acelerados. Voy a intentar hacer un apartado llamado glosario donde estarán, además de conceptos claves, funciones importantes. Ahora, si quisiesen pasar de coordenadas polares <span class="arithmatex">\((r, \theta)\)</span> a las rectagunlares <span class="arithmatex">\((x, y)\)</span> de un número complejo, se utilizaría la fórmula de Euler,</p>
+<div class="arithmatex">\[
+\begin{equation}
+x = r \cos \theta = |z| \cos \theta \qquad \qquad y = r \sin \theta = |z| \sin \theta
+\end{equation}
+\]</div>
+<p>También podmos utilizar esta fórmula para deducir la forma polar de <span class="arithmatex">\(z\)</span></p>
+<div class="arithmatex">\[
+\begin{equation}
+z = r(\cos \theta + i \sin \theta) = |z|(\cos \theta + i \sin \theta)
+\end{equation}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Definición 2 </p>
+<p>Para cualquier número complejo <span class="arithmatex">\(z\)</span>, su función exponencial se define como</p>
+<div class="arithmatex">\[
+\begin{equation}
+   e^z = \sum^{\infty}_{n=0} \frac{x^n}{n!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \frac{z^4}{4!} + \dots 
+\end{equation}
+\]</div>
+<p>FORMULA DE EULER - Un número complejo <span class="arithmatex">\(z\)</span> con coordenadas polares <span class="arithmatex">\((r, \theta)\)</span> puede ser expresado de la siguiente manera</p>
+<div class="arithmatex">\[
+\begin{equation}
+    z = r e^{i\theta} \qquad \text{or} \qquad z = |z| e^{i\theta} \label{eq:euler}
+\end{equation}
+\]</div>
+<p>denominada la forma exponencial de <span class="arithmatex">\(z\)</span></p>
+</div>
+<p>Como ejercicio intenten hacer la demostración <span class="arithmatex">\(\eqref{eq:euler}\)</span> para <span class="arithmatex">\(z=i\theta\)</span> y utlizando la recurrencia de las potencias de la unidad imaginaria. La respuesta va a estar en el apartado llamado <em>Proofs</em></p>
+<hr />
+<h2 id="02-notacion-bra-ket">0.2 Notación bra-ket</h2>
+<p>El lenguaje riguroso de la computación cuántica es el álgebra lineal sobre espacios vectoriales complejos, conocidos como espacios de Hilbert, como ya habíamos consolidado. Para evitar confusiones posteriores, es indispensable dominar la notación introducida por Paul Dirac, llamada <em>notación bra-ket</em>.</p>
+<p>En la notación de Dirac, un vector columna se escribe dentro de un símbolo llamado <strong>ket</strong>: <span class="arithmatex">\(|\psi\rangle\)</span>. El símbolo dentro del ket (<span class="arithmatex">\(\psi\)</span>, <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(1\)</span>) funciona como una etiqueta que identifica al vector.</p>
+<p>Para un solo qubit, el espacio de estados es un espacio vectorial complejo bidimensional (<span class="arithmatex">\(\mathbb{C}^2\)</span>). Elegimos dos vectores fundamentales, linealmente independientes y de longitud unitaria, que constituyen la base computacional. Estos dos <em>basis states</em> se definen explícitamente como:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    |0\rangle = \begin{pmatrix} 
+        1 \\
+        0
+    \end{pmatrix}, \qquad |1\rangle = \begin{pmatrix}
+        0 \\ 
+        1 
+    \end{pmatrix}
+\end{equation}
+\]</div>
+<p>Es crucial no confundir la etiqueta <span class="arithmatex">\(0\)</span> dentro de <span class="arithmatex">\(|0\rangle\)</span> con el número escalar cero o con el vector nulo <span class="arithmatex">\(\vec{0} = \begin{pmatrix}
+0 \\
+0 
+\end{pmatrix}\)</span>. El ket <span class="arithmatex">\(|0\rangle\)</span> es un vector perfectamente válido de norma uno que representa el análogo cuántico del estado clásico <span class="arithmatex">\(0\)</span>.</p>
+<p>Un <em>estado puro</em> (pure state) de un qubit es cualquier vector unitario <span class="arithmatex">\(|\psi\rangle\)</span> que puede escribirse como una combinación lineal o superposición de los estados de la base computacional:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    |\psi\rangle = \alpha |0\rangle + \beta |1\rangle = \alpha \begin{pmatrix}
+    1 \\ 
+    0
+    \end{pmatrix} + \beta \begin{pmatrix} 
+    0 \\
+    1 
+    \end{pmatrix} = \begin{pmatrix} 
+    \alpha \\
+    \beta    
+    \end{pmatrix}
+\end{equation}
+\]</div>
+<p>donde <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(\beta\)</span> son números complejos denominados <em>amplitudes de probabilidad</em> (probability amplitudes). De acuerdo con la regla de Born, si medimos el qubit en la base computacional, la probabilidad de obtener el resultado <span class="arithmatex">\(0\)</span> es <span class="arithmatex">\(|\alpha|^2\)</span> y la probabilidad de obtener <span class="arithmatex">\(1\)</span> es <span class="arithmatex">\(|\beta|^2\)</span>. Como la suma de probabilidades debe ser igual a 1, todo estado físico debe cumplir la condición de normalización:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    |\alpha|^2 + |\beta|^2 = 1.
+\end{equation}
+\]</div>
+<p>Además de la magnitud de las amplitudes, importa el signo o factor complejo que relaciona ambos términos. Por ejemplo, consideremos los dos estados siguientes:</p>
+<div class="arithmatex">\[
+\begin{equation}
+|+\rangle = \frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle, \qquad |-\rangle = \frac{1}{\sqrt{2}}|0\rangle - \frac{1}{\sqrt{2}}|1\rangle.
+\end{equation}
+\]</div>
+<p>En ambos casos, la probabilidad de medir <span class="arithmatex">\(0\)</span> o <span class="arithmatex">\(1\)</span> es exactamente <span class="arithmatex">\((1/\sqrt{2})^2 = 1/2 = 50\%\)</span>. Sin embargo, son estados físicamente distintos debido al signo menos frente a <span class="arithmatex">\(|1\rangle\)</span> en el estado <span class="arithmatex">\(|-\rangle\)</span>. A este signo o factor complejo relativo entre los términos de una superposición se le llama <em>fase relativa</em> (relative phase), y gobierna cómo interfieren los estados cuánticos.</p>
+<hr />
+<h2 id="03-daggers">0.3 Daggers</h2>
+<p>El operador "daga" (dagger), denotado por el símbolo <span class="arithmatex">\(\dagger\)</span>, es fundamental para conectar kets con bras y operadores con sus adjuntos. Matemáticamente, representa la operación de transposición conjugada (o adjunto hermitiano).</p>
+<p>Para cualquier matriz <span class="arithmatex">\(A\)</span>, su matriz adjunta <span class="arithmatex">\(A^\dagger\)</span> se define tomando la matriz transpuesta y aplicando el conjugado complejo a cada una de sus entradas:</p>
+<div class="arithmatex">\[A^\dagger = (A^T)^*\]</div>
+<p>Como se estableció en la notación de Dirac, aplicar la operación daga a un ket produce el bra correspondiente, y viceversa:</p>
+<div class="arithmatex">\[
+(|\psi\rangle)^\dagger = \langle\psi|
+\]</div>
+<div class="arithmatex">\[
+(\langle\psi|)^\dagger = |\psi\rangle
+\]</div>
+<p><strong>Propiedades de la operación <span class="arithmatex">\(\dagger\)</span>:</strong>
+Al aplicar la operación daga sobre productos de matrices o vectores, el orden de los elementos se invierte. Para operadores <span class="arithmatex">\(A\)</span> y <span class="arithmatex">\(B\)</span>, y escalares complejos <span class="arithmatex">\(c\)</span>:
+* <span class="arithmatex">\((cA)^\dagger = c^* A^\dagger\)</span>
+* <span class="arithmatex">\((A B)^\dagger = B^\dagger A^\dagger\)</span>
+* <span class="arithmatex">\((A |\psi\rangle)^\dagger = \langle\psi| A^\dagger\)</span></p>
+<p>Esta operación es clave para definir operadores Hermitianos y matrices unitarias, los cuales son los bloques constructores de la evolución de sistemas cuánticos.</p>
+<hr />
+<h2 id="04-operators">0.4 Operators</h2>
+<p>En mecánica cuántica, los cambios y transformaciones sobre los estados de un sistema se describen mediante operadores lineales. Un operador lineal <span class="arithmatex">\(A\)</span> actúa sobre el espacio de Hilbert <span class="arithmatex">\(\mathcal{H}\)</span>, tomando un estado ket y mapeándolo a otro:</p>
+<div class="arithmatex">\[A|\psi\rangle = |\phi\rangle\]</div>
+<p>Matricialmente, si el espacio de estados tiene dimensión <span class="arithmatex">\(n\)</span>, el operador se representa como una matriz compleja de <span class="arithmatex">\(n \times n\)</span>. Existen dos clases de operadores que son de vital importancia en la información cuántica:</p>
+<p><strong>Operadores Unitarios (<span class="arithmatex">\(U\)</span>)</strong>
+Garantizan que la evolución de un sistema cuántico cerrado conserve la normalización de las probabilidades. Se definen por la propiedad de que su adjunto es igual a su inversa:</p>
+<div class="arithmatex">\[U^\dagger U = U U^\dagger = I\]</div>
+<p>Donde <span class="arithmatex">\(I\)</span> es la matriz identidad. Las compuertas cuánticas (como la compuerta Hadamard o Pauli-X) son, por definición, operadores unitarios.</p>
+<p><strong>Operadores Hermitianos (o Auto-adjuntos)</strong>
+Representan variables observables físicamente mensurables (como la energía, la posición, o el espín). Un operador <span class="arithmatex">\(H\)</span> es Hermitiano si es igual a su propio adjunto:</p>
+<div class="arithmatex">\[H = H^\dagger\]</div>
+<p>Esta propiedad asegura que los resultados de cualquier medición cuántica sean siempre valores reales.</p>
+<hr />
+<h2 id="05-eigenvalores-y-eigenvectores">0.5 Eigenvalores y eigenvectores</h2>
+<p>En álgebra lineal, dado un operador cuadrado <span class="arithmatex">\(M\)</span> y un vector no nulo <span class="arithmatex">\(|v\rangle\)</span>, si al aplicar la matriz sobre el vector obtenemos el mismo vector multiplicado por un escalar <span class="arithmatex">\(\lambda\)</span>, escribimos:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    M|v\rangle = \lambda |v\rangle.
+\end{equation}
+\]</div>
+<p>En esta ecuación, <span class="arithmatex">\(|v\rangle\)</span> recibe el nombre de <em>eigenvector</em> (vector propio) de <span class="arithmatex">\(M\)</span>, y el escalar <span class="arithmatex">\(\lambda\)</span> recibe el nombre de <em>eigenvalor</em> (valor propio) asociado. Al conjunto de todos los eigenvectores que comparten un mismo eigenvalor <span class="arithmatex">\(\lambda\)</span> se le llama <em>eigenespacio</em> (eigenspace).</p>
+<p>Observando los cálculos anteriores para la matriz <span class="arithmatex">\(Z\)</span>:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    Z|0\rangle = (+1)|0\rangle, \qquad Z|1\rangle = (-1)|1\rangle,
+\end{equation}
+\]</div>
+<p>vemos inmediatamente que <span class="arithmatex">\(|0\rangle\)</span> es un eigenvector de <span class="arithmatex">\(Z\)</span> con eigenvalor <span class="arithmatex">\(+1\)</span>, y <span class="arithmatex">\(|1\rangle\)</span> es un eigenvector de <span class="arithmatex">\(Z\)</span> con eigenvalor <span class="arithmatex">\(-1\)</span>. Cuando un operador <span class="arithmatex">\(M\)</span> deja un estado completamente invariante; es decir, cuando el eigenvalor es estrictamente <span class="arithmatex">\(+1\)</span> (<span class="arithmatex">\(M|\psi\rangle = |\psi\rangle\)</span>), decimos que el operador <span class="arithmatex">\(M\)</span> <em>estabiliza</em> (stabilizes) al estado <span class="arithmatex">\(|\psi\rangle\)</span>.</p>
+<p>Una matriz cuadrada <span class="arithmatex">\(M\)</span> se dice <em>diagonalizable</em> si existe una base formada íntegramente por sus eigenvectores; en esa base, la matriz se representa con sus eigenvalores en la diagonal principal y ceros fuera de ella. Las matrices de Pauli son matrices hermíticas (<span class="arithmatex">\(M^\dagger = M\)</span>) y unitarias (<span class="arithmatex">\(M^\dagger M = I\)</span>). Por el teorema espectral, todo operador hermítico es diagonalizable, tiene eigenvalores reales (para <span class="arithmatex">\(X, Y, Z\)</span> sus eigenvalores son siempre <span class="arithmatex">\(+1\)</span> y <span class="arithmatex">\(-1\)</span>) y sus eigenvectores correspondientes a distintos eigenvalores son siempre ortogonales entre sí. Además, si hablamos de la matrices de Pauli elevadas al cuadrado, estas son iguales a la identidad:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    X^2 = Y^2 = Z^2 = I.
+\end{equation}
+\]</div>
+<hr />
+<h2 id="06-espacio-vectorial">0.6 Espacio vectorial</h2>
+<p>En el mundo de la física, se utilizan los vectores euclidianos para representar magnitudes físicas como lo son la velocidad y la fuerza. Nosotros podemos sumar dos velocidades, el resultado será una tercera velocidad y también sabemos que la multiplicación de un vector de velocidad con cualquier número real (un escalar) es otro vector de velocidad. Por lo tanto una combinación lineal de vectores es otro vector. Entonces, ¿qué es un vector? </p>
+<div class="admonition note">
+<p class="admonition-title">Definición 3</p>
+<p>Sea <span class="arithmatex">\(\mathcal{V}\)</span> un conjunto de elementos denominados <em>vectores</em> que satisfacen los siguentes axiomas.</p>
+<p><strong>(A)</strong> Cada par, <span class="arithmatex">\(x\)</span> y <span class="arithmatex">\(y\)</span>, de vectores en <span class="arithmatex">\(\mathcal{V}\)</span> le corresponde un vector <span class="arithmatex">\(x + y\)</span>, llamado la <em>cerradura bajo la suma</em>, de tal manera que</p>
+<ol>
+<li>la adición es conmutativa, <span class="arithmatex">\(x + y = y + x\)</span>,</li>
+<li>la adición es asociativa, <span class="arithmatex">\(x + (y + z) = (x + y) + z\)</span>,</li>
+<li>existe en <span class="arithmatex">\(\mathcal{V}\)</span> un único vector <span class="arithmatex">\(0\)</span> (llamado el <em>vector cero</em>) tal que <span class="arithmatex">\(x + 0 = x\)</span> para todo vector <span class="arithmatex">\(x\)</span>, y</li>
+<li>para cada <span class="arithmatex">\(x\)</span> en <span class="arithmatex">\(\mathcal{V}\)</span> existe un elemento <span class="arithmatex">\(-x\)</span> en <span class="arithmatex">\(\mathcal{V}\)</span> tal que <span class="arithmatex">\(x + (-x) = 0\)</span>.</li>
+</ol>
+<p><strong>(B)</strong> Cada par, <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(x\)</span>, donde <span class="arithmatex">\(\alpha\)</span> es un escalar y <span class="arithmatex">\(x\)</span> es un vector en <span class="arithmatex">\(\mathcal{V}\)</span>, le corresponde un vector <span class="arithmatex">\(\alpha x\)</span> en <span class="arithmatex">\(\mathcal{V}\)</span>, llamado el <em>cerradura bajo multiplicación escalar</em> de <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(x\)</span>, de tal manera que</p>
+<ol>
+<li>la multiplicación por escalares es asociativa, <span class="arithmatex">\(\alpha(\beta x) = (\alpha\beta)x\)</span>, y</li>
+<li><span class="arithmatex">\(1x = x\)</span> para todo vector <span class="arithmatex">\(x\)</span>.</li>
+</ol>
+<p><strong>(C)</strong> </p>
+<ol>
+<li>La multiplicación por escalares es distributiva con respecto a la adición vectorial, <span class="arithmatex">\(\alpha(x + y) = \alpha x + \alpha\)</span> y, por último</li>
+<li>La multiplicación por vectores es distributiva con respecto a la adición escalar, <span class="arithmatex">\((\alpha + \beta) x = \alpha x + \beta x\)</span></li>
+</ol>
+</div>
+<p>En nuestro caso, dónde los escalares pertenecen a los números complejos <span class="arithmatex">\(\mathbb{C}\)</span>, trabajamos en un espacio vectorial complejo. En computación cuántica, se trabaja específicamente con espacios de Hilbert de dimensión finita, que son espacios vectoriales complejos dotados de un producto interno.</p>
+<p>Para definir un sistema, requerimos establecer una base. Los estados base son vectores linealmente independientes que componen el espacio vectorial de tal manera que cualquier vector del sistema puede ser expresado como una combinación lineal de ellos. Si un espacio tiene dimensión <span class="arithmatex">\(n\)</span>, una base estará conformada exactamente por <span class="arithmatex">\(n\)</span> vectores <span class="arithmatex">\(\{v_1, v_2, \dots, v_n\}\)</span>.</p>
+<p>Un vector genérico en el espacio puede escribirse como una matriz columna (en un espacio de dimensión 2, correspondiente a un qubit):</p>
+<div class="arithmatex">\[
+v = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}
+\]</div>
+<h3 id="061-producto-interno-y-ortogonalidad">0.6.1 Producto Interno y Ortogonalidad</h3>
+<p>Para cada vector columna <span class="arithmatex">\(|\psi\rangle\)</span> (un <em>ket</em>), existe un vector fila correspondiente llamado <em>bra</em>, denotado como <span class="arithmatex">\(\langle\psi|\)</span>. Matemáticamente, el bra se obtiene tomando la matriz transpuesta del ket y aplicando el conjugado complejo a cada una de sus entradas (operación conocida como adjunta o <em>dagger</em>, <span class="arithmatex">\(|\psi\rangle^\dagger\)</span>):</p>
+<div class="arithmatex">\[
+\begin{equation}
+    \text{Si } |\psi\rangle = \begin{pmatrix} 
+        \alpha \\ 
+        \beta 
+    \end{pmatrix}, \quad \text{entonces } \langle\psi| = |\psi\rangle^\dagger = \begin{pmatrix} 
+        \alpha^* &amp; \beta^* 
+    \end{pmatrix},
+\end{equation}
+\]</div>
+<p>donde <span class="arithmatex">\(\alpha^*\)</span> denota el complejo conjugado de <span class="arithmatex">\(\alpha\)</span>. Para los estados de la base computacional, cuyas entradas son reales, tenemos simplemente:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    \langle 0| = \begin{pmatrix}
+        1 &amp; 0 
+    \end{pmatrix}, \qquad \langle 1| = \begin{pmatrix} 
+        0 &amp; 1 
+    \end{pmatrix}.
+\end{equation}
+\]</div>
+<p>Cuando juntamos un bra a la izquierda y un ket a la derecha, escribimos <span class="arithmatex">\(\langle\phi|\psi\rangle\)</span>. Esta expresión representa el *<em>producto interno</em> (inner product) entre ambos vectores, que se ejecuta multiplicando el vector fila <span class="arithmatex">\(\langle\phi|\)</span> por el vector columna <span class="arithmatex">\(|\psi\rangle\)</span>, produciendo un único número complejo:</p>
+<div class="arithmatex">\[
+\begin{equation}
+    \langle\phi|\psi\rangle = \begin{pmatrix} 
+        \gamma^* &amp; \delta^* 
+    \end{pmatrix} \begin{pmatrix} 
+        \alpha \\ 
+        \beta 
+    \end{pmatrix} = \gamma^*\alpha + \delta^*\beta.
+\end{equation}
+\]</div>
+<p>Dos estados cuánticos <span class="arithmatex">\(|\phi\rangle\)</span> y <span class="arithmatex">\(|\psi\rangle\)</span> se dicen <strong>ortogonales</strong> (orthogonal) si su producto interno es estrictamente igual a cero: <span class="arithmatex">\(\langle\phi|\psi\rangle = 0\)</span>. Físicamente, la ortogonalidad significa que ambos estados son completamente distinguibles mediante una medición adecuada. Comprobemos a mano que los estados de la base computacional son ortogonales y tienen norma uno:</p>
+<div class="arithmatex">\[
+\begin{align}
+    \langle 0|0\rangle &amp;= \begin{pmatrix}
+    1 &amp; 0 
+    \end{pmatrix} \begin{pmatrix} 
+    1 \\
+    0 
+    \end{pmatrix} = (1)(1) + (0)(0) = 1, \\
+    \langle 1|0\rangle &amp;= \begin{pmatrix} 
+    0 &amp; 1 
+    \end{pmatrix} \begin{pmatrix} 
+    1 \\ 
+    0 
+    \end{pmatrix} = (0)(1) + (1)(0) = 0.
+\end{align}
+\]</div>
+<p>Por cumplir ambas condiciones (ser ortogonales entre sí y tener longitud unitaria), decimos que <span class="arithmatex">\(\{|0\rangle, |1\rangle\}\)</span> forma una <em>base ortonormal</em>.</p>
+<hr />
+<h2 id="07-geometria">0.7 Geometría</h2>
+<p>La geometría de los espacios cuánticos se deriva de las propiedades del producto interno. A diferencia del espacio euclidiano clásico, la geometría cuántica abarca dimensiones complejas.</p>
+<p>Para un sistema de dos niveles (un solo qubit), la restricción de normalización (<span class="arithmatex">\(|\alpha|^2 + |\beta|^2 = 1\)</span>) y el hecho de que la fase global de un estado cuántico es inobservable (no afecta las probabilidades de medición), permiten parametrizar cualquier estado puro de un qubit usando dos ángulos reales, <span class="arithmatex">\(\theta\)</span> y <span class="arithmatex">\(\varphi\)</span>:</p>
+<div class="arithmatex">\[|\psi\rangle = \cos\left(\frac{\theta}{2}\right)|0\rangle + e^{i\varphi}\sin\left(\frac{\theta}{2}\right)|1\rangle\]</div>
+<p>Esta parametrización da lugar a la <strong>esfera de Bloch</strong>, una representación geométrica tridimensional donde todo estado puro corresponde a un punto en la superficie de una esfera unitaria. En esta geometría, la ortogonalidad tiene una representación visual peculiar: dos vectores ortogonales en el espacio de Hilbert complejo (donde <span class="arithmatex">\(\langle\phi|\psi\rangle = 0\)</span>) se representan como puntos antípodas en polos opuestos de la esfera de Bloch (por ejemplo, los estados <span class="arithmatex">\(|0\rangle\)</span> y <span class="arithmatex">\(|1\rangle\)</span>).</p>
+<p>El valor absoluto del producto interno al cuadrado, <span class="arithmatex">\(|\langle\phi|\psi\rangle|^2\)</span>, puede interpretarse geométricamente como la medida de la superposición (overlap) o la "cercanía" entre dos estados.</p>
+<p>--</p>
+<h2 id="08-outer-products">0.8 Outer products</h2>
+<p>Mientras que el producto interno (bra-ket, <span class="arithmatex">\(\langle\phi|\psi\rangle\)</span>) resulta en un escalar, el producto externo (ket-bra) resulta en un operador lineal. </p>
+<p>El producto externo entre un ket <span class="arithmatex">\(|\phi\rangle\)</span> y un bra <span class="arithmatex">\(\langle\psi|\)</span> se denota como:</p>
+<div class="arithmatex">\[|\phi\rangle\langle\psi|\]</div>
+<p>Para entender su funcionamiento, basta aplicarlo sobre un estado arbitrario <span class="arithmatex">\(|\chi\rangle\)</span>. Por asociatividad del álgebra, el resultado es el vector <span class="arithmatex">\(|\phi\rangle\)</span> escalado por el número complejo resultante del producto interno <span class="arithmatex">\(\langle\psi|\chi\rangle\)</span>:</p>
+<div class="arithmatex">\[(|\phi\rangle\langle\psi|)|\chi\rangle = |\phi\rangle(\langle\psi|\chi\rangle) = \langle\psi|\chi\rangle |\phi\rangle\]</div>
+<p><strong>Proyectores y Relación de Completitud</strong>
+Un caso fundamental del producto externo es el proyector ortogonal sobre el subespacio definido por un estado normalizado <span class="arithmatex">\(|\psi\rangle\)</span>, denotado como <span class="arithmatex">\(P = |\psi\rangle\langle\psi|\)</span>. </p>
+<p>Si tomamos un conjunto completo de estados base ortonormales <span class="arithmatex">\(\{|i\rangle\}\)</span>, la suma de sus productos externos forma la relación de completitud (o resolución de la identidad):</p>
+<div class="arithmatex">\[\sum_i |i\rangle\langle i| = I\]</div>
+<p>Esta identidad es una herramienta algebraica indispensable que se inserta frecuentemente entre operadores para simplificar expresiones o realizar cambios de base en mecánia cuántica.</p>
+<hr />
+<h2 id="09-the-trace">0.9 The trace</h2>
+<p>La traza de una matriz cuadrada <span class="arithmatex">\(A\)</span>, denotada como $ ext{Tr}(A)$, se define como la suma de los elementos de su diagonal principal. En notación de Dirac con respecto a una base ortonormal <span class="arithmatex">\(\{\vert{}i\rangle\}\)</span>:</p>
+<div class="arithmatex">\[  ext{Tr}(A) = \sum_i \langle i\vert{}A\vert{}i\rangle\]</div>
+<p>Una de las propiedades más importantes de la traza en la mecánica cuántica es su invarianza cíclica. Para matrices <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(B\)</span> y <span class="arithmatex">\(C\)</span> (asumiendo que sus dimensiones permiten la multiplicación):</p>
+<div class="arithmatex">\[  ext{Tr}(ABC) =  ext{Tr}(CAB) =  ext{Tr}(BCA)\]</div>
+<p>Esta propiedad es especialmente útil al evaluar productos externos. La traza del producto externo entre un ket y un bra resulta ser igual a su producto interno:</p>
+<div class="arithmatex">\[  ext{Tr}(\vert{}\psi\rangle\langle\phi\vert{}) = \langle\phi\vert{}\psi\rangle\]</div>
+<p>La traza también es invariante bajo cambios de base (transformaciones unitarias), lo que significa que $    ext{Tr}(U A U^\dagger) =    ext{Tr}(A)$, haciendo de la traza una herramienta independiente del sistema de coordenadas elegido.</p>
+<hr />
+<h2 id="010-some-useful-identities">0.10 Some useful identities</h2>
+<p>El producto tensorial (<span class="arithmatex">\(\otimes\)</span>) es la operación matemática que nos permite unir varios sistemas cuánticos aislados. Al aplicar el producto tensorial, se multiplican las dimensiones de los qubits para formar un sistema compuesto más grande. Si tenemos un espacio <span class="arithmatex">\(\mathcal{H}_A\)</span> de dimensión <span class="arithmatex">\(n\)</span> y <span class="arithmatex">\(\mathcal{H}_B\)</span> de dimensión <span class="arithmatex">\(m\)</span>, el espacio compuesto <span class="arithmatex">\(\mathcal{H}_A \otimes \mathcal{H}_B\)</span> tiene dimensión <span class="arithmatex">\(nm\)</span>.</p>
+<p>Algunas identidades fundamentales para manipular operadores y estados compuestos son:</p>
+<ol>
+<li><strong>Distribución escalar:</strong> <span class="arithmatex">\(c(A \otimes B) = (cA) \otimes B = A \otimes (cB)\)</span></li>
+<li><strong>Producto mixto:</strong> Para operadores <span class="arithmatex">\(A, B, C, D\)</span>, se cumple que:
+   $<span class="arithmatex">\((A \otimes B)(C \otimes D) = (AC) \otimes (BD)\)</span>$</li>
+<li><strong>Aplicación sobre estados:</strong> Cuando operadores actúan sobre estados compuestos:
+   $<span class="arithmatex">\((A \otimes B)(\vert{}\psi\rangle \otimes \vert{}\phi\rangle) = (A\vert{}\psi\rangle) \otimes (B\vert{}\phi\rangle)\)</span>$</li>
+<li><strong>Adjunto y Traza del producto tensorial:</strong>
+   $<span class="arithmatex">\((A \otimes B)^\dagger = A^\dagger \otimes B^\dagger\)</span>$
+   $$   ext{Tr}(A \otimes B) =  ext{Tr}(A)  ext{Tr}(B)$$</li>
+</ol>
+<hr />
+<h2 id="011-probabilities">0.11 Probabilities</h2>
+<p>La conexión entre el formalismo matemático de la mecánica cuántica y el mundo físico observable se rige por la Regla de Born. </p>
+<p>Si medimos un estado cuántico <span class="arithmatex">\(\vert{}\psi\rangle\)</span> utilizando un conjunto de operadores de medición <span class="arithmatex">\(\{M_m\}\)</span>, donde <span class="arithmatex">\(m\)</span> denota los posibles resultados, la probabilidad de obtener el resultado <span class="arithmatex">\(m\)</span> está dada por:</p>
+<div class="arithmatex">\[p(m) = \langle\psi\vert{} M_m^\dagger M_m \vert{}\psi\rangle\]</div>
+<p>Para que estas probabilidades sean físicamente válidas, deben sumar a 1, lo que impone la condición de completitud sobre los operadores de medición: <span class="arithmatex">\(\sum_m M_m^\dagger M_m = I\)</span>.</p>
+<p>Si la medición se realiza sobre una base ortonormal específica, digamos <span class="arithmatex">\(\{\vert{}m\rangle\}\)</span>, los operadores son proyectores de la forma <span class="arithmatex">\(M_m = \vert{}m\rangle\langle m\vert{}\)</span>. La Regla de Born se reduce entonces a la amplitud de probabilidad al cuadrado:</p>
+<div class="arithmatex">\[p(m) = \vert{}\langle m\vert{}\psi\rangle\vert{}^2\]</div>
+<p>Finalmente, el valor esperado (o promedio estadístico) de un observable descrito por un operador Hermitiano <span class="arithmatex">\(A\)</span> sobre un estado <span class="arithmatex">\(\vert{}\psi\rangle\)</span> se calcula de forma compacta como:</p>
+<div class="arithmatex">\[\langle A \rangle = \langle\psi\vert{}A\vert{}\psi\rangle\]</div>
+<hr />
+<h3 id="referencias-bibliograficas">Referencias bibliográficas</h3>
+<ul>
+<li>Bahri-Nunziante, D. (2018). Complex Numbers. In Rutgers.edu (p. 28). https://sites.math.rutgers.edu/~jg1314/152/notes/complexnumbers.pdf</li>
+<li>Dirac, P. A. M. (1958). <em>The Principles of Quantum Mechanics</em> (4th ed.). Oxford University Press.</li>
+<li>Halmos, P. R. (1958). <em>Finite-Dimensional Vector Spaces</em>. Springer.</li>
+<li>Kaye, P., Laflamme, R., &amp; Mosca, M. (2007). <em>An Introduction to Quantum Computing</em>. Oxford University Press. </li>
+<li>Nielsen, M. A., &amp; Chuang, I. L. (2010). <em>Quantum Computation and Quantum Information</em>. Cambridge University Press. </li>
+<li>Pierce, Rod. (2026). "Complex Numbers". Math Is Fun. Retrieved 22 Sep 2026 from https://www.mathsisfun.com/numbers/complex-numbers.html</li>
+<li>Rieffel, E. G., &amp; Polak, W. H. (2011). <em>Quantum Computing: A Gentle Introduction</em>. MIT Press. (Capítulo 2: Quantum Mechanics Basics).</li>
+<li>Shankar, R. (1994). <em>Principles of Quantum Mechanics</em> (2nd ed.). Springer. (Capítulo 1: Mathematical Introduction).</li>
+<li>Von Neumann, J. (2018). <em>Mathematical Foundations of Quantum Mechanics</em>. Princeton University Press. </li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

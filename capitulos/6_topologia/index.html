@@ -1,0 +1,1762 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../5_FaultTolerance/">
+      
+      
+        <link rel="next" href="../../recursos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>6. Fundamentos topológicos - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fundamentos-topologicos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Fundamentos topológicos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_CodigoEstabilizadorCSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_FundamentosCorreccionErrores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_FaultTolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-ciudad-de-las-celdas-y-la-red-dual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La Ciudad de las Celdas y la Red Dual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La Ciudad de las Celdas y la Red Dual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-pasa-si-creamos-un-mundo-espejo-la-red-dual-lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué pasa si creamos un "Mundo Espejo"? (La Red Dual \(\Lambda^*\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-el-algebra-de-las-cadenas-sobre-mathbbf_2-aritmetica-sin-signos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. El Álgebra de las Cadenas sobre \(\mathbb{F}_2\) (Aritmética sin Signos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. El Álgebra de las Cadenas sobre \(\mathbb{F}_2\) (Aritmética sin Signos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-2-dos-pasos-iguales-borran-la-huella" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 2: "Dos Pasos Iguales Borran la Huella"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definicion-formal-de-p-cadenas-c_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definición Formal de \(p\)-Cadenas (\(C_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-el-operador-frontera-partial-y-el-lema-fundamental-de-la-topologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. El Operador Frontera (\(\partial\)) y el Lema Fundamental de la Topología
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. El Operador Frontera (\(\partial\)) y el Lema Fundamental de la Topología">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-actua-partial-en-cada-dimension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Cómo actúa \(\partial\) en cada dimensión?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-3-la-frontera-de-una-frontera-es-siempre-nada-partial2-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 3: "La Frontera de una Frontera es Siempre Nada" (\(\partial^2 = 0\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ciclos-z_p-fronteras-b_p-y-el-corazon-de-la-homologia-h_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ciclos (\(Z_p\)), Fronteras (\(B_p\)) y el Corazón de la Homología (\(H_p\))
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Ciclos (\(Z_p\)), Fronteras (\(B_p\)) y el Corazón de la Homología (\(H_p\))">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-los-ciclos-z_p-ker-partial_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Los Ciclos (\(Z_p = \ker \partial_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-las-fronteras-b_p-operatornameim-partial_p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Las Fronteras (\(B_p = \operatorname{im} \partial_{p+1}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mnemotecnia-visual-4-el-lazo-en-la-esfera-vs-el-lazo-en-la-rosquilla-toro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mnemotecnia Visual 4: El Lazo en la Esfera vs. El Lazo en la Rosquilla (Toro)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-el-grupo-de-homologia-h_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 El Grupo de Homología (\(H_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-co-cadenas-cp-co-frontera-delta-y-cohomologia-hp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Co-cadenas (\(C^p\)), Co-frontera (\(\delta\)) y Cohomología (\(H^p\))
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Co-cadenas (\(C^p\)), Co-frontera (\(\delta\)) y Cohomología (\(H^p\))">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-5-la-co-frontera-delta-es-la-frontera-partial-del-mundo-espejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 5: "La Co-frontera (\(\delta\)) es la Frontera (\(\partial^*\)) del Mundo Espejo"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabla-resumen-de-traduccion-topologia-longleftrightarrow-fisica-cuantica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla Resumen de Traducción Topología \(\longleftrightarrow\) Física Cuántica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-topologia-espacio-temporal-3d-el-salto-a-circuitos-ruidosos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Topología Espacio-Temporal (3D): El Salto a Circuitos Ruidosos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Topología Espacio-Temporal (3D): El Salto a Circuitos Ruidosos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mnemotecnia-visual-6-el-bloque-de-queso-suizo-en-3d-espacio-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mnemotecnia Visual 6: El Bloque de Queso Suizo en 3D (Espacio-Tiempo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7_surfacecodes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Códigos de Superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-ciudad-de-las-celdas-y-la-red-dual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La Ciudad de las Celdas y la Red Dual
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La Ciudad de las Celdas y la Red Dual">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-pasa-si-creamos-un-mundo-espejo-la-red-dual-lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué pasa si creamos un "Mundo Espejo"? (La Red Dual \(\Lambda^*\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-el-algebra-de-las-cadenas-sobre-mathbbf_2-aritmetica-sin-signos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. El Álgebra de las Cadenas sobre \(\mathbb{F}_2\) (Aritmética sin Signos)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. El Álgebra de las Cadenas sobre \(\mathbb{F}_2\) (Aritmética sin Signos)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-2-dos-pasos-iguales-borran-la-huella" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 2: "Dos Pasos Iguales Borran la Huella"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definicion-formal-de-p-cadenas-c_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definición Formal de \(p\)-Cadenas (\(C_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-el-operador-frontera-partial-y-el-lema-fundamental-de-la-topologia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. El Operador Frontera (\(\partial\)) y el Lema Fundamental de la Topología
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. El Operador Frontera (\(\partial\)) y el Lema Fundamental de la Topología">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-actua-partial-en-cada-dimension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Cómo actúa \(\partial\) en cada dimensión?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-3-la-frontera-de-una-frontera-es-siempre-nada-partial2-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 3: "La Frontera de una Frontera es Siempre Nada" (\(\partial^2 = 0\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ciclos-z_p-fronteras-b_p-y-el-corazon-de-la-homologia-h_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ciclos (\(Z_p\)), Fronteras (\(B_p\)) y el Corazón de la Homología (\(H_p\))
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Ciclos (\(Z_p\)), Fronteras (\(B_p\)) y el Corazón de la Homología (\(H_p\))">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-los-ciclos-z_p-ker-partial_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Los Ciclos (\(Z_p = \ker \partial_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-las-fronteras-b_p-operatornameim-partial_p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Las Fronteras (\(B_p = \operatorname{im} \partial_{p+1}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mnemotecnia-visual-4-el-lazo-en-la-esfera-vs-el-lazo-en-la-rosquilla-toro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mnemotecnia Visual 4: El Lazo en la Esfera vs. El Lazo en la Rosquilla (Toro)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-el-grupo-de-homologia-h_p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 El Grupo de Homología (\(H_p\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-co-cadenas-cp-co-frontera-delta-y-cohomologia-hp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Co-cadenas (\(C^p\)), Co-frontera (\(\delta\)) y Cohomología (\(H^p\))
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Co-cadenas (\(C^p\)), Co-frontera (\(\delta\)) y Cohomología (\(H^p\))">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regla-mnemotecnica-5-la-co-frontera-delta-es-la-frontera-partial-del-mundo-espejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regla Mnemotécnica 5: "La Co-frontera (\(\delta\)) es la Frontera (\(\partial^*\)) del Mundo Espejo"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabla-resumen-de-traduccion-topologia-longleftrightarrow-fisica-cuantica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla Resumen de Traducción Topología \(\longleftrightarrow\) Física Cuántica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-topologia-espacio-temporal-3d-el-salto-a-circuitos-ruidosos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Topología Espacio-Temporal (3D): El Salto a Circuitos Ruidosos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Topología Espacio-Temporal (3D): El Salto a Circuitos Ruidosos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mnemotecnia-visual-6-el-bloque-de-queso-suizo-en-3d-espacio-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mnemotecnia Visual 6: El Bloque de Queso Suizo en 3D (Espacio-Tiempo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fundamentos-topologicos">Fundamentos topológicos</h1>
+<p>En la física convencional y en los códigos de corrección de errores clásicos, nos importa <strong>dónde</strong> está exactamente cada partícula o bit. En la topología, la distancia exacta y la forma rígida desaparecen; lo único que sobrevive es <strong>cómo están conectadas las piezas</strong> y <strong>qué agujeros tiene el espacio</strong>. En este capítulo se intentará implemtar herramientas mnemotécnicas para intentar anclar estos conceptos abstractos de la <em>topología combinatoria</em> y la <em>homología sobre el campo binario <span class="arithmatex">\(\mathbb{F}_2\)</span></em> directamente para entender por qué un qubit protegido topológicamente es inmune al ruido local.</p>
+<hr />
+<h2 id="1-la-ciudad-de-las-celdas-y-la-red-dual">1. La Ciudad de las Celdas y la Red Dual</h2>
+<p>Antes de escribir una sola ecuación, construyamos un <em>Mind Palace</em> que se usará a lo largo del capítulo y del siguiente: <strong>La Ciudad de los Canales</strong>, que será nada más y nada menos que el <em>toro topológico</em>.</p>
+<p>Imaginemos una ciudad construida sobre la superficie de una rosquilla, que sería un toro, <span class="arithmatex">\(\mathbb{T}^2\)</span>. Esta ciudad está organizada en una cuadrícula perfecta (lattice) de calles que se cruzan:</p>
+<ul>
+<li>
+<p><em>Los Cruces (<span class="arithmatex">\(0\)</span>-celdas, <span class="arithmatex">\(V\)</span>):</em> Son las esquinas donde se encuentran cuatro calles.</p>
+</li>
+<li>
+<p><em>Las Calles (<span class="arithmatex">\(1\)</span>-celdas, <span class="arithmatex">\(E\)</span>):</em> Son los tramos de calle entre dos esquinas. Aquí viven los qubits físicos. Cada calle tiene un guardia (un qubit) parado justo en el medio.</p>
+</li>
+<li>
+<p><em>Las Cuadras (<span class="arithmatex">\(2\)</span>-celdas, <span class="arithmatex">\(F\)</span>):</em> Son los bloques cuadrados de edificios rodeados por cuatro calles. En la literatura de Kitaev, estas caras se llaman <em>plaquettes</em>.</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Regla Mnemotécnica 1: <strong>V-E-F (0-1-2)</strong></p>
+<p>Para nunca olvidar la dimensión geométrica de los objetos en una red celular (<em>cell complex</em>):</p>
+<ul>
+<li>
+<p><strong>V</strong>ertices <span class="arithmatex">\(\rightarrow\)</span> Dimensión <span class="arithmatex">\(0\)</span>, son puntos y no tienen ni largo, ni ancho.</p>
+</li>
+<li>
+<p><strong>E</strong>dges <span class="arithmatex">\(\rightarrow\)</span> Dimensión <span class="arithmatex">\(1\)</span> son líneas, tienen largo y es aquí donde residen los qubits.</p>
+</li>
+<li>
+<p><strong>F</strong>aces (<em>plaquettes</em>) <span class="arithmatex">\(\rightarrow\)</span> Dimensión <span class="arithmatex">\(2\)</span>, son superficies y tienen área.</p>
+</li>
+</ul>
+</div>
+<h3 id="que-pasa-si-creamos-un-mundo-espejo-la-red-dual-lambda">¿Qué pasa si creamos un "Mundo Espejo"? (La Red Dual <span class="arithmatex">\(\Lambda^*\)</span>)</h3>
+<p>En <em>Topological quantum memory</em> (2001), los autores hablan constantemente de la <strong>red original</strong> (<span class="arithmatex">\(\Lambda\)</span>) y la <strong>red dual</strong> (<span class="arithmatex">\(\Lambda^*\)</span>). La mnemotecnia para construir la red dual sin equivocarte jamás es <strong>El Ritual de la Inversión Dimensional</strong>:</p>
+<ol>
+<li>
+<p>Planta una bandera (un <strong>vértice dual</strong>, <span class="arithmatex">\(v^*\)</span>) justo en el centro de cada <strong>manzana/cara</strong> (<span class="arithmatex">\(f\)</span>) de la ciudad original.</p>
+</li>
+<li>
+<p>Cava un túnel subterráneo (una <strong>arista dual</strong>, <span class="arithmatex">\(e^*\)</span>) que conecte dos banderas vecinas, pasando por debajo de la <strong>calle original</strong> (<span class="arithmatex">\(e\)</span>) que las separa. Nota que cada túnel cruza perpendicularmente a exactamente una calle.</p>
+</li>
+<li>
+<p>El conjunto de túneles que rodean una antigua esquina (<span class="arithmatex">\(v\)</span>) forma ahora una <strong>manzana subterránea</strong> (<strong>cara dual</strong>, <span class="arithmatex">\(f^*\)</span>).</p>
+</li>
+</ol>
+<p>A cada vértice <span class="arithmatex">\(v\)</span> del lattice le pertenece una cara dual <span class="arithmatex">\(f^*\)</span> en el lattice dual (<span class="arithmatex">\(v \longleftrightarrow f^*\)</span>). Entonces, también tendría que ser cierto que a cada cara <span class="arithmatex">\(f\)</span> del lattice le corresponde un vértice dual <span class="arithmatex">\(v^*\)</span> del lattice dual (<span class="arithmatex">\(f \longleftrightarrow v^*\)</span>). Si continuamos en la misma línea lógica; entonces, cada arista <span class="arithmatex">\(e\)</span> del lattice cruza perpendicularmente cada arista dual <span class="arithmatex">\(e^*\)</span> y viceversa, conectado los centros de las caras adyacentes (<span class="arithmatex">\(e \longleftrightarrow e^*\)</span>). En la Figura 1, lo podremos entender con más facilidad</p>
+<figure>
+  <img alt="Lattice dual sobre lattice original" src="../figures/figura1.svg" /> 
+<br />
+<figcaption> Representación del lattice dual sobre lattice primal.</figcaption>
+</figure>
+<blockquote>
+<p><strong>Pregunta de Conexión Neuronal 1:</strong>
+En nuestra Ciudad de los Canales (la cuadrícula en el toro), cada calle original (<span class="arithmatex">\(e\)</span>) es cruzada por un túnel subterráneo (<span class="arithmatex">\(e^*\)</span>). Si un error físico ocurre en un qubit (que vive en una calle <span class="arithmatex">\(e\)</span>), podemos verlo como una marca en la calle <span class="arithmatex">\(e\)</span> de la ciudad superior, <strong>o</strong> como una marca en el túnel <span class="arithmatex">\(e^*\)</span> de la ciudad subterránea. Si tenemos una fila de <span class="arithmatex">\(3\)</span> calles consecutivas con error que van de Oeste a Este en la superficie, ¿cómo se ven los túneles correspondientes en la red dual: forman un camino continuo o parecen una escalera de peldaños paralelos? <em>(Visualízalo antes de seguir).</em></p>
+</blockquote>
+<hr />
+<h2 id="2-el-algebra-de-las-cadenas-sobre-mathbbf_2-aritmetica-sin-signos">2. El Álgebra de las Cadenas sobre <span class="arithmatex">\(\mathbb{F}_2\)</span> (Aritmética sin Signos)</h2>
+<p>En topología algebraica general, las curvas y superficies tienen orientación (flechas que indican dirección: <span class="arithmatex">\(+1\)</span> si vas a favor, <span class="arithmatex">\(-1\)</span> si vas en contra). Sin embargo, los errores de Pauli (<span class="arithmatex">\(X\)</span> y <span class="arithmatex">\(Z\)</span>) tienen una propiedad mágica: <strong>son su propio inverso</strong> (<span class="arithmatex">\(X^2 = I\)</span>, <span class="arithmatex">\(Z^2 = I\)</span>). Si aplicas dos veces el mismo error en un qubit, el error se cancela.</p>
+<p>Por esta razón, toda la topología de Dennis et al. (2002) se formula sobre el campo binario <span class="arithmatex">\(\mathbb{F}_2 = \{0, 1\}\)</span>, donde la suma es módulo <span class="arithmatex">\(2\)</span> (operación <span class="arithmatex">\(\text{XOR}\)</span>):
+$<span class="arithmatex">\(1 + 1 \equiv 0 \pmod 2, \qquad -1 \equiv +1 \pmod 2\)</span>$</p>
+<h3 id="regla-mnemotecnica-2-dos-pasos-iguales-borran-la-huella">Regla Mnemotécnica 2: "Dos Pasos Iguales Borran la Huella"</h3>
+<p>Imagina que caminas sobre nieve fresca dejando huellas (<span class="arithmatex">\(1\)</span>). Si vuelves a pisar exactamente la misma huella (<span class="arithmatex">\(1 + 1\)</span>), la nieve se aplana y la huella desaparece (<span class="arithmatex">\(0\)</span>). No importa si caminaste hacia el Norte o hacia el Sur: <strong>el signo menos no existe en <span class="arithmatex">\(\mathbb{F}_2\)</span></strong>.</p>
+<h3 id="definicion-formal-de-p-cadenas-c_p">Definición Formal de <span class="arithmatex">\(p\)</span>-Cadenas (<span class="arithmatex">\(C_p\)</span>)</h3>
+<p>Una <strong><span class="arithmatex">\(p\)</span>-cadena</strong> es simplemente un subconjunto de celdas de dimensión <span class="arithmatex">\(p\)</span> (vértices si <span class="arithmatex">\(p=0\)</span>, aristas si <span class="arithmatex">\(p=1\)</span>, caras si <span class="arithmatex">\(p=2\)</span>). Algebraicamente, el espacio de <span class="arithmatex">\(p\)</span>-cadenas, denotado como <span class="arithmatex">\(C_p(\Lambda; \mathbb{F}_2)\)</span>, es el espacio vectorial sobre <span class="arithmatex">\(\mathbb{F}_2\)</span> formado por combinaciones lineales formales de <span class="arithmatex">\(p\)</span>-celdas:
+$<span class="arithmatex">\(c_p = \sum_{\sigma \in \Lambda_p} \alpha_\sigma \, \sigma, \qquad \alpha_\sigma \in \{0, 1\}\)</span>$</p>
+<ul>
+<li><strong><span class="arithmatex">\(0\)</span>-cadena (<span class="arithmatex">\(c_0 \in C_0\)</span>):</strong> Un conjunto de vértices encendidos (por ejemplo, <span class="arithmatex">\(v_1 + v_4\)</span>). En física, estos serán los <strong>defectos puntualizados o anyones</strong>.</li>
+<li><strong><span class="arithmatex">\(1\)</span>-cadena (<span class="arithmatex">\(c_1 \in C_1\)</span>):</strong> Un conjunto de aristas seleccionadas (caminos o lazos en la red). En física, estas son las <strong>cadenas de errores</strong> (<span class="arithmatex">\(E\)</span>) o los <strong>operadores lógicos</strong> (<span class="arithmatex">\(\overline{X}, \overline{Z}\)</span>).</li>
+<li><strong><span class="arithmatex">\(2\)</span>-cadena (<span class="arithmatex">\(c_2 \in C_2\)</span>):</strong> Un conjunto de caras o <em>plaquettes</em> seleccionadas (parches de superficie). En física, representan productos de <strong>estabilizadores de cara</strong>.</li>
+</ul>
+<p>Cuando sumamos dos <span class="arithmatex">\(1\)</span>-cadenas <span class="arithmatex">\(c_1\)</span> y <span class="arithmatex">\(c_1'\)</span>, el resultado <span class="arithmatex">\(c_1 + c_1'\)</span> contiene únicamente las aristas donde ambas cadenas <strong>no</strong> se solapan (diferencia simétrica de conjuntos). Las aristas compartidas se aniquilan (<span class="arithmatex">\(1 + 1 = 0\)</span>).</p>
+<hr />
+<h2 id="3-el-operador-frontera-partial-y-el-lema-fundamental-de-la-topologia">3. El Operador Frontera (<span class="arithmatex">\(\partial\)</span>) y el Lema Fundamental de la Topología</h2>
+<p>Aquí llegamos al motor matemático de todo el artículo de <em>Topological quantum memory</em>. Necesitamos un operador lineal que nos diga <strong>dónde empieza y termina</strong> un objeto geométrico. Este es el <strong>operador frontera</strong> (<em>boundary operator</em>), denotado por <span class="arithmatex">\(\partial_p : C_p \to C_{p-1}\)</span>.</p>
+<h3 id="como-actua-partial-en-cada-dimension">¿Cómo actúa <span class="arithmatex">\(\partial\)</span> en cada dimensión?</h3>
+<ol>
+<li>
+<p><strong>Frontera de una <span class="arithmatex">\(2\)</span>-cadena (<span class="arithmatex">\(\partial_2 : C_2 \to C_1\)</span>):</strong>
+    Toma una manzana/cara cuadrada <span class="arithmatex">\(f\)</span>. ¿Cuál es su borde? ¡Las cuatro calles (aristas) que la rodean!
+    $<span class="arithmatex">\(\partial_2(f) = e_{\text{Norte}} + e_{\text{Sur}} + e_{\text{Este}} + e_{\text{Oeste}}\)</span>$
+    Si sumas dos caras adyacentes <span class="arithmatex">\(f_1 + f_2\)</span>, la arista que comparten en el medio aparece dos veces en la suma <span class="arithmatex">\(\partial_2(f_1) + \partial_2(f_2)\)</span>, por lo que se cancela (<span class="arithmatex">\(1 + 1 = 0\)</span>), dejando únicamente el <strong>perímetro exterior</strong> del parche formado por ambas caras.</p>
+</li>
+<li>
+<p><strong>Frontera de una <span class="arithmatex">\(1\)</span>-cadena (<span class="arithmatex">\(\partial_1 : C_1 \to C_0\)</span>):</strong>
+    Toma una calle/arista <span class="arithmatex">\(e\)</span> que conecta los vértices <span class="arithmatex">\(v_a\)</span> y <span class="arithmatex">\(v_b\)</span>. ¿Cuál es su borde? ¡Sus dos extremos!
+    $<span class="arithmatex">\(\partial_1(e) = v_a + v_b\)</span>$
+    Si tienes un camino continuo de tres aristas <span class="arithmatex">\(e_1 + e_2 + e_3\)</span> que va desde <span class="arithmatex">\(v_0 \to v_1 \to v_2 \to v_3\)</span>:
+    $<span class="arithmatex">\(\partial_1(e_1 + e_2 + e_3) = (v_0 + v_1) + (v_1 + v_2) + (v_2 + v_3) = v_0 + (v_1 + v_1) + (v_2 + v_2) + v_3 = v_0 + v_3\)</span>$
+    <strong>¡Los vértices intermedios se cancelan automáticamente!</strong> La frontera de un camino son exclusivamente sus dos puntos finales.</p>
+</li>
+<li>
+<p><strong>Frontera de una <span class="arithmatex">\(0\)</span>-cadena (<span class="arithmatex">\(\partial_0 : C_0 \to 0\)</span>):</strong>
+    Un punto no tiene borde, así que <span class="arithmatex">\(\partial_0(v) = 0\)</span>.</p>
+</li>
+</ol>
+<h3 id="regla-mnemotecnica-3-la-frontera-de-una-frontera-es-siempre-nada-partial2-0">Regla Mnemotécnica 3: "La Frontera de una Frontera es Siempre Nada" (<span class="arithmatex">\(\partial^2 = 0\)</span>)</h3>
+<p>Este es el teorema más celebre de la topología algebraica:
+$<span class="arithmatex">\(\partial_{p-1} \circ \partial_p = 0 \qquad (\text{escrito brevemente como } \partial^2 = 0)\)</span>$</p>
+<p><strong>¿Por qué es intuitivo?</strong> Toma una manzana cuadrada <span class="arithmatex">\(f\)</span> (<span class="arithmatex">\(2\)</span>-celda). Su frontera <span class="arithmatex">\(\partial_2(f)\)</span> es el circuito cerrado de <span class="arithmatex">\(4\)</span> calles que la rodea (<span class="arithmatex">\(1\)</span>-cadena). Ahora pregúntate: ¿dónde empieza y dónde termina un circuito cerrado? <strong>En ningún lado</strong>, porque da la vuelta completa y vuelve al inicio; cada esquina es tocada por exactamente dos calles del borde, así que <span class="arithmatex">\(1 + 1 = 0\)</span> en cada vértice. Por tanto, <span class="arithmatex">\(\partial_1(\partial_2(f)) = 0\)</span>.</p>
+<blockquote>
+<p><strong>Pregunta de Conexión Neuronal 2:</strong>
+Imagina que en una memoria cuántica un error de bit-flip (<span class="arithmatex">\(X\)</span>) ocurre en una cadena de <span class="arithmatex">\(5\)</span> qubits consecutivos (aristas) formando un camino abierto que empieza en el vértice <span class="arithmatex">\(v_{\text{inicio}}\)</span> y termina en el vértice <span class="arithmatex">\(v_{\text{fin}}\)</span>. Si los estabilizadores de vértice (<span class="arithmatex">\(A_v\)</span>) miden precisamente la frontera <span class="arithmatex">\(\partial_1\)</span> de la cadena de errores <span class="arithmatex">\(E\)</span>, ¿qué estabilizadores de vértice darán alarma (síndrome <span class="arithmatex">\(-1\)</span>, o bit <span class="arithmatex">\(1\)</span> en <span class="arithmatex">\(\mathbb{F}_2\)</span>)? ¿Por qué los <span class="arithmatex">\(4\)</span> vértices intermedios de esa cadena de errores son completamente invisibles para los detectores de vértice?</p>
+</blockquote>
+<hr />
+<h2 id="4-ciclos-z_p-fronteras-b_p-y-el-corazon-de-la-homologia-h_p">4. Ciclos (<span class="arithmatex">\(Z_p\)</span>), Fronteras (<span class="arithmatex">\(B_p\)</span>) y el Corazón de la Homología (<span class="arithmatex">\(H_p\)</span>)</h2>
+<p>Para clasificar todas las cadenas posibles en nuestra red y entender dónde se esconde la información cuántica protegida, definimos dos subespacios cruciales dentro de <span class="arithmatex">\(C_p\)</span>:</p>
+<h3 id="41-los-ciclos-z_p-ker-partial_p">4.1 Los Ciclos (<span class="arithmatex">\(Z_p = \ker \partial_p\)</span>)</h3>
+<p>Una <span class="arithmatex">\(p\)</span>-cadena <span class="arithmatex">\(z \in C_p\)</span> se llama un <strong>ciclo</strong> si no tiene frontera:
+$<span class="arithmatex">\(\partial_p(z) = 0\)</span>$
+En dimensión <span class="arithmatex">\(p=1\)</span>, un <span class="arithmatex">\(1\)</span>-ciclo es cualquier conjunto de aristas donde cada vértice tiene un número <strong>par</strong> de aristas incidentes (es decir, lazos cerrados o combinaciones de lazos cerrados).</p>
+<h3 id="42-las-fronteras-b_p-operatornameim-partial_p1">4.2 Las Fronteras (<span class="arithmatex">\(B_p = \operatorname{im} \partial_{p+1}\)</span>)</h3>
+<p>Una <span class="arithmatex">\(p\)</span>-cadena <span class="arithmatex">\(b \in C_p\)</span> se llama una <strong>frontera</strong> si es el borde de alguna <span class="arithmatex">\((p+1)\)</span>-cadena <span class="arithmatex">\(c_{p+1}\)</span>:
+$<span class="arithmatex">\(b = \partial_{p+1}(c_{p+1})\)</span>$
+En dimensión <span class="arithmatex">\(p=1\)</span>, una <span class="arithmatex">\(1\)</span>-frontera es un lazo cerrado que <strong>encierra un parche de caras</strong> de la superficie.</p>
+<p>Dado que <span class="arithmatex">\(\partial^2 = 0\)</span>, toda frontera es automáticamente un ciclo (<span class="arithmatex">\(B_p \subseteq Z_p\)</span>). Pero, <strong>¿todo ciclo es una frontera?</strong></p>
+<h3 id="mnemotecnia-visual-4-el-lazo-en-la-esfera-vs-el-lazo-en-la-rosquilla-toro">Mnemotecnia Visual 4: El Lazo en la Esfera vs. El Lazo en la Rosquilla (Toro)</h3>
+<p>Imagina que tienes una banda elástica cerrada (un <span class="arithmatex">\(1\)</span>-ciclo, <span class="arithmatex">\(\partial z = 0\)</span>):
+*   <strong>Caso A (Ciclo Trivial / Frontera, <span class="arithmatex">\(z \in B_1\)</span>):</strong> Si pones la banda elástica sobre una mesa plana o sobre un balón (una esfera), siempre puedes ir encogiendo la banda poco a poco hasta colapsarla en un solo punto. Esto ocurre porque la banda encierra un pedazo de superficie (es la frontera de ese parche).
+*   <strong>Caso B (Ciclo No Trivial, <span class="arithmatex">\(z \in Z_1 \setminus B_1\)</span>):</strong> Ahora pon la banda elástica atravesando el agujero central de una rosquilla (un toro <span class="arithmatex">\(\mathbb{T}^2\)</span>, ciclo meridional), o rodeando todo el cuerpo de la rosquilla (ciclo longitudinal). <strong>¡Intenta encoger la banda sin cortar la rosquilla!</strong> Es físicamente imposible. La banda no tiene bordes (<span class="arithmatex">\(\partial z = 0\)</span>), pero <strong>no</strong> es la frontera de ningún parche de la superficie.</p>
+<h3 id="43-el-grupo-de-homologia-h_p">4.3 El Grupo de Homología (<span class="arithmatex">\(H_p\)</span>)</h3>
+<p>La <strong>homología</strong> mide exactamente cuántos ciclos existen que <strong>no</strong> pueden encogerse a un punto (es decir, detecta los agujeros topológicos del espacio). Matemáticamente, es el espacio cociente:
+$<span class="arithmatex">\(H_p(\Lambda; \mathbb{F}_2) = \frac{Z_p}{B_p} = \frac{\ker \partial_p}{\operatorname{im} \partial_{p+1}}\)</span>$</p>
+<p>Dos ciclos <span class="arithmatex">\(z_1\)</span> y <span class="arithmatex">\(z_2\)</span> pertenecen a la <strong>misma clase de homología</strong> (<span class="arithmatex">\([z_1] = [z_2]\)</span>, o <span class="arithmatex">\(z_1 \sim z_2\)</span>) si su diferencia es una frontera:
+$<span class="arithmatex">\(z_1 + z_2 = \partial_2(c_2) \iff z_1 = z_2 + \partial_2(c_2)\)</span>$</p>
+<p><strong>Traducción Física Inmediata (El Secreto de Kitaev y Dennis et al.):</strong>
+*   <strong>Los elementos de <span class="arithmatex">\(B_1\)</span> (fronteras):</strong> Son productos de estabilizadores. Actúan trivialmente sobre el espacio del código (<span class="arithmatex">\(M|\psi\rangle = |\psi\rangle\)</span>).
+*   <strong>La equivalencia homológica (<span class="arithmatex">\(z_1 \sim z_2\)</span>):</strong> Es la <strong>degeneración cuántica</strong>. Si un error <span class="arithmatex">\(z_1\)</span> ocurre y nuestro decodificador aplica una corrección <span class="arithmatex">\(z_2\)</span> que está en la misma clase de homología (<span class="arithmatex">\(z_1 + z_2 \in B_1\)</span>), el operador neto <span class="arithmatex">\(z_1 + z_2\)</span> es un producto de estabilizadores, por lo que <strong>el estado cuántico lógico se restaura a la perfección</strong>, ¡incluso si <span class="arithmatex">\(z_2\)</span> no coincidió qubit a qubit con <span class="arithmatex">\(z_1\)</span>!
+*   <strong>Los elementos no triviales de <span class="arithmatex">\(H_1\)</span> (<span class="arithmatex">\(Z_1 \setminus B_1\)</span>):</strong> Son los <strong>operadores lógicos</strong> (<span class="arithmatex">\(\overline{X}_1, \overline{X}_2\)</span> en la red original; <span class="arithmatex">\(\overline{Z}_1, \overline{Z}_2\)</span> en la red dual). En un toro, hay exactamente <span class="arithmatex">\(2\)</span> generadores independientes en <span class="arithmatex">\(H_1(\mathbb{T}^2; \mathbb{F}_2) \cong \mathbb{F}_2 \oplus \mathbb{F}_2\)</span>, lo que significa que codifica <strong><span class="arithmatex">\(k = 2\)</span> qubits lógicos</strong>.</p>
+<blockquote>
+<p><strong>Pregunta de Conexión Neuronal 3:</strong>
+Supongamos que tienes un código tórico de tamaño <span class="arithmatex">\(L \times L\)</span> (es decir, <span class="arithmatex">\(L\)</span> calles de ancho por <span class="arithmatex">\(L\)</span> calles de alto en un toro).
+1. ¿Cuál es el número mínimo de aristas (el peso mínimo) que debe tener un <span class="arithmatex">\(1\)</span>-ciclo no trivial (<span class="arithmatex">\(z \in Z_1 \setminus B_1\)</span>) para dar la vuelta completa al toro? ¿Cómo se relaciona este número con la distancia <span class="arithmatex">\(d\)</span> del código?
+2. Si un error <span class="arithmatex">\(E\)</span> ocurre en una cadena abierta de longitud <span class="arithmatex">\(\lfloor (L-1)/2 \rfloor\)</span>, y nuestro decodificador encuentra los dos extremos (el síndrome) y los une por el camino más corto posible <span class="arithmatex">\(E_{\text{corr}}\)</span>, ¿a qué subespacio topológico (<span class="arithmatex">\(B_1\)</span> o <span class="arithmatex">\(Z_1 \setminus B_1\)</span>) pertenece el ciclo combinado <span class="arithmatex">\(E + E_{\text{corr}}\)</span>? ¿Qué pasaría si el error <span class="arithmatex">\(E\)</span> fuera más largo que <span class="arithmatex">\(L/2\)</span>?</p>
+</blockquote>
+<hr />
+<h2 id="5-co-cadenas-cp-co-frontera-delta-y-cohomologia-hp">5. Co-cadenas (<span class="arithmatex">\(C^p\)</span>), Co-frontera (<span class="arithmatex">\(\delta\)</span>) y Cohomología (<span class="arithmatex">\(H^p\)</span>)</h2>
+<p>En el artículo de Dennis et al. (2002), notarás que hablan de cadenas en la red original <span class="arithmatex">\(\Lambda\)</span> y cadenas en la red dual <span class="arithmatex">\(\Lambda^*\)</span>, o alternativamente utilizan el lenguaje de <strong>co-cadenas</strong> (<em>cochains</em>) y <strong>co-fronteras</strong> (<em>coboundaries</em>). Para no confundirte nunca entre ambos lenguajes, usa esta equivalencia:</p>
+<h3 id="regla-mnemotecnica-5-la-co-frontera-delta-es-la-frontera-partial-del-mundo-espejo">Regla Mnemotécnica 5: "La Co-frontera (<span class="arithmatex">\(\delta\)</span>) es la Frontera (<span class="arithmatex">\(\partial^*\)</span>) del Mundo Espejo"</h3>
+<p>Mientras que el operador frontera <span class="arithmatex">\(\partial\)</span> <strong>baja</strong> la dimensión (<span class="arithmatex">\(2 \to 1 \to 0\)</span>), el operador <strong>co-frontera</strong> <span class="arithmatex">\(\delta_p : C^p \to C^{p+1}\)</span> <strong>sube</strong> la dimensión (<span class="arithmatex">\(0 \to 1 \to 2\)</span>):
+*   Dado un vértice <span class="arithmatex">\(v\)</span> (<span class="arithmatex">\(0\)</span>-celda), su co-frontera <span class="arithmatex">\(\delta_0(v)\)</span> es el conjunto de todas las <strong>aristas que salen de ese vértice</strong> (en el código tórico, los <span class="arithmatex">\(4\)</span> qubits que forman una "estrella" alrededor de <span class="arithmatex">\(v\)</span>).
+*   Dada una arista <span class="arithmatex">\(e\)</span> (<span class="arithmatex">\(1\)</span>-celda), su co-frontera <span class="arithmatex">\(\delta_1(e)\)</span> es el conjunto de las <strong>dos caras adyacentes</strong> que comparten esa arista.</p>
+<p>Si te fijas en nuestro <strong>Ritual de la Inversión Dimensional</strong> de la Sección 1:
+*   Tomar las <span class="arithmatex">\(4\)</span> aristas que salen de un vértice <span class="arithmatex">\(v\)</span> en la red original (<span class="arithmatex">\(\delta_0(v)\)</span>) es <strong>exactamente idéntico</strong> a tomar las <span class="arithmatex">\(4\)</span> aristas duales que forman el borde de la cara dual <span class="arithmatex">\(f^*\)</span> (<span class="arithmatex">\(\partial_2^*(f^*)\)</span>).
+*   Tomar las <span class="arithmatex">\(2\)</span> caras que tocan una arista <span class="arithmatex">\(e\)</span> (<span class="arithmatex">\(\delta_1(e)\)</span>) es <strong>exactamente idéntico</strong> a tomar los <span class="arithmatex">\(2\)</span> vértices duales en los extremos de la arista dual <span class="arithmatex">\(e^*\)</span> (<span class="arithmatex">\(\partial_1^*(e^*)\)</span>).</p>
+<p>Por lo tanto, <strong>cohomología en la red original <span class="arithmatex">\(\Lambda\)</span> es isomorfa a homología en la red dual <span class="arithmatex">\(\Lambda^*\)</span></strong>:
+$<span class="arithmatex">\(H^p(\Lambda; \mathbb{F}_2) \cong H_{2-p}(\Lambda^*; \mathbb{F}_2)\)</span>$</p>
+<h3 id="tabla-resumen-de-traduccion-topologia-longleftrightarrow-fisica-cuantica">Tabla Resumen de Traducción Topología <span class="arithmatex">\(\longleftrightarrow\)</span> Física Cuántica</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Objeto Topológico</th>
+<th style="text-align: left;">Notación Matemática</th>
+<th style="text-align: left;">Significado Físico en Memoria Cuántica Topológica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(1\)</span>-celdas</strong> (aristas)</td>
+<td style="text-align: left;"><span class="arithmatex">\(e \in \Lambda_1\)</span></td>
+<td style="text-align: left;"><strong>Qubits físicos</strong> (<span class="arithmatex">\(n = 2L^2\)</span> en el toro).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(0\)</span>-celdas</strong> (vértices)</td>
+<td style="text-align: left;"><span class="arithmatex">\(v \in \Lambda_0\)</span></td>
+<td style="text-align: left;"><strong>Estabilizadores de estrella</strong> <span class="arithmatex">\(A_v = \prod_{e \in \delta_0(v)} X_e\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(2\)</span>-celdas</strong> (caras)</td>
+<td style="text-align: left;"><span class="arithmatex">\(f \in \Lambda_2\)</span></td>
+<td style="text-align: left;"><strong>Estabilizadores de plaquette</strong> <span class="arithmatex">\(B_f = \prod_{e \in \partial_2(f)} Z_e\)</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(1\)</span>-cadena de error <span class="arithmatex">\(Z\)</span></strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(E_Z \in C_1(\Lambda; \mathbb{F}_2)\)</span></td>
+<td style="text-align: left;">Cadena de errores de fase (<span class="arithmatex">\(Z\)</span>) en la red original.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Frontera <span class="arithmatex">\(\partial_1(E_Z)\)</span></strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(s_Z \in C_0(\Lambda; \mathbb{F}_2)\)</span></td>
+<td style="text-align: left;"><strong>Síndrome de estrella</strong> (vértices donde <span class="arithmatex">\(A_v = -1\)</span>, llamados defectos o anyones <span class="arithmatex">\(e\)</span>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(1\)</span>-cadena de error <span class="arithmatex">\(X\)</span></strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(E_X \in C_1(\Lambda^*; \mathbb{F}_2)\)</span></td>
+<td style="text-align: left;">Cadena de errores de bit (<span class="arithmatex">\(X\)</span>) vista en la red dual.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Frontera <span class="arithmatex">\(\partial_1^*(E_X)\)</span></strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(s_X \in C_0(\Lambda^*; \mathbb{F}_2)\)</span></td>
+<td style="text-align: left;"><strong>Síndrome de plaquette</strong> (caras donde <span class="arithmatex">\(B_f = -1\)</span>, llamados defectos o anyones <span class="arithmatex">\(m\)</span>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><span class="arithmatex">\(1\)</span>-fronteras (<span class="arithmatex">\(B_1, B_1^*\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(\operatorname{im} \partial_2, \, \operatorname{im} \partial_2^*\)</span></td>
+<td style="text-align: left;"><strong>Estabilizadores triviales</strong> (lazos contraíbles; errores degenerados que no dañan el dato).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Homología (<span class="arithmatex">\(H_1, H_1^*\)</span>)</strong></td>
+<td style="text-align: left;"><span class="arithmatex">\(Z_1 / B_1, \, Z_1^* / B_1^*\)</span></td>
+<td style="text-align: left;"><strong>Operadores lógicos</strong> <span class="arithmatex">\(\overline{Z}\)</span> (ciclos no contraíbles en <span class="arithmatex">\(\Lambda\)</span>) y <span class="arithmatex">\(\overline{X}\)</span> (en <span class="arithmatex">\(\Lambda^*\)</span>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-topologia-espacio-temporal-3d-el-salto-a-circuitos-ruidosos">6. Topología Espacio-Temporal (3D): El Salto a Circuitos Ruidosos</h2>
+<p>El gran avance de Dennis, Kitaev, Landahl y Preskill (2002) no fue solo analizar errores en un instante congelado (2D), sino preguntar: <strong>¿qué ocurre cuando las mediciones de los estabilizadores también fallan con el tiempo?</strong></p>
+<h3 id="mnemotecnia-visual-6-el-bloque-de-queso-suizo-en-3d-espacio-tiempo">Mnemotecnia Visual 6: El Bloque de Queso Suizo en 3D (Espacio-Tiempo)</h3>
+<p>Imagina que apilas fotografías de nuestra Ciudad de los Canales (2D) una encima de otra a medida que avanza el tiempo <span class="arithmatex">\(t = 0, 1, 2, \dots, T\)</span>. Ahora tienes un bloque tridimensional <span class="arithmatex">\((x, y, t)\)</span>:
+*   <strong>Las aristas horizontales</strong> (en un plano de tiempo fijo <span class="arithmatex">\(t\)</span>) representan <strong>errores en los qubits de datos</strong> que ocurrieron entre la ronda <span class="arithmatex">\(t-1\)</span> y la ronda <span class="arithmatex">\(t\)</span>.
+*   <strong>Las aristas verticales</strong> (que conectan el mismo vértice <span class="arithmatex">\(v\)</span> en el tiempo <span class="arithmatex">\(t\)</span> con el tiempo <span class="arithmatex">\(t+1\)</span>) representan <strong>errores de medición</strong> (cuando el aparato que mide el estabilizador <span class="arithmatex">\(A_v\)</span> miente y reporta <span class="arithmatex">\(-1\)</span> en lugar de <span class="arithmatex">\(+1\)</span>, o viceversa).</p>
+<p>En este espacio-tiempo 3D:
+*   Un error de datos en una arista horizontal enciende <strong>dos defectos espaciales</strong> en ese mismo instante <span class="arithmatex">\(t\)</span> (los dos extremos de la arista).
+*   Un error de medición en una arista vertical enciende <strong>dos defectos temporales</strong>: uno en el instante <span class="arithmatex">\(t\)</span> (cuando empieza la mentira) y otro en el instante <span class="arithmatex">\(t+1\)</span> (cuando la medición vuelve a decir la verdad y el cambio de paridad se detecta).</p>
+<p>¡Ambos tipos de errores (de datos y de medición) se unifican como <strong>cadenas de <span class="arithmatex">\(1\)</span>-celdas en un complejo cúbico 3D</strong>, y los defectos detectados (cambios en el síndrome entre rondas consecutivas) son simplemente los <strong>puntos frontera <span class="arithmatex">\(\partial_1\)</span> en 3D</strong> de estas líneas de universo (<em>world lines</em>)!</p>
+<blockquote>
+<p><strong>Pregunta Final de Síntesis (Preparación para el Capítulo Principal):</strong>
+Supongamos que un qubit de datos sufre un error <span class="arithmatex">\(Z\)</span> en el tiempo <span class="arithmatex">\(t = 1\)</span> y nadie lo corrige, permaneciendo allí hasta <span class="arithmatex">\(t = 5\)</span>. Si definimos un <strong>evento de detección</strong> (<em>detector</em>, como en Stim/PyMatching) como el <span class="arithmatex">\(\text{XOR}\)</span> entre la medición de un estabilizador en el tiempo <span class="arithmatex">\(t\)</span> y su medición en el tiempo <span class="arithmatex">\(t-1\)</span>:
+1. ¿En qué instantes de tiempo específicos (<span class="arithmatex">\(t = 1, 2, 3, 4, 5\)</span>) se encenderán los detectores?
+2. Si ahora, en lugar de un error de datos, ocurre un <strong>único error de medición</strong> aislado exactamente en <span class="arithmatex">\(t = 3\)</span>, ¿en qué instantes de tiempo se encenderán los detectores?
+3. ¿Cómo logra el decodificador tridimensional (en espacio-tiempo) distinguir entre un error de datos persistente y un error de medición aislado?</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+\documentclass[tikz, border=4pt]{standalone}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, scale=0.42]
+
+  % ================= GRÁFICA IZQUIERDA: COORDENADAS =================
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-6.5,0) -- (9.2,0) node[below right] {\footnotesize $x$};
+    \draw[->] (0,-6.2) -- (0,10.2) node[above] {\footnotesize $y$};
+
+    \foreach \x in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8} {
+      \draw (\x,0.14) -- (\x,-0.14);
+    }
+    \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9} {
+      \draw (0.14,\y) -- (-0.14,\y);
+    }
+
+    \node[below] at (-3,0) {\scriptsize $-3$};
+    \node[below] at (7,0) {\scriptsize $7$};
+    \node[left] at (0,8) {\scriptsize $8$};
+    \node[left] at (0,-4) {\scriptsize $-4$};
+
+    \draw[dashed, gray!80] (-3,0) -- (-3,8) -- (0,8);
+    \draw[dashed, gray!80] (7,0) -- (7,4) -- (0,4);
+    \draw[dashed, gray!80] (-3,0) -- (-3,-4) -- (0,-4);
+    \draw[dashed, gray!80] (7,0) -- (7,-4) -- (0,-4);
+
+    \fill (-3,8) circle (3pt) node[above] {\scriptsize $(-3,8) = -3 + 8i$};
+    \fill (7,4) circle (3pt) node[above right] {\scriptsize $(7,4) = 7 + 4i$};
+    \fill (-3,-4) circle (3pt) node[below left] {\scriptsize $(-3,-4) = -3 - 4i$};
+    \fill (7,-4) circle (3pt) node[below] {\scriptsize $(7,-4) = 7 - 4i$};
+  \end{scope}
+
+  % ================= GRÁFICA DERECHA: MÓDULOS Y CONJUGADO =================
+  \begin{scope}[shift={(18,0)}]
+    \draw[->] (-6.5,0) -- (9.5,0) node[below right] {\footnotesize $x$};
+    \draw[->] (0,-6.2) -- (0,10.2) node[above] {\footnotesize $y$};
+
+    \foreach \x in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8} {
+      \draw (\x,0.14) -- (\x,-0.14);
+    }
+    \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9} {
+      \draw (0.14,\y) -- (-0.14,\y);
+    }
+
+    \node[below] at (-3,0) {\scriptsize $-3$};
+    \node[below] at (7,0) {\scriptsize $7$};
+    \node[left] at (0,8) {\scriptsize $8$};
+    \node[left] at (0,-4) {\scriptsize $-4$};
+
+    \draw[thick] (0,0) -- (-3,8) node[midway, below left] {\scriptsize $\sqrt{73}$};
+    \draw[thick] (0,0) -- (7,4) node[near end, above left, sloped] {\scriptsize $|7+4i| = \sqrt{65}$};
+    \draw[thick] (0,0) -- (-3,-4) node[midway, below right] {\scriptsize $5$};
+    \draw[thick] (0,0) -- (7,-4) node[midway, below left] {\scriptsize $\sqrt{65}$};
+
+    \fill (-3,8) circle (3pt) node[above left] {\scriptsize $-3 + 8i$};
+    \fill (7,4) circle (3pt) node[above right] {\scriptsize $7 + 4i$};
+    \fill (-3,-4) circle (3pt) node[below left] {\scriptsize $-3 - 4i$};
+    \fill (7,-4) circle (3pt) node[below] {\scriptsize $7 - 4i$};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

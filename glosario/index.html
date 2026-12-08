@@ -1,0 +1,1176 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../recursos/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Glosario - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#glosario" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Glosario
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/3_CodigoEstabilizadorCSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/4_FundamentosCorreccionErrores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/5_FaultTolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/6_topologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capitulos/7_surfacecodes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Códigos de Superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="glosario">Glosario</h1>
+<ul>
+<li><strong>Amplitudes de Probabilidad:</strong> Coeficientes complejos <span class="arithmatex">\(\alpha, \beta \in \mathbb{C}\)</span> en una superposición <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> (no son el mensaje codificado ni probabilidades directas). Según la regla de Born, la probabilidad de medir cada estado base es <span class="arithmatex">\(|\alpha|^2\)</span> y <span class="arithmatex">\(|\beta|^2\)</span>, cumpliendo <span class="arithmatex">\(|\alpha|^2 + |\beta|^2 = 1\)</span>.</li>
+<li><strong>Anticonmutar:</strong> Relación entre dos operadores <span class="arithmatex">\(A, B \in \mathcal{P}_n\)</span> cuando al cambiar su orden aparece un signo negativo (<span class="arithmatex">\(AB = -BA\)</span>). Para un qubit, <span class="arithmatex">\(XZ = -ZX\)</span>.</li>
+<li><strong>Cierre / Multiplicación en <span class="arithmatex">\(\mathcal{P}_n\)</span>:</strong> Inclusión de los factores de fase <span class="arithmatex">\(\{\pm 1, \pm i\}\)</span> en el grupo de Pauli para que el producto de dos elementos cualesquiera de <span class="arithmatex">\(\mathcal{P}_n\)</span> permanezca dentro del mismo conjunto (<span class="arithmatex">\(\mathcal{P}_n = \{\pm 1, \pm i\} \times \{I, X, Y, Z\}^{\otimes n}\)</span>, <span class="arithmatex">\(|\mathcal{P}_n| = 4^{n+1}\)</span>).</li>
+<li><strong>Código de Cinco Qubits (<span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span>):</strong> El código cuántico estabilizador más pequeño que corrige cualquier error arbitrario de un solo qubit (<span class="arithmatex">\(t = 1\)</span>), saturando la cota cuántica de Hamming (<span class="arithmatex">\(1 + 3\binom{5}{1} = 16 = 2^{5-1}\)</span>).</li>
+<li><strong>Código de Shor de Nueve Qubits (<span class="arithmatex">\(\llbracket 9, 1, 3 \rrbracket\)</span>):</strong> Código cuántico que protege <span class="arithmatex">\(k=1\)</span> qubit lógico en <span class="arithmatex">\(n=9\)</span> qubits físicos con distancia <span class="arithmatex">\(d=3\)</span>, combinando mecanismos contra <em>bit-flip</em> y <em>phase-flip</em>.</li>
+<li><strong>Código de Steane (<span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span>):</strong> Código CSS construido a partir del código clásico de Hamming <span class="arithmatex">\([7, 4, 3]\)</span>, donde los estados lógicos base son superposiciones uniformes sobre palabras de código clásicas.</li>
+<li><strong>Códigos CSS (<em>Calderbank–Shor–Steane</em>):</strong> Familia de códigos estabilizadores construidos a partir de dos códigos lineales clásicos <span class="arithmatex">\(C_1[n, k_1]\)</span> y <span class="arithmatex">\(C_2[n, k_2]\)</span> con matrices de comprobación de paridad <span class="arithmatex">\(H_1\)</span> y <span class="arithmatex">\(H_2\)</span>, separando estabilizadores tipo <span class="arithmatex">\(X\)</span> y tipo <span class="arithmatex">\(Z\)</span> para tratar errores de bit y fase de forma independiente.</li>
+<li><strong>Coherencia Cuántica:</strong> Estabilidad de las relaciones de fase entre los componentes de una superposición cuántica, necesaria para que ocurran fenómenos de interferencia.</li>
+<li><strong>Compuerta Transversal:</strong> Operación lógica aplicada de forma independiente qubit por qubit dentro de un bloque (o entre qubits correspondientes de dos bloques <span class="arithmatex">\(A\)</span> y <span class="arithmatex">\(B\)</span>), evitando la propagación interna de errores dentro de un mismo bloque:</li>
+</ul>
+<div class="arithmatex">\[
+\overline{U} = U_1 \otimes U_2 \otimes \dots \otimes U_n, \qquad \overline{U}_{AB} = \bigotimes_{j=1}^{n} U_{(A_j, B_j)}
+\]</div>
+<ul>
+<li><strong>Concatenación de Códigos:</strong> Codificación recursiva en <span class="arithmatex">\(L\)</span> niveles donde cada qubit lógico de un nivel se codifica a su vez en un bloque del nivel siguiente, reduciendo exponencialmente la tasa de error lógico cuando la tasa física está por debajo del umbral.</li>
+<li><strong>Condición Dual CSS (<span class="arithmatex">\(C_2^\perp \subseteq C_1\)</span>):</strong> Requisito algebraico para que todos los estabilizadores tipo <span class="arithmatex">\(X\)</span> conmuten con los tipo <span class="arithmatex">\(Z\)</span> (coincidiendo en un número par de posiciones), produciendo <span class="arithmatex">\(k = k_1 + k_2 - n\)</span> qubits lógicos:</li>
+</ul>
+<div class="arithmatex">\[
+C_2^\perp \subseteq C_1 \iff H_1 H_2^T \equiv 0 \pmod 2
+\]</div>
+<ul>
+<li><strong>Conmutar:</strong> Relación entre dos operadores <span class="arithmatex">\(A, B \in \mathcal{P}_n\)</span> cuando el orden de multiplicación no altera el resultado (<span class="arithmatex">\(AB = BA\)</span>).</li>
+<li><strong>Cota Cuántica de Hamming:</strong> Límite combinatorio para códigos no degenerados <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span> que corrigen <span class="arithmatex">\(t = \lfloor(d-1)/2\rfloor\)</span> errores:</li>
+</ul>
+<div class="arithmatex">\[
+\sum_{j=0}^{t} 3^j \binom{n}{j} \le 2^{n-k}
+\]</div>
+<ul>
+<li><strong>Decoherencia:</strong> Pérdida de coherencia cuántica causada cuando un sistema se entrelaza de manera no controlada con su entorno, haciendo que la información de fase se disperse hacia el exterior.</li>
+<li><strong>Degeneración:</strong> Propiedad por la cual dos errores distintos <span class="arithmatex">\(E_1 \neq E_2\)</span> producen exactamente el mismo efecto sobre cualquier estado del espacio del código porque difieren por un elemento del estabilizador:</li>
+</ul>
+<div class="arithmatex">\[
+E_1^\dagger E_2 \in \mathcal{S} \implies E_1|\psi\rangle = E_2|\psi\rangle \quad \forall |\psi\rangle \in V_{\mathcal{S}}
+\]</div>
+<ul>
+<li><strong>Eigenvalor, Eigenvector y Eigenespacio:</strong> Si un operador <span class="arithmatex">\(M\)</span> cumple <span class="arithmatex">\(M|\psi\rangle = \lambda|\psi\rangle\)</span> para un escalar <span class="arithmatex">\(\lambda\)</span> y un vector no nulo <span class="arithmatex">\(|\psi\rangle\)</span>, entonces <span class="arithmatex">\(|\psi\rangle\)</span> es un eigenvector y <span class="arithmatex">\(\lambda\)</span> su eigenvalor; el conjunto de vectores con el mismo <span class="arithmatex">\(\lambda\)</span> forma un <em>eigenespacio</em>.</li>
+<li><strong>Entorno:</strong> El mundo exterior o grados de libertad no controlados con los que interactúa un sistema cuántico, actuando como fuente de ruido y decoherencia.</li>
+<li><strong>Estado Base:</strong> Vectores de una base ortonormal que generan el espacio de estados; para un qubit en la base computacional:</li>
+</ul>
+<div class="arithmatex">\[
+|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+\]</div>
+<ul>
+<li><strong>Shor Cat State:</strong> Estado entrelazado auxiliar de <span class="arithmatex">\(w\)</span> qubits utilizado para medir estabilizadores de peso <span class="arithmatex">\(w\)</span> de forma tolerante a fallas limitando la propagación de errores a los datos:</li>
+</ul>
+<div class="arithmatex">\[
+|\mathrm{cat}_w\rangle = \frac{1}{\sqrt{2}}\left(|00\dots 0\rangle + |11\dots 1\rangle\right)
+\]</div>
+<ul>
+<li><strong>Estado Mixto/ <em>Ensemble</em>:</strong> Estado estadístico resultante cuando no se conoce un único vector puro (por ejemplo, tras interactuar con el entorno), descrito como una mezcla probabilística de estados puros <span class="arithmatex">\(\rho = \sum_i p_i |\psi_i\rangle\langle\psi_i|\)</span>.</li>
+<li><strong>Estado Puro:</strong> Estado cuántico descrito por un único vector de estado normalizado <span class="arithmatex">\(|\psi\rangle\)</span> (<span class="arithmatex">\(\langle\psi|\psi\rangle = 1\)</span>); su norma es un escalar igual a <span class="arithmatex">\(1\)</span>, aunque el vector en sí no es un escalar.</li>
+<li><strong>Estados Mágicos:</strong> Estados auxiliares verificados (como <span class="arithmatex">\(|\overline{A}\rangle = \overline{T}|\overline{+}\rangle = \frac{1}{\sqrt{2}}(|\overline{0}\rangle + e^{i\pi/4}|\overline{1}\rangle)\)</span>) que, mediante teletransportación de compuertas, permiten implementar compuertas no-Clifford de manera tolerante a fallas.</li>
+<li><strong>Evolución por Conjugación Unitaria:</strong> Transformación de los operadores estabilizadores cuando un estado evoluciona como <span class="arithmatex">\(|\psi\rangle \mapsto U|\psi\rangle\)</span>, manteniendo la condición de estabilización:</li>
+</ul>
+<div class="arithmatex">\[
+M \mapsto M' = U M U^\dagger \implies (U M U^\dagger) (U |\psi\rangle) = U |\psi\rangle
+\]</div>
+<ul>
+<li><strong>Extracción Indirecta:</strong> Obtención de información sobre errores (como el síndrome) acoplando qubits auxiliares (<em>ancillas</em>) y midiendo únicamente dichos auxiliares sin colapsar la superposición lógica.</li>
+<li><strong>Extracción de Síndromes con <em>Ancilla</em>:</strong> Procedimiento que acopla un qubit auxiliar (<em>ancilla</em>) preparado en <span class="arithmatex">\(|+\rangle = H|0\rangle\)</span> mediante compuertas controladas asociadas a un generador <span class="arithmatex">\(M \in \mathcal{S}\)</span> y mide el <em>ancilla</em> para obtener el síndrome sin colapsar la superposición lógica:</li>
+</ul>
+<div class="arithmatex">\[
+|\Psi\rangle = |0\rangle_{\mathrm{anc}} \otimes \left(\frac{I + M}{2}|\psi\rangle\right) + |1\rangle_{\mathrm{anc}} \otimes \left(\frac{I - M}{2}|\psi\rangle\right)
+\]</div>
+<ul>
+<li><strong>Fase Global:</strong> Factor de fase complejo <span class="arithmatex">\(e^{i\varphi}|\psi\rangle\)</span> que multiplica a todo el vector de estado y no modifica las probabilidades de medición.</li>
+<li><strong>Fase Relativa:</strong> Factor o signo complejo entre términos de una superposición (como el <span class="arithmatex">\(+\)</span> o <span class="arithmatex">\(-\)</span> en <span class="arithmatex">\(\frac{1}{\sqrt{2}}(|0\rangle \pm |1\rangle)\)</span>) que gobierna la interferencia cuántica.</li>
+<li><strong>Grupo Abeliano:</strong> Grupo cuya operación es conmutativa para todos sus elementos (<span class="arithmatex">\(AB = BA \;\forall A, B \in \mathcal{S}\)</span>), independientemente de si el orden de los elementos es finito o infinito.</li>
+<li><strong>Grupo de Clifford (<span class="arithmatex">\(\mathcal{C}_n\)</span>):</strong> Conjunto de operadores unitarios que envían operadores de Pauli a operadores de Pauli bajo conjugación, generado por <span class="arithmatex">\(H\)</span>, <span class="arithmatex">\(S = \mathrm{diag}(1, i)\)</span> y <span class="arithmatex">\(\mathrm{CNOT}\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+\mathcal{C}_n = \{U \in U(2^n) : U P U^\dagger \in \mathcal{P}_n \;\forall P \in \mathcal{P}_n\}
+\]</div>
+<ul>
+<li><strong>Grupo de Pauli en <span class="arithmatex">\(n\)</span> Qubits (<span class="arithmatex">\(\mathcal{P}_n\)</span>):</strong> Grupo formado por los productos tensoriales de <span class="arithmatex">\(n\)</span> matrices de Pauli con fases <span class="arithmatex">\(\{\pm 1, \pm i\}\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+\mathcal{P}_n = \{\pm 1, \pm i\} \times \{I, X, Y, Z\}^{\otimes n}
+\]</div>
+<ul>
+<li><strong>Grupo Estabilizador (<span class="arithmatex">\(\mathcal{S}\)</span>) y Espacio del Código (<span class="arithmatex">\(V_{\mathcal{S}}\)</span>):</strong> Subgrupo abeliano <span class="arithmatex">\(\mathcal{S} \subset \mathcal{P}_n\)</span> con <span class="arithmatex">\(-I \notin \mathcal{S}\)</span>, cuyo espacio protegido <span class="arithmatex">\(V_{\mathcal{S}}\)</span> es el subespacio simultáneo de eigenvalor <span class="arithmatex">\(+1\)</span>:</li>
+</ul>
+<div class="arithmatex">\[
+V_{\mathcal{S}} = \{|\psi\rangle \in (\mathbb{C}^2)^{\otimes n} : M|\psi\rangle = (+1)|\psi\rangle \;\forall M \in \mathcal{S}\}
+\]</div>
+<p>Si <span class="arithmatex">\(-I \in \mathcal{S}\)</span> o los generadores anticonmutaran, se obtendría <span class="arithmatex">\(|\psi\rangle = -|\psi\rangle \implies |\psi\rangle = 0\)</span>.</p>
+<ul>
+<li>
+<p><strong>Hook Error:</strong> Falla ocurrida en un qubit <em>ancilla</em> a mitad de una secuencia de compuertas controladas que se propaga hacia los qubits de datos en pasos posteriores, generando un error correlacionado de mayor peso.</p>
+</li>
+<li>
+<p><strong>Matriz Diagonalizable:</strong> Matriz cuadrada <span class="arithmatex">\(M\)</span> que puede expresarse como <span class="arithmatex">\(M = P D P^{-1}\)</span>, donde <span class="arithmatex">\(D\)</span> es diagonal (con los eigenvalores) y las columnas de <span class="arithmatex">\(P\)</span> son sus eigenvectores.</p>
+</li>
+<li>
+<p><strong>Matrices de Pauli (<span class="arithmatex">\(I, \sigma_x, \sigma_y, \sigma_z\)</span>):</strong> Matrices unitarias y hermíticas de <span class="arithmatex">\(2 \times 2\)</span> que representan operaciones y errores básicos sobre un qubit (<span class="arithmatex">\(\sigma_x\)</span>: <em>bit-flip,</em> <span class="arithmatex">\(\quad \sigma_z\)</span>: <em>phase-flip</em>, <span class="arithmatex">\(\quad \sigma_y = i\sigma_x \sigma_z\)</span>):</p>
+</li>
+</ul>
+<div class="arithmatex">\[
+ \begin{align*}
+ I &amp;= \begin{pmatrix} 
+    1 &amp; 0 \\
+    0 &amp; 1 
+ \end{pmatrix} \qquad \sigma_x = \begin{pmatrix}
+    0 &amp; 1 \\ 
+    1 &amp; 0 
+ \end{pmatrix} \\ 
+ \sigma_y &amp;= \begin{pmatrix} 
+    0 &amp; -i \\ 
+    i &amp; 0 
+ \end{pmatrix} \qquad \sigma_z = \begin{pmatrix} 
+    1 &amp; 0 \\
+    0 &amp; -1 
+ \end{pmatrix}
+ \end{align*}
+\]</div>
+<ul>
+<li><strong>Medición Directa:</strong> Medición aplicada directamente sobre un qubit en superposición, lo cual colapsa su estado hacia un vector base y destruye la información cuántica codificada.</li>
+<li><strong>Normalizador (<span class="arithmatex">\(N(\mathcal{S})\)</span>) y Operadores Lógicos (<span class="arithmatex">\(\overline{X}, \overline{Z}\)</span>):</strong> El normalizador es el conjunto de elementos de <span class="arithmatex">\(\mathcal{P}_n\)</span> que preservan <span class="arithmatex">\(\mathcal{S}\)</span> bajo conjugación (<span class="arithmatex">\(N(\mathcal{S}) = \{U \in \mathcal{P}_n : U M U^\dagger = M \;\forall M \in \mathcal{S}\}\)</span>). Los elementos en <span class="arithmatex">\(N(\mathcal{S}) \setminus \mathcal{S}\)</span> actúan como operadores lógicos no triviales sobre <span class="arithmatex">\(V_{\mathcal{S}}\)</span>.</li>
+<li><strong>Notación de Dirac (<em>Ket</em> y <em>Bra</em>):</strong> Un <em>ket</em> <span class="arithmatex">\(|\psi\rangle\)</span> es un vector columna y su <em>bra</em> <span class="arithmatex">\(\langle\psi| = (|\psi\rangle)^\dagger = (|\psi\rangle^*)^T\)</span> es el vector fila conjugado complejo y transpuesto.</li>
+<li><strong>Fault-Tolerant Operation:</strong> Operación sobre estados codificados diseñada para que una única falla física en un componente cause a lo sumo un error manejable (de peso <span class="arithmatex">\(1\)</span>) dentro de cada bloque de código.</li>
+<li><strong>Ortogonalidad y Producto Interno:</strong> Dos estados son ortogonales si su producto interno es cero (<span class="arithmatex">\(\langle 0 | 1 \rangle = 0\)</span> con <span class="arithmatex">\(\langle 0 | 0 \rangle = \langle 1 | 1 \rangle = 1\)</span>), indicando distinguibilidad ideal en esa base.</li>
+<li><strong>Codeword:</strong> Cualquier vector de estado <span class="arithmatex">\(|\psi\rangle \in V_{\mathcal{S}}\)</span> que satisface todas las condiciones de estabilización del código.</li>
+<li><strong>Parámetros Cuánticos <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span>:</strong> Notación para un código cuántico con <span class="arithmatex">\(n\)</span> qubits físicos, <span class="arithmatex">\(k\)</span> qubits lógicos (<span class="arithmatex">\(\dim V_{\mathcal{S}} = 2^k\)</span>, con <span class="arithmatex">\(n - k\)</span> generadores independientes) y distancia <span class="arithmatex">\(d\)</span>, capaz de corregir <span class="arithmatex">\(t = \lfloor (d-1)/2 \rfloor\)</span> errores.</li>
+<li><strong>Peso de un Operador (<em>Weight</em>, <span class="arithmatex">\(\mathrm{wt}(E)\)</span>):</strong> Cantidad de qubits en los que un operador de Pauli <span class="arithmatex">\(E \in \mathcal{P}_n\)</span> actúa con una matriz distinta de la identidad <span class="arithmatex">\(I\)</span>.</li>
+<li><strong>Producto Tensorial (<span class="arithmatex">\(\otimes\)</span>):</strong> Operación bilineal y distributiva que combina espacios vectoriales multiplicando sus dimensiones (<span class="arithmatex">\(\dim = 2^n\)</span>). Por ejemplo, <span class="arithmatex">\(|00000\rangle\)</span> abrevia <span class="arithmatex">\(|0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle \otimes |0\rangle \in (\mathbb{C}^2)^{\otimes 5}\)</span>.</li>
+<li><strong>Propagación de Errores en <span class="arithmatex">\(\mathrm{CNOT}_{c \to t}\)</span>:</strong> Regla de conjugación de una <span class="arithmatex">\(\mathrm{CNOT}\)</span> (control <span class="arithmatex">\(c\)</span>, objetivo <span class="arithmatex">\(t\)</span>) por la cual los errores <span class="arithmatex">\(X\)</span> se propagan del control al objetivo y los errores <span class="arithmatex">\(Z\)</span> del objetivo al control:</li>
+</ul>
+<div class="arithmatex">\[
+\begin{align*}
+    \mathrm{CNOT}_{c \to t}(X_c \otimes I_t)\mathrm{CNOT}_{c \to t}^\dagger &amp;= X_c \otimes X_t\\
+    \mathrm{CNOT}_{c \to t}(I_c \otimes Z_t)\mathrm{CNOT}_{c \to t}^\dagger &amp;= Z_c \otimes Z_t
+\end{align*}
+\]</div>
+<ul>
+<li><strong>Proyector del Estabilizador (<span class="arithmatex">\(\Pi_{\mathcal{S}}\)</span>) y Estados Base Lógicos:</strong> Operador que proyecta sobre <span class="arithmatex">\(V_{\mathcal{S}}\)</span> y permite obtener estados base lógicos cuando <span class="arithmatex">\(\Pi_{\mathcal{S}}|0\dots 0\rangle \neq 0\)</span> (eligiendo otra semilla si la proyección es nula):</li>
+</ul>
+<div class="arithmatex">\[
+\Pi_{\mathcal{S}} = \frac{1}{|\mathcal{S}|}\sum_{M \in \mathcal{S}} M, \qquad |\overline{0}\rangle \propto \sum_{M \in \mathcal{S}} M|0\dots 0\rangle, \qquad |\overline{1}\rangle = \overline{X}|\overline{0}\rangle
+\]</div>
+<ul>
+<li><strong>Qubit:</strong> Unidad básica de información cuántica modelada como un vector unitario en <span class="arithmatex">\(\mathbb{C}^2\)</span>.</li>
+<li><strong>Representación Simpléctica Binaria (<span class="arithmatex">\(\mathbb{F}_2^{2n}\)</span>):</strong> Codificación de operadores de Pauli (sin fase) como vectores binarios <span class="arithmatex">\(v = (x \mid z) \in \mathbb{F}_2^{2n}\)</span> donde <span class="arithmatex">\(I \mapsto (0|0)\)</span>, <span class="arithmatex">\(X \mapsto (1|0)\)</span>, <span class="arithmatex">\(Z \mapsto (0|1)\)</span> y <span class="arithmatex">\(Y \mapsto (1|1)\)</span>, con conmutatividad dada por <span class="arithmatex">\(x_1 \cdot z_2 + z_1 \cdot x_2 \equiv 0 \pmod 2\)</span>.</li>
+<li><strong>Síndrome (<span class="arithmatex">\(s\)</span>):</strong> Vector binario <span class="arithmatex">\(s = (s_1, \dots, s_{n-k}) \in \mathbb{F}_2^{n-k}\)</span> obtenido al medir los generadores <span class="arithmatex">\(g_i\)</span> sobre un estado con error <span class="arithmatex">\(E\)</span>: <span class="arithmatex">\(s_i = 0\)</span> si <span class="arithmatex">\(g_i\)</span> y <span class="arithmatex">\(E\)</span> conmutan (eigenvalor <span class="arithmatex">\(+1\)</span>), y <span class="arithmatex">\(s_i = 1\)</span> si anticonmutan (eigenvalor <span class="arithmatex">\(-1\)</span>).</li>
+<li><strong>Superposición:</strong> Combinación lineal de estados base <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span>.</li>
+<li><strong>Teorema de Eastin–Knill:</strong> Establece que ningún código corrector de errores cuánticos no trivial puede implementar un conjunto universal de compuertas únicamente mediante operaciones transversales.</li>
+<li><strong>Teorema de No-Clonación:</strong> Imposibilidad de copiar de forma unitaria un estado cuántico arbitrario desconocido: <span class="arithmatex">\(U(|\psi\rangle \otimes |0\rangle) \neq |\psi\rangle \otimes |\psi\rangle\)</span>.</li>
+<li><strong>Threshold Theorem:</strong> Si la tasa de error físico por operación es menor que un umbral crítico <span class="arithmatex">\(p_{\mathrm{th}}\)</span>, la concatenación o el escalamiento del código permite suprimir el error lógico arbitrariamente (<span class="arithmatex">\(p_{\mathrm{lógico}}^{(L)} \approx (Cp)^{2^L}/C\)</span>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1870 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bitácora de aprendizaje sobre Quantum Computing y Error Correction">
+      
+      
+        <meta name="author" content="Gabriela Marissa Mosquera Orellana">
+      
+      
+      
+        <link rel="prev" href="../3_CodigoEstabilizadorCSS/">
+      
+      
+        <link rel="next" href="../5_FaultTolerance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>4. El formalismo estabilizador y la extracción de síndromes - Quantum little guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Plus Jakarta Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fundamentos-de-la-correccion-de-errores-cuanticos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum little guide" class="md-header__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum little guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. El formalismo estabilizador y la extracción de síndromes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum little guide" class="md-nav__button md-logo" aria-label="Quantum little guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Quantum little guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preliminares/preliminares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preliminares
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capítulos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Capítulos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2_CodigosEstabilizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Compuertas cuánticas y la fragilidad de la información
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_CodigoEstabilizadorCSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Códigos clásicos y álgebra lineal binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. El formalismo estabilizador y la extracción de síndromes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capitulo-4-circuitos-de-codificacion-y-recuperacion-encoding-and-recovery-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capítulo 4: Circuitos de Codificación y Recuperación (Encoding and Recovery Circuits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evolucion-de-operadores-bajo-compuertas-cuanticas-el-imagen-de-heisenberg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-grupo-de-clifford-clifford-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Grupo de Clifford (Clifford Group)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reglas-de-conjugacion-de-la-compuerta-textcnot-crucial-para-circuitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas de Conjugación de la Compuerta \(\text{CNOT}\) (¡Crucial para Circuitos!)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reglas de Conjugación de la Compuerta \(\text{CNOT}\) (¡Crucial para Circuitos!)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#demostracion-rapida-a-mano-de-la-regla-sigma_x-otimes-i-mapsto-sigma_x-otimes-sigma_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demostración rápida a mano de la regla \(\sigma_x \otimes I \mapsto \sigma_x \otimes \sigma_x\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuitos-de-codificacion-encoding-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuitos de Codificación (Encoding Circuits)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Circuitos de Codificación (Encoding Circuits)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-algoritmo-de-gottesman-en-la-matriz-simplectica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Algoritmo de Gottesman en la Matriz Simpléctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-paso-a-paso-codificacion-del-codigo-de-repeticion-de-3-qubits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo Paso a Paso: Codificación del Código de Repetición de 3 Qubits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuitos-de-extraccion-de-sindromes-syndrome-extraction-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuitos de Extracción de Síndromes (Syndrome Extraction Circuits)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Circuitos de Extracción de Síndromes (Syndrome Extraction Circuits)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-circuito-universal-de-medicion-controlada-por-ancilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Circuito Universal de Medición Controlada por Ancilla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simplificacion-en-codigos-css-sin-hadamards-en-los-ancillas-para-medir-sigma_z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simplificación en Códigos CSS (Sin Hadamards en los Ancillas para Medir \(\sigma_z\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagacion-de-errores-y-el-peligro-de-los-hook-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagación de Errores y El Peligro de los Hook Errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propagación de Errores y El Peligro de los Hook Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-una-falla-unica-se-multiplica-error-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo una Falla Única se Multiplica (Error Propagation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implicaciones-para-la-arquitectura-y-el-enrutamiento-hardware-aware-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implicaciones para la Arquitectura y el Enrutamiento (Hardware-Aware Design)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_FaultTolerance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Códigos CSS y la generación de códigos de superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6_topologia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Fundamentos topológicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7_surfacecodes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Códigos de Superficie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investigación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigacion" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de investigación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capitulo-4-circuitos-de-codificacion-y-recuperacion-encoding-and-recovery-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capítulo 4: Circuitos de Codificación y Recuperación (Encoding and Recovery Circuits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evolucion-de-operadores-bajo-compuertas-cuanticas-el-imagen-de-heisenberg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-grupo-de-clifford-clifford-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Grupo de Clifford (Clifford Group)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reglas-de-conjugacion-de-la-compuerta-textcnot-crucial-para-circuitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas de Conjugación de la Compuerta \(\text{CNOT}\) (¡Crucial para Circuitos!)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reglas de Conjugación de la Compuerta \(\text{CNOT}\) (¡Crucial para Circuitos!)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#demostracion-rapida-a-mano-de-la-regla-sigma_x-otimes-i-mapsto-sigma_x-otimes-sigma_x" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demostración rápida a mano de la regla \(\sigma_x \otimes I \mapsto \sigma_x \otimes \sigma_x\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuitos-de-codificacion-encoding-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuitos de Codificación (Encoding Circuits)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Circuitos de Codificación (Encoding Circuits)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-algoritmo-de-gottesman-en-la-matriz-simplectica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Algoritmo de Gottesman en la Matriz Simpléctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-paso-a-paso-codificacion-del-codigo-de-repeticion-de-3-qubits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo Paso a Paso: Codificación del Código de Repetición de 3 Qubits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuitos-de-extraccion-de-sindromes-syndrome-extraction-circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuitos de Extracción de Síndromes (Syndrome Extraction Circuits)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Circuitos de Extracción de Síndromes (Syndrome Extraction Circuits)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-circuito-universal-de-medicion-controlada-por-ancilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Circuito Universal de Medición Controlada por Ancilla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simplificacion-en-codigos-css-sin-hadamards-en-los-ancillas-para-medir-sigma_z" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simplificación en Códigos CSS (Sin Hadamards en los Ancillas para Medir \(\sigma_z\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propagacion-de-errores-y-el-peligro-de-los-hook-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagación de Errores y El Peligro de los Hook Errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Propagación de Errores y El Peligro de los Hook Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-una-falla-unica-se-multiplica-error-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo una Falla Única se Multiplica (Error Propagation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implicaciones-para-la-arquitectura-y-el-enrutamiento-hardware-aware-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implicaciones para la Arquitectura y el Enrutamiento (Hardware-Aware Design)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-bibliograficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias Bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fundamentos-de-la-correccion-de-errores-cuanticos">Fundamentos de la Corrección de Errores Cuánticos</h1>
+<h2 id="reconstruccion-didactica-de-la-tesis-doctoral-de-daniel-gottesman-1997">Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)</h2>
+<h3 id="capitulo-4-circuitos-de-codificacion-y-recuperacion-encoding-and-recovery-circuits">Capítulo 4: Circuitos de Codificación y Recuperación (<em>Encoding and Recovery Circuits</em>)</h3>
+<blockquote>
+<p><strong>Resumen:</strong> En este cuarto capítulo damos el salto de las matrices algebraicas abstractas (Capítulos 2 y 3) a la <strong>implementación física mediante circuitos cuánticos</strong>. Hasta ahora sabemos qué operadores definen un código estabilizador <span class="arithmatex">\(\llbracket n, k, d \rrbracket\)</span> y qué vector corresponde a <span class="arithmatex">\(|\overline{0}\rangle\)</span>, pero un procesador cuántico no ejecuta ecuaciones en papel: ejecuta secuencias de compuertas lógicas elementales (como Hadamard <span class="arithmatex">\(H\)</span>, Fase <span class="arithmatex">\(S\)</span> y <span class="arithmatex">\(\text{CNOT}\)</span>) y mediciones proyectivas. A lo largo de este capítulo aprenderemos cómo evolucionan los operadores estabilizadores bajo compuertas unitarias mediante conjugación (<span class="arithmatex">\(U M U^\dagger\)</span>), cómo sintetizar sistemáticamente un <strong>circuito de codificación</strong> (<em>encoding circuit</em>) a partir de la forma estándar de la matriz de paridad, cómo construir <strong>circuitos de extracción de síndromes</strong> (<em>syndrome measurement circuits</em>) empleando qubits auxiliares (<em>ancilla qubits</em>) sin destruir la superposición lógica, y cómo analizar paso a paso la <strong>propagación de errores</strong> (<em>error propagation</em>) a través de compuertas de dos qubits.</p>
+</blockquote>
+<h2 id="evolucion-de-operadores-bajo-compuertas-cuanticas-el-imagen-de-heisenberg">Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg</h2>
+<p>Cuando aplicamos una compuerta unitaria <span class="arithmatex">\(U\)</span> sobre un estado cuántico <span class="arithmatex">\(|\psi\rangle\)</span>, el nuevo estado es:</p>
+<div class="arithmatex">\[
+|\psi'\rangle = U|\psi\rangle.
+\]</div>
+<p>Supongamos que el estado original <span class="arithmatex">\(|\psi\rangle\)</span> era estabilizado por un operador de Pauli <span class="arithmatex">\(M \in \mathcal{S}\)</span>, es decir, <span class="arithmatex">\(M|\psi\rangle = |\psi\rangle\)</span>. ¿Qué operador estabiliza ahora al nuevo estado <span class="arithmatex">\(|\psi'\rangle = U|\psi\rangle\)</span>?</p>
+<p>Para averiguarlo, insertamos la identidad <span class="arithmatex">\(I = U^\dagger U\)</span> (recordando que toda compuerta cuántica es unitaria, por lo que <span class="arithmatex">\(U^\dagger U = I\)</span> y <span class="arithmatex">\(U^{-1} = U^\dagger\)</span>):</p>
+<div class="arithmatex">\[
+|\psi'\rangle = U|\psi\rangle = U (M|\psi\rangle) = U M (U^\dagger U)|\psi\rangle = (U M U^\dagger) (U|\psi\rangle) = (U M U^\dagger)|\psi'\rangle.
+\]</div>
+<p>¡Observa este resultado fundamental de Gottesman (1997)!</p>
+<blockquote>
+<p><strong>Regla de Oro de la Evolución Estabilizadora:</strong> Si un estado <span class="arithmatex">\(|\psi\rangle\)</span> es estabilizado por el operador <span class="arithmatex">\(M\)</span>, entonces después de aplicar una compuerta unitaria <span class="arithmatex">\(U\)</span>, el estado transformado <span class="arithmatex">\(U|\psi\rangle\)</span> es estabilizado por el operador conjugado:</p>
+<div class="arithmatex">\[
+M' = U M U^\dagger.
+\]</div>
+</blockquote>
+<p>De manera idéntica, si ocurre un error de Pauli <span class="arithmatex">\(E\)</span> <strong>antes</strong> de la compuerta <span class="arithmatex">\(U\)</span>, el estado resultante es <span class="arithmatex">\(U E |\psi\rangle = (U E U^\dagger)(U|\psi\rangle)\)</span>. Esto significa que un error <span class="arithmatex">\(E\)</span> que ocurre antes de la compuerta <span class="arithmatex">\(U\)</span> equivale exactamente a aplicar la compuerta ideal <span class="arithmatex">\(U\)</span> seguida de un error propagado <span class="arithmatex">\(E' = U E U^\dagger\)</span>.</p>
+<h3 id="el-grupo-de-clifford-clifford-group">El Grupo de Clifford (<em>Clifford Group</em>)</h3>
+<p>No todas las compuertas unitarias <span class="arithmatex">\(U\)</span> transforman operadores de Pauli en otros operadores de Pauli. Al subconjunto especial de compuertas unitarias que mapean el grupo de Pauli <span class="arithmatex">\(\mathcal{P}_n\)</span> en sí mismo bajo conjugación se le denomina el <strong>normalizador de</strong> <span class="arithmatex">\(\mathcal{P}_n\)</span>, conocido universalmente como el <strong>Grupo de Clifford</strong> (<em>Clifford group</em>) <span class="arithmatex">\(\mathcal{C}_n\)</span>:</p>
+<div class="arithmatex">\[
+\mathcal{C}_n = \left\{ U \in U(2^n) \;\middle|\; U P U^\dagger \in \mathcal{P}_n \quad \forall P \in \mathcal{P}_n \right\}.
+\]</div>
+<p>El grupo de Clifford está generado por apenas tres compuertas elementales:</p>
+<ol>
+<li><strong>La compuerta Hadamard (</strong><span class="arithmatex">\(H\)</span><strong>):</strong></li>
+</ol>
+<p>$$
+   H = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 &amp; 1 \ 1 &amp; -1 \end{pmatrix}.
+   $$</p>
+<p>Calculemos a mano su conjugación sobre <span class="arithmatex">\(\sigma_x\)</span> y <span class="arithmatex">\(\sigma_z\)</span>:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(H \sigma_x H^\dagger = \sigma_z\)</span> <em>(convierte errores</em> <span class="arithmatex">\(\sigma_x\)</span> <em>en errores</em> <span class="arithmatex">\(\sigma_z\)</span><em>).</em></p>
+</li>
+<li>
+<p><span class="arithmatex">\(H \sigma_z H^\dagger = \sigma_x\)</span> <em>(convierte errores</em> <span class="arithmatex">\(\sigma_z\)</span> <em>en errores</em> <span class="arithmatex">\(\sigma_x\)</span><em>).</em></p>
+</li>
+<li>
+<p><span class="arithmatex">\(H \sigma_y H^\dagger = -\sigma_y\)</span>.</p>
+</li>
+<li>
+<p><strong>La compuerta de Fase (</strong><span class="arithmatex">\(S\)</span><strong>, también escrita</strong> <span class="arithmatex">\(P\)</span><strong>):</strong></p>
+</li>
+</ul>
+<p>$$
+   S = \begin{pmatrix} 1 &amp; 0 \ 0 &amp; i \end{pmatrix}.
+   $$</p>
+<p>Bajo conjugación:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(S \sigma_x S^\dagger = \sigma_y\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(S \sigma_z S^\dagger = \sigma_z\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(S \sigma_y S^\dagger = -\sigma_x\)</span>.</p>
+</li>
+<li>
+<p><strong>La compuerta Controlled-NOT (</strong><span class="arithmatex">\(\text{CNOT}_{c \to t}\)</span><strong>):</strong>
+   Actúa sobre dos qubits: un qubit de <strong>control</strong> (<span class="arithmatex">\(c\)</span>) y un qubit <strong>objetivo</strong> (<em>target</em>, <span class="arithmatex">\(t\)</span>), realizando la operación <span class="arithmatex">\(|a, b\rangle \mapsto |a, a \oplus b\rangle\)</span>.</p>
+</li>
+</ul>
+<h3 id="reglas-de-conjugacion-de-la-compuerta-textcnot-crucial-para-circuitos">Reglas de Conjugación de la Compuerta <span class="arithmatex">\(\text{CNOT}\)</span> (¡Crucial para Circuitos!)</h3>
+<p>Esta tabla de cuatro reglas es probablemente la herramienta operativa más utilizada en toda la tesis de Gottesman (1997) y en la simulación de circuitos estabilizadores (el teorema de Gottesman-Knill; Aaronson y Gottesman, 2004). Si el primer qubit es el <strong>control</strong> y el segundo es el <strong>target</strong> (<span class="arithmatex">\(\text{CNOT}_{1 \to 2}\)</span>):</p>
+<table>
+<thead>
+<tr>
+<th>Operador antes de <span class="arithmatex">\(\text{CNOT}_{1 \to 2}\)</span></th>
+<th>Operador después (<span class="arithmatex">\(\text{CNOT} \cdot P \cdot \text{CNOT}^\dagger\)</span>)</th>
+<th>Interpretación Física</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\sigma_x \otimes I\)</span> (<span class="arithmatex">\(\sigma_x\)</span> en control)</td>
+<td><span class="arithmatex">\(\sigma_x \otimes \sigma_x\)</span></td>
+<td><strong>Un error</strong> <span class="arithmatex">\(\sigma_x\)</span> <strong>en el control se propaga hacia el target.</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(I \otimes \sigma_x\)</span> (<span class="arithmatex">\(\sigma_x\)</span> en target)</td>
+<td><span class="arithmatex">\(I \otimes \sigma_x\)</span></td>
+<td>Un error <span class="arithmatex">\(\sigma_x\)</span> en el target no afecta al control.</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sigma_z \otimes I\)</span> (<span class="arithmatex">\(\sigma_z\)</span> en control)</td>
+<td><span class="arithmatex">\(\sigma_z \otimes I\)</span></td>
+<td>Un error <span class="arithmatex">\(\sigma_z\)</span> en el control no afecta al target.</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(I \otimes \sigma_z\)</span> (<span class="arithmatex">\(\sigma_z\)</span> en target)</td>
+<td><span class="arithmatex">\(\sigma_z \otimes \sigma_z\)</span></td>
+<td><strong>Un error</strong> <span class="arithmatex">\(\sigma_z\)</span> <strong>en el target retrocede (<em>phase kickback</em>) hacia el control.</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Advertencia de estudio:</strong> Observa cuidadosamente las direcciones de propagación en la tabla anterior:</p>
+<ul>
+<li>
+<p>Los errores tipo <strong><span class="arithmatex">\(\sigma_x\)</span> (bit-flips)</strong> viajan <strong>hacia adelante</strong> (del control hacia el target).</p>
+</li>
+<li>
+<p>Los errores tipo <strong><span class="arithmatex">\(\sigma_z\)</span> (phase-flips)</strong> viajan <strong>hacia atrás</strong> (del target hacia el control).</p>
+</li>
+</ul>
+<p>Esta asimetría es la causa directa de los llamados <em>hook errors</em> en los circuitos de extracción de síndromes.</p>
+</blockquote>
+<h4 id="demostracion-rapida-a-mano-de-la-regla-sigma_x-otimes-i-mapsto-sigma_x-otimes-sigma_x">Demostración rápida a mano de la regla <span class="arithmatex">\(\sigma_x \otimes I \mapsto \sigma_x \otimes \sigma_x\)</span></h4>
+<p>Veamos cómo actúa <span class="arithmatex">\(\text{CNOT}_{1 \to 2} (\sigma_x \otimes I)\)</span> sobre un estado base arbitrario <span class="arithmatex">\(|a, b\rangle\)</span> (con <span class="arithmatex">\(a, b \in \{0, 1\}\)</span>):</p>
+<ol>
+<li>
+<p>Primero actúa <span class="arithmatex">\(\sigma_x \otimes I\)</span>: convierte <span class="arithmatex">\(|a, b\rangle\)</span> en <span class="arithmatex">\(|a \oplus 1, b\rangle\)</span>.</p>
+</li>
+<li>
+<p>Luego actúa <span class="arithmatex">\(\text{CNOT}_{1 \to 2}\)</span>: suma el nuevo primer qubit (<span class="arithmatex">\(a \oplus 1\)</span>) al segundo qubit (<span class="arithmatex">\(b\)</span>), dando:</p>
+</li>
+</ol>
+<p>$$
+   |a \oplus 1, \; b \oplus a \oplus 1\rangle.
+   $$</p>
+<ol>
+<li>
+<p>Ahora comparemos aplicando <span class="arithmatex">\((\sigma_x \otimes \sigma_x) \text{CNOT}_{1 \to 2}\)</span> sobre el mismo estado <span class="arithmatex">\(|a, b\rangle\)</span>:</p>
+</li>
+<li>
+<p>Primero <span class="arithmatex">\(\text{CNOT}_{1 \to 2}\)</span> da <span class="arithmatex">\(|a, a \oplus b\rangle\)</span>.</p>
+</li>
+<li>
+<p>Luego <span class="arithmatex">\(\sigma_x \otimes \sigma_x\)</span> voltea ambos bits, dando <span class="arithmatex">\(|a \oplus 1, \; a \oplus b \oplus 1\rangle\)</span>.</p>
+</li>
+</ol>
+<p>Como ambos resultados son idénticos para todo <span class="arithmatex">\(|a, b\rangle\)</span>, concluimos que <span class="arithmatex">\(\text{CNOT}_{1 \to 2} (\sigma_x \otimes I) = (\sigma_x \otimes \sigma_x) \text{CNOT}_{1 \to 2}\)</span>, y multiplicando a la derecha por <span class="arithmatex">\(\text{CNOT}_{1 \to 2}^\dagger\)</span> obtenemos:</p>
+<div class="arithmatex">\[
+\text{CNOT}_{1 \to 2} (\sigma_x \otimes I) \text{CNOT}_{1 \to 2}^\dagger = \sigma_x \otimes \sigma_x.
+\]</div>
+<h2 id="circuitos-de-codificacion-encoding-circuits">Circuitos de Codificación (<em>Encoding Circuits</em>)</h2>
+<p>En el Capítulo 3 vimos cómo escribir matemáticamente <span class="arithmatex">\(|\overline{0}\rangle\)</span> y <span class="arithmatex">\(|\overline{1}\rangle\)</span> como sumas de kets. Ahora bien, en un laboratorio, nuestro sistema comienza con:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(k\)</span> qubits que contienen el estado de datos desconocido <span class="arithmatex">\(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\)</span> (supongamos <span class="arithmatex">\(k = 1\)</span>), y</p>
+</li>
+<li>
+<p><span class="arithmatex">\(n - k\)</span> qubits auxiliares inicializados todos en el estado base <span class="arithmatex">\(|0\rangle\)</span>.</p>
+</li>
+</ul>
+<p>El estado inicial completo del registro de <span class="arithmatex">\(n\)</span> qubits es:</p>
+<div class="arithmatex">\[
+|\Psi_{\text{inicial}}\rangle = |0\rangle^{\otimes (n-k)} \otimes |\psi\rangle.
+\]</div>
+<p>Un <strong>circuito de codificación</strong> (<em>encoding circuit</em>) es una secuencia de compuertas de Clifford <span class="arithmatex">\(U_{\text{enc}}\)</span> que transforma este estado inicial separable en el estado lógico codificado <span class="arithmatex">\(|\overline{\psi}\rangle = \alpha|\overline{0}\rangle + \beta|\overline{1}\rangle \in V_{\mathcal{S}}\)</span>.</p>
+<h3 id="el-algoritmo-de-gottesman-en-la-matriz-simplectica">El Algoritmo de Gottesman en la Matriz Simpléctica</h3>
+<p>¿Cuál es el estabilizador del estado inicial <span class="arithmatex">\(|0\rangle^{\otimes (n-k)} \otimes |\psi\rangle\)</span>?</p>
+<p>Como los primeros <span class="arithmatex">\(n - k\)</span> qubits están fijados en <span class="arithmatex">\(|0\rangle\)</span>, cada uno de ellos es estabilizado por su respectiva matriz <span class="arithmatex">\(\sigma_{zi}\)</span> (puesto que <span class="arithmatex">\(\sigma_z|0\rangle = +|0\rangle\)</span>). Por lo tanto, el estabilizador inicial es trivial:</p>
+<div class="arithmatex">\[
+\mathcal{S}_{\text{inicial}} = \langle \sigma_{z1}, \sigma_{z2}, \dots, \sigma_{z,n-k} \rangle,
+\]</div>
+<p>cuya matriz de comprobación simpléctica <span class="arithmatex">\(H_{\text{inicial}} = (H_X \mid H_Z)\)</span> tiene una estructura sumamente limpia:</p>
+<div class="arithmatex">\[
+H_{\text{inicial}} = \left(\begin{array}{cc|cc} 0 &amp; 0 &amp; I_{n-k} &amp; 0 \end{array}\right),
+\]</div>
+<p>mientras que los operadores lógicos iniciales sobre el último qubit son simplemente <span class="arithmatex">\(\overline{\sigma}_{x,\text{inicial}} = \sigma_{xn}\)</span> y <span class="arithmatex">\(\overline{\sigma}_{z,\text{inicial}} = \sigma_{zn}\)</span>.</p>
+<p>La estrategia de Gottesman (1997; Nielsen y Chuang, 2010) consiste en invertir el problema: <strong>empezamos con la matriz de paridad</strong> <span class="arithmatex">\(H = (H_X \mid H_Z)\)</span> <strong>de nuestro código objetivo y aplicamos compuertas de Clifford (</strong><span class="arithmatex">\(H, S, \text{CNOT}\)</span><strong>) para reducirla mediante eliminación gaussiana hasta llegar a</strong> <span class="arithmatex">\(H_{\text{inicial}}\)</span><strong>. Una vez que tenemos esa secuencia de compuertas que decodifica <span class="arithmatex">\(H \to H_{\text{inicial}}\)</span>, basta con ejecutar exactamente esas mismas compuertas en orden inverso (<span class="arithmatex">\(U_{\text{enc}} = U_{\text{dec}}^\dagger\)</span>) para codificar <span class="arithmatex">\(|0\rangle^{\otimes(n-k)}|\psi\rangle \to |\overline{\psi}\rangle\)</span>!</strong></p>
+<p>Veamos cómo actúan las compuertas elementales como operaciones de columna sobre la matriz simpléctica <span class="arithmatex">\(H = (H_X \mid H_Z)\)</span> de tamaño <span class="arithmatex">\((n - k) \times 2n\)</span>:</p>
+<ol>
+<li>
+<p><strong>Compuerta Hadamard</strong> <span class="arithmatex">\(H_j\)</span> <strong>en el qubit</strong> <span class="arithmatex">\(j\)</span><strong>:</strong> Intercambia la columna <span class="arithmatex">\(j\)</span> de <span class="arithmatex">\(H_X\)</span> con la columna <span class="arithmatex">\(j\)</span> de <span class="arithmatex">\(H_Z\)</span> (porque intercambia <span class="arithmatex">\(\sigma_{xj} \leftrightarrow \sigma_{zj}\)</span>).</p>
+</li>
+<li>
+<p><strong>Compuerta de Fase</strong> <span class="arithmatex">\(S_j\)</span> <strong>en el qubit</strong> <span class="arithmatex">\(j\)</span><strong>:</strong> Suma módulo 2 la columna <span class="arithmatex">\(j\)</span> de <span class="arithmatex">\(H_X\)</span> a la columna <span class="arithmatex">\(j\)</span> de <span class="arithmatex">\(H_Z\)</span> (porque <span class="arithmatex">\(\sigma_{xj} \mapsto \sigma_{yj} = i \sigma_{xj} \sigma_{zj}\)</span> y <span class="arithmatex">\(\sigma_{zj} \mapsto \sigma_{zj}\)</span>).</p>
+</li>
+<li>
+<p><strong>Compuerta</strong> <span class="arithmatex">\(\text{CNOT}_{c \to t}\)</span> <strong>(control</strong> <span class="arithmatex">\(c\)</span><strong>, target</strong> <span class="arithmatex">\(t\)</span><strong>):</strong></p>
+</li>
+<li>
+<p>En la mitad <span class="arithmatex">\(H_X\)</span>: suma módulo 2 la columna <span class="arithmatex">\(c\)</span> a la columna <span class="arithmatex">\(t\)</span> (<span class="arithmatex">\(\sigma_{xc} \mapsto \sigma_{xc} \sigma_{xt}\)</span>).</p>
+</li>
+<li>
+<p>En la mitad <span class="arithmatex">\(H_Z\)</span>: suma módulo 2 la columna <span class="arithmatex">\(t\)</span> a la columna <span class="arithmatex">\(c\)</span> (<span class="arithmatex">\(\sigma_{zt} \mapsto \sigma_{zc} \sigma_{zt}\)</span>).</p>
+</li>
+<li>
+<p><strong>Operaciones de fila sobre</strong> <span class="arithmatex">\(H\)</span><strong>:</strong> Sumar una fila <span class="arithmatex">\(i\)</span> a otra fila <span class="arithmatex">\(l\)</span> módulo 2 equivale a multiplicar los generadores <span class="arithmatex">\(g_l \leftarrow g_i g_l\)</span>, lo cual <strong>no requiere ninguna compuerta física</strong>, pues solo cambia la base de generadores del mismo grupo <span class="arithmatex">\(\mathcal{S}\)</span>.</p>
+</li>
+</ol>
+<h3 id="ejemplo-paso-a-paso-codificacion-del-codigo-de-repeticion-de-3-qubits">Ejemplo Paso a Paso: Codificación del Código de Repetición de 3 Qubits</h3>
+<p>Construyamos el circuito que transforma <span class="arithmatex">\(|00\rangle \otimes (\alpha|0\rangle + \beta|1\rangle)\)</span> en <span class="arithmatex">\(\alpha|000\rangle + \beta|111\rangle\)</span>:</p>
+<ul>
+<li>
+<p>Estado inicial: <span class="arithmatex">\(|0\rangle_1 \otimes |0\rangle_2 \otimes (\alpha|0\rangle_3 + \beta|1\rangle_3) = \alpha|000\rangle + \beta|001\rangle\)</span>.</p>
+</li>
+<li>
+<p>Estabilizador inicial: <span class="arithmatex">\(\mathcal{S}_0 = \langle \sigma_{z1}, \sigma_{z2} \rangle\)</span>, con <span class="arithmatex">\(\overline{\sigma}_x^{(0)} = \sigma_{x3}\)</span> y <span class="arithmatex">\(\overline{\sigma}_z^{(0)} = \sigma_{z3}\)</span>.</p>
+</li>
+<li>
+<p><strong>Paso 1: Aplicamos</strong> <span class="arithmatex">\(\text{CNOT}_{3 \to 1}\)</span> <strong>(control en qubit 3, target en qubit 1):</strong></p>
+</li>
+<li>
+<p>Sobre el estado: <span class="arithmatex">\(\alpha|000\rangle + \beta|101\rangle\)</span>.</p>
+</li>
+<li>
+<p>Sobre los operadores:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\sigma_{z1}\)</span> (target) retrocede hacia el control 3: <span class="arithmatex">\(\sigma_{z1} \mapsto \sigma_{z1} \sigma_{z3}\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\sigma_{z2}\)</span> no participa: <span class="arithmatex">\(\sigma_{z2} \mapsto \sigma_{z2}\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\overline{\sigma}_x^{(0)} = \sigma_{x3}\)</span> (control) avanza hacia el target 1: <span class="arithmatex">\(\sigma_{x3} \mapsto \sigma_{x1} \sigma_{x3}\)</span>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Paso 2: Aplicamos</strong> <span class="arithmatex">\(\text{CNOT}_{3 \to 2}\)</span> <strong>(control en qubit 3, target en qubit 2):</strong></p>
+</li>
+<li>
+<p>Sobre el estado: <span class="arithmatex">\(\alpha|000\rangle + \beta|111\rangle = |\overline{\psi}\rangle\)</span>.</p>
+</li>
+<li>
+<p>Sobre los operadores:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\sigma_{z1} \sigma_{z3} \mapsto \sigma_{z1} \sigma_{z3}\)</span> (y multiplicándolo por el segundo generador obtenemos <span class="arithmatex">\(\sigma_{z1} \sigma_{z2}\)</span>).</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\sigma_{z2}\)</span> (target) retrocede hacia el control 3: <span class="arithmatex">\(\sigma_{z2} \mapsto \sigma_{z2} \sigma_{z3}\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\overline{\sigma}_x^{(1)} = \sigma_{x1} \sigma_{x3}\)</span> (control en 3) avanza hacia el target 2: <span class="arithmatex">\(\sigma_{x1} \sigma_{x3} \mapsto \sigma_{x1} \sigma_{x2} \sigma_{x3} = \overline{\sigma}_x\)</span>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Hemos sintetizado exactamente el estabilizador <span class="arithmatex">\(\mathcal{S} = \langle \sigma_{z1} \sigma_{z2}, \sigma_{z2} \sigma_{z3} \rangle\)</span> y el operador lógico <span class="arithmatex">\(\overline{\sigma}_x = \sigma_{x1} \sigma_{x2} \sigma_{x3}\)</span> usando solo dos compuertas <span class="arithmatex">\(\text{CNOT}\)</span>.</p>
+<h2 id="circuitos-de-extraccion-de-sindromes-syndrome-extraction-circuits">Circuitos de Extracción de Síndromes (<em>Syndrome Extraction Circuits</em>)</h2>
+<p>Una vez que la información lógica vive protegida dentro de <span class="arithmatex">\(V_{\mathcal{S}}\)</span>, necesitamos vigilar periódicamente si ha ocurrido algún error midiendo los <span class="arithmatex">\(n - k\)</span> generadores del estabilizador <span class="arithmatex">\(g_1, g_2, \dots, g_{n-k}\)</span>.</p>
+<h3 id="el-circuito-universal-de-medicion-controlada-por-ancilla">El Circuito Universal de Medición Controlada por Ancilla</h3>
+<p>¿Cómo medimos un operador de Pauli hermítico <span class="arithmatex">\(M \in \mathcal{S}\)</span> (cuyos eigenvalues son <span class="arithmatex">\(+1\)</span> y <span class="arithmatex">\(-1\)</span>) sobre un registro de datos <span class="arithmatex">\(|\psi\rangle\)</span> sin colapsar la superposición lógica?</p>
+<p>Gottesman (1997, 2010) utiliza el circuito de interferometría de fase con <strong>un qubit ancilla</strong>:</p>
+<ol>
+<li><strong>Preparación:</strong> Inicializamos el qubit ancilla en el estado <span class="arithmatex">\(|0\rangle_{\text{anc}}\)</span> y le aplicamos una compuerta Hadamard <span class="arithmatex">\(H\)</span> para llevarlo al estado de superposición <span class="arithmatex">\(|+\rangle_{\text{anc}} = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)\)</span>:</li>
+</ol>
+<p>$$
+   |\Psi_1\rangle = \frac{1}{\sqrt{2}}(|0\rangle_{\text{anc}} + |1\rangle_{\text{anc}}) \otimes |\psi\rangle_{\text{datos}}.
+   $$</p>
+<ol>
+<li><strong>Interacción Controlada-</strong><span class="arithmatex">\(M\)</span> <strong>(</strong><span class="arithmatex">\(\text{C-}M\)</span><strong>):</strong> Aplicamos el operador <span class="arithmatex">\(M\)</span> sobre los qubits de datos <strong>condicionado</strong> a que el ancilla esté en <span class="arithmatex">\(|1\rangle\)</span> (esto se descompone en compuertas individuales <span class="arithmatex">\(\text{CNOT}\)</span> para cada matriz <span class="arithmatex">\(\sigma_x\)</span> en <span class="arithmatex">\(M\)</span>, compuertas <span class="arithmatex">\(\text{CZ}\)</span> para cada matriz <span class="arithmatex">\(\sigma_z\)</span> en <span class="arithmatex">\(M\)</span>, y compuertas <span class="arithmatex">\(\text{CY}\)</span> para cada matriz <span class="arithmatex">\(\sigma_y\)</span> en <span class="arithmatex">\(M\)</span>, todas controladas por el ancilla):</li>
+</ol>
+<p>$$
+   |\Psi_2\rangle = \frac{1}{\sqrt{2}} \left( |0\rangle_{\text{anc}} \otimes |\psi\rangle_{\text{datos}} + |1\rangle_{\text{anc}} \otimes (M|\psi\rangle_{\text{datos}}) \right).
+   $$</p>
+<ol>
+<li><strong>Interferencia (Segunda Hadamard en el ancilla):</strong> Aplicamos nuevamente <span class="arithmatex">\(H\)</span> al ancilla (recordando que <span class="arithmatex">\(H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}\)</span> y <span class="arithmatex">\(H|1\rangle = \frac{|0\rangle - |1\rangle}{\sqrt{2}}\)</span>):</li>
+</ol>
+<p>$$
+   \begin{align<em>}
+   |\Psi_3\rangle &amp;= \frac{1}{2}(|0\rangle_{\text{anc}} + |1\rangle_{\text{anc}}) \otimes |\psi\rangle + \frac{1}{2}(|0\rangle_{\text{anc}} - |1\rangle_{\text{anc}}) \otimes M|\psi\rangle \
+   &amp;= |0\rangle_{\text{anc}} \otimes \left( \frac{I + M}{2} |\psi\rangle \right) + |1\rangle_{\text{anc}} \otimes \left( \frac{I - M}{2} |\psi\rangle \right).
+   \end{align</em>}
+   $$</p>
+<ol>
+<li>
+<p><strong>Medición del Ancilla en la Base Computacional:</strong></p>
+</li>
+<li>
+<p><strong>Si no hubo error (o el error</strong> <span class="arithmatex">\(E\)</span> <strong>conmuta con</strong> <span class="arithmatex">\(M\)</span><strong>):</strong> Entonces <span class="arithmatex">\(M|\psi\rangle = +|\psi\rangle\)</span>. Al sustituir en la ecuación anterior:</p>
+<ul>
+<li>
+<p>El coeficiente de <span class="arithmatex">\(|0\rangle_{\text{anc}}\)</span> es <span class="arithmatex">\(\frac{I + I}{2}|\psi\rangle = |\psi\rangle\)</span>.</p>
+</li>
+<li>
+<p>El coeficiente de <span class="arithmatex">\(|1\rangle_{\text{anc}}\)</span> es <span class="arithmatex">\(\frac{I - I}{2}|\psi\rangle = 0\)</span>.</p>
+</li>
+<li>
+<p>Medimos el ancilla y obtenemos <strong>0 con probabilidad 100%</strong>, dejando intacto <span class="arithmatex">\(|\psi\rangle\)</span>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Si ocurrió un error</strong> <span class="arithmatex">\(E\)</span> <strong>que anticonmuta con</strong> <span class="arithmatex">\(M\)</span><strong>:</strong> Entonces <span class="arithmatex">\(M(E|\psi\rangle) = -(E|\psi\rangle)\)</span>. Al sustituir:</p>
+<ul>
+<li>
+<p>El coeficiente de <span class="arithmatex">\(|0\rangle_{\text{anc}}\)</span> se anula: <span class="arithmatex">\(\frac{1 - 1}{2}(E|\psi\rangle) = 0\)</span>.</p>
+</li>
+<li>
+<p>El coeficiente de <span class="arithmatex">\(|1\rangle_{\text{anc}}\)</span> vale <span class="arithmatex">\(E|\psi\rangle\)</span>.</p>
+</li>
+<li>
+<p>Medimos el ancilla y obtenemos <strong>1 con probabilidad 100%</strong>, sin haber revelado jamás las amplitudes lógicas <span class="arithmatex">\(\alpha\)</span> y <span class="arithmatex">\(\beta\)</span> dentro de <span class="arithmatex">\(|\psi\rangle\)</span>!</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="simplificacion-en-codigos-css-sin-hadamards-en-los-ancillas-para-medir-sigma_z">Simplificación en Códigos CSS (Sin Hadamards en los Ancillas para Medir <span class="arithmatex">\(\sigma_z\)</span>)</h3>
+<p>En los códigos CSS (Capítulo 3), los generadores son puramente tipo <span class="arithmatex">\(\sigma_z\)</span> o puramente tipo <span class="arithmatex">\(\sigma_x\)</span>, lo que simplifica aún más los circuitos físicos (Nielsen y Chuang, 2010):</p>
+<ul>
+<li>
+<p><strong>Para medir un generador tipo</strong> <span class="arithmatex">\(\sigma_z\)</span> <strong>(ej.</strong> <span class="arithmatex">\(\sigma_{z1} \sigma_{z2}\)</span><strong>):</strong>
+  En lugar de preparar el ancilla en <span class="arithmatex">\(|+\rangle\)</span> y usar compuertas <span class="arithmatex">\(\text{CZ}\)</span>, basta con preparar el ancilla en <span class="arithmatex">\(|0\rangle_{\text{anc}}\)</span> y aplicar compuertas <span class="arithmatex">\(\text{CNOT}\)</span> donde <strong>los qubits de datos son el control y el ancilla es el target</strong>. Cada bit <span class="arithmatex">\(1\)</span> en los datos suma <span class="arithmatex">\(1\)</span> módulo 2 al ancilla: si la paridad de los datos es par (<span class="arithmatex">\(+1\)</span>), el ancilla queda en <span class="arithmatex">\(|0\rangle\)</span>; si es impar (<span class="arithmatex">\(-1\)</span>), el ancilla queda en <span class="arithmatex">\(|1\rangle\)</span>.</p>
+</li>
+<li>
+<p><strong>Para medir un generador tipo</strong> <span class="arithmatex">\(\sigma_x\)</span> <strong>(ej.</strong> <span class="arithmatex">\(\sigma_{x1} \sigma_{x2} \sigma_{x3} \sigma_{x4}\)</span><strong>):</strong>
+  Preparamos el ancilla en <span class="arithmatex">\(|+\rangle_{\text{anc}}\)</span> (aplicando <span class="arithmatex">\(H\)</span> a <span class="arithmatex">\(|0\rangle\)</span>), aplicamos compuertas <span class="arithmatex">\(\text{CNOT}\)</span> donde <strong>el ancilla es el control y los qubits de datos son el target</strong>, aplicamos otra compuerta <span class="arithmatex">\(H\)</span> al ancilla y finalmente lo medimos.</p>
+</li>
+</ul>
+<h2 id="propagacion-de-errores-y-el-peligro-de-los-hook-errors">Propagación de Errores y El Peligro de los <em>Hook Errors</em></h2>
+<p>Gottesman (1997) analiza qué sucede cuando los circuitos de codificación y extracción de síndromes <strong>no son ideales</strong>, es decir, cuando las propias compuertas <span class="arithmatex">\(\text{CNOT}\)</span> fallan durante la medición del síndrome. Este análisis es la transición directa hacia la computación tolerante a fallas (<em>fault-tolerant quantum computation</em>) y explica por qué el diseño físico de circuitos es tan delicado.</p>
+<h3 id="como-una-falla-unica-se-multiplica-error-propagation">Cómo una Falla Única se Multiplica (<em>Error Propagation</em>)</h3>
+<p>Supongamos que estamos midiendo el estabilizador de peso 4 del código de Steane <span class="arithmatex">\(g_1 = \sigma_{x1} \sigma_{x3} \sigma_{x5} \sigma_{x7}\)</span> usando un solo qubit ancilla preparado en <span class="arithmatex">\(|+\rangle\)</span>, seguido de cuatro compuertas <span class="arithmatex">\(\text{CNOT}\)</span> secuenciales controladas por el ancilla:</p>
+<div class="arithmatex">\[
+\begin{align*}
+&amp;\text{CNOT}_{\text{anc} \to 1}, \quad \text{CNOT}_{\text{anc} \to 3}, \\
+&amp;\text{CNOT}_{\text{anc} \to 5}, \quad \text{CNOT}_{\text{anc} \to 7}.
+\end{align*}
+\]</div>
+<p>Observa qué ocurre si, a mitad de la secuencia (justo después de la segunda <span class="arithmatex">\(\text{CNOT}_{\text{anc} \to 3}\)</span>), ocurre un <strong>único error</strong> <span class="arithmatex">\(\sigma_x\)</span> <strong>en el qubit ancilla</strong>:</p>
+<ol>
+<li>
+<p>Como el ancilla es el <strong>control</strong> de las compuertas restantes, nuestra regla de propagación (<span class="arithmatex">\(\text{CNOT}_{c \to t}: \sigma_{xc} \mapsto \sigma_{xc} \sigma_{xt}\)</span>) dicta que ese error <span class="arithmatex">\(\sigma_{x,\text{anc}}\)</span> se copiará al qubit de datos <span class="arithmatex">\(5\)</span> durante <span class="arithmatex">\(\text{CNOT}_{\text{anc} \to 5}\)</span>, y luego también se copiará al qubit de datos <span class="arithmatex">\(7\)</span> durante <span class="arithmatex">\(\text{CNOT}_{\text{anc} \to 7}\)</span>!</p>
+</li>
+<li>
+<p>Al terminar el circuito, <strong>una sola falla física de un qubit en el ancilla ha contaminado simultáneamente dos qubits de datos</strong> (<span class="arithmatex">\(\sigma_{x5} \sigma_{x7}\)</span>), creando un error de <strong>peso 2</strong> en el bloque de código.</p>
+</li>
+<li>
+<p>Este mecanismo se conoce en la literatura como un <strong>error tipo gancho (<em>hook error</em>)</strong> (Dennis, Kitaev, Landahl y Preskill, 2002). Si nuestro código tiene distancia <span class="arithmatex">\(d = 3\)</span> (como el código de Steane <span class="arithmatex">\(\llbracket 7, 1, 3 \rrbracket\)</span> o el código de 5 qubits <span class="arithmatex">\(\llbracket 5, 1, 3 \rrbracket\)</span>), solo puede corregir errores de peso <span class="arithmatex">\(t = \lfloor (3-1)/2 \rfloor = 1\)</span>. Un error de peso <span class="arithmatex">\(2\)</span> engañará al decodificador, provocando que aplique una corrección errónea que introduce un operador lógico <span class="arithmatex">\(\overline{\sigma}_x\)</span> y corrompe el dato de forma irreversible.</p>
+</li>
+</ol>
+<h3 id="implicaciones-para-la-arquitectura-y-el-enrutamiento-hardware-aware-design">Implicaciones para la Arquitectura y el Enrutamiento (<em>Hardware-Aware Design</em>)</h3>
+<p>El fenómeno de propagación de errores que Gottesman formaliza revela tres lecciones fundamentales para cualquier arquitectura de corrección de errores (y especialmente para códigos qLDPC modernos):</p>
+<ol>
+<li>
+<p><strong>Los circuitos no tolerantes a fallas pueden destruir la distancia del código:</strong> Un código con distancia matemática <span class="arithmatex">\(d\)</span> puede comportarse en la práctica como si tuviera distancia efectiva <span class="arithmatex">\(d_{\text{eff}} &lt; d\)</span> si un solo qubit ancilla interactúa secuencialmente con muchos qubits de datos sin protección adicional (como ancillas verificados tipo <em>Shor ancillas</em> (Shor, 1996) o <em>flag qubits</em> (Chamberland et al., 2020)).</p>
+</li>
+<li>
+<p><strong>El orden y la dirección de las compuertas importan:</strong> Cambiar el orden en que se ejecutan las compuertas <span class="arithmatex">\(\text{CNOT}\)</span> cambia exactamente qué pares de qubits de datos reciben errores correlacionados de peso 2. En códigos topológicos y qLDPC, elegir un ordenamiento (<em>scheduling</em>) perpendicular a las cadenas lógicas evita que un <em>hook error</em> se alinee con un operador lógico de peso mínimo.</p>
+</li>
+<li>
+<p><strong>El costo oculto del enrutamiento mediante compuertas <span class="arithmatex">\(\text{SWAP}\)</span>:</strong> En un chip cuántico real donde dos qubits conectados en el Grafo de Tanner no son vecinos físicos, debemos insertar compuertas <span class="arithmatex">\(\text{SWAP}\)</span> (cada <span class="arithmatex">\(\text{SWAP}\)</span> equivale a <span class="arithmatex">\(3\)</span> compuertas <span class="arithmatex">\(\text{CNOT}\)</span> encadenadas). Esto no solo aumenta la profundidad del circuito (<em>circuit depth</em>) y expone a los qubits inactivos a decoherencia (<em>idle errors</em>), sino que multiplica los puntos de falla donde un solo error de compuerta puede propagarse a múltiples qubits de datos.</p>
+</li>
+</ol>
+<p>En el próximo y último capítulo de esta serie (<strong>Capítulo 5: Computación Cuántica Tolerante a Fallas</strong>), veremos cómo Gottesman resuelve este problema diseñando procedimientos transversales y protocolos de extracción de síndromes que garantizan que un error en una sola ubicación jamás pueda propagarse a más de un qubit dentro del mismo bloque de código.</p>
+<h2 id="referencias-bibliograficas">Referencias Bibliográficas</h2>
+<ol>
+<li>
+<p><strong>D. Gottesman</strong>, <em>Stabilizer Codes and Quantum Error Correction</em>, Tesis doctoral, California Institute of Technology (Caltech), 1997. Disponible en: <a href="https://arxiv.org/abs/quant-ph/9705052">https://arxiv.org/abs/quant-ph/9705052</a>.</p>
+</li>
+<li>
+<p><strong>S. Aaronson y D. Gottesman</strong>, "Improved simulation of stabilizer circuits", <em>Physical Review A</em>, vol. 70, núm. 5, 052328, 2004.</p>
+</li>
+<li>
+<p><strong>M. A. Nielsen e I. L. Chuang</strong>, <em>Quantum Computation and Quantum Information</em> (10th Anniversary Edition), Cambridge University Press, 2010.</p>
+</li>
+<li>
+<p><strong>D. Gottesman</strong>, "An introduction to quantum error correction and fault-tolerant quantum computation", en <em>Quantum Information Science and Its Contributions to Mathematics</em>, Proceedings of Symposia in Applied Mathematics, vol. 68, pp. 13–58, 2010.</p>
+</li>
+<li>
+<p><strong>E. Dennis, A. Kitaev, A. Landahl y J. Preskill</strong>, "Topological quantum memory", <em>Journal of Mathematical Physics</em>, vol. 43, núm. 9, pp. 4452–4505, 2002.</p>
+</li>
+<li>
+<p><strong>P. W. Shor</strong>, "Fault-tolerant quantum computation", en <em>Proceedings of the 37th Annual Symposium on Foundations of Computer Science (FOCS)</em>, IEEE, pp. 56–65, 1996.</p>
+</li>
+<li>
+<p><strong>C. Chamberland, G. Zhu, T. J. Yoder, J. B. Hertzberg y A. W. Cross</strong>, "Topological and subsystem codes on low-degree graphs with flag qubits", <em>Physical Review X</em>, vol. 10, núm. 1, 011022, 2020.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.follow", "navigation.indexes", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
