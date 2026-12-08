@@ -1,0 +1,82 @@
+\documentclass[tikz, border=6pt]{standalone}
+\usepackage{amsmath, amssymb}
+\usepackage{dashbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  scale=1.35,
+  origEdge/.style={line width=1.4pt, color=blue!75!black},
+  dualEdge/.style={line width=1.2pt, dashed, color=red!80!black},
+  origVertex/.style={circle, fill=blue!80!black, inner sep=2.2pt},
+  dualVertex/.style={circle, fill=red!80!black, inner sep=2.2pt}
+]
+
+  % Dimensiones de la región mostrada del lattice original (3x3 caras)
+  \def\nx{3}
+  \def\ny{3}
+
+  % Resaltar una cara dual f^* alrededor del vértice original v = (1,1)
+  \fill[red!12] (0.5,0.5) rectangle (1.5,1.5);
+  \draw[red!70!black, line width=1.3pt] (0.5,0.5) rectangle (1.5,1.5);
+
+  % Resaltar una cara original f en (2,1)-(3,2)
+  \fill[blue!10] (2,1) rectangle (3,2);
+
+  % ================= LATTICE ORIGINAL =================
+  % Aristas horizontales y verticales
+  \foreach \y in {0,...,\ny} {
+    \draw[origEdge] (0,\y) -- (\nx,\y);
+  }
+  \foreach \x in {0,...,\nx} {
+    \draw[origEdge] (\x,0) -- (\x,\ny);
+  }
+
+  % Vértices originales v
+  \foreach \x in {0,...,\nx} {
+    \foreach \y in {0,...,\ny} {
+      \node[origVertex] (v-\x-\y) at (\x,\y) {};
+    }
+  }
+
+  % ================= LATTICE DUAL =================
+  % Aristas duales horizontales (conectan centros en y = 0.5, 1.5, 2.5)
+  \foreach \y in {0.5, 1.5, 2.5} {
+    \draw[dualEdge] (-0.4,\y) -- (\nx+0.4,\y);
+  }
+
+  % Aristas duales verticales (conectan centros en x = 0.5, 1.5, 2.5)
+  \foreach \x in {0.5, 1.5, 2.5} {
+    \draw[dualEdge] (\x,-0.4) -- (\x,\ny+0.4);
+  }
+
+  % Vértices duales v^* en el centro de cada cara original
+  \foreach \x in {0.5, 1.5, 2.5} {
+    \foreach \y in {0.5, 1.5, 2.5} {
+      \node[dualVertex] (vs-\x-\y) at (\x,\y) {};
+    }
+  }
+
+  % ================= ETIQUETAS CLAVE =================
+  % Vértice original v y su cara dual f^* correspondiente
+  \node[origVertex, label={[blue!80!black, below left, font=\small]:$v$}] at (1,1) {};
+  \node[red!80!black, font=\small] at (1.23,1.25) {$f^*$};
+
+  % Cara original f y su vértice dual v^* correspondiente
+  \node[blue!80!black, font=\small] at (2.25,1.25) {$f$};
+  \node[dualVertex, label={[red!80!black, above right, font=\small]:$v^*$}] at (2.5,1.5) {};
+
+  % Arista original e y arista dual e^* cruzándose
+  \node[blue!80!black, font=\small, below] at (0.25,2) {$e$};
+  \node[red!80!black, font=\small, right] at (0.5,2.25) {$e^*$};
+
+  % Leyenda compacta en la parte inferior
+  \node[anchor=north, font=\footnotesize, align=left] at (1.5,-0.55) {
+    \textcolor{blue!80!black}{\rule{0.45cm}{1.2pt}}\ Lattice original ($v, e, f$) \quad
+    \textcolor{red!80!black}{\tikz\draw[dualEdge](0,0) -- (0.5, 0);}\ Lattice dual ($v^*, e^*, f^*$)
+  };
+
+\end{tikzpicture}
+\end{document}
