@@ -16,6 +16,7 @@ theme:
     - navigation.indexes
     - navigation.tracking
     - navigation.sections
+    - navigation.expand
     - navigation.top
     - content.code.copy
     - content.tabs.link
@@ -38,6 +39,7 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - https://www.geogebra.org/apps/deployggb.js
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
@@ -48,15 +50,20 @@ exclude_docs: |
 
 nav:
   - Inicio: index.md
-  
+    
   - Preliminares: preliminares/preliminares.md
 
   - Capítulos:
-      - 1. Introducción: capitulos/1_introduction.md
-      - 2. Compuertas cuánticas y la fragilidad de la información: capitulos/2_CodigosEstabilizadores.md
-      - 3. Códigos clásicos y álgebra lineal binaria: capitulos/3_CodigoEstabilizadorCSS1.md
-      - 4. El formalismo estabilizador y la extracción de síndromes: capitulos/4_FundamentosCorreccionErrores1.md
-      - 5. Códigos CSS y la generación de códigos de superficie: capitulos/5_FaultTolerance1.md
+      - Parte I: 
+          - 1. Introducción: capitulos/1_introduction.md
+          - 2. Compuertas cuánticas y la fragilidad de la información: capitulos/2_CodigosEstabilizadores.md
+          - 3. Códigos clásicos y álgebra lineal binaria: capitulos/3_CodigoEstabilizadorCSS.md
+          - 4. El formalismo estabilizador y la extracción de síndromes: capitulos/4_FundamentosCorreccionErrores.md
+          - 5. Códigos CSS y la generación de códigos de superficie: capitulos/5_FaultTolerance.md
+      - Parte II:
+          - 6. Fundamentos topológicos: capitulos/6_topologia.md
+          - 7. Códigos de Superficie: capitulos/7_surfacecodes.md
+
 
   - Investigación:
       - Guía de investigación: investigacion

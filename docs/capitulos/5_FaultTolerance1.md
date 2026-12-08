@@ -1,14 +1,8 @@
 # Fundamentos de la Corrección de Errores Cuánticos
 
-## Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
-
-### Capítulo 5: Computación Cuántica Tolerante a Fallas (*Fault-Tolerant Quantum Computation*)
-
-> **Resumen:** En este quinto y último capítulo culminamos la reconstrucción de los fundamentos de la tesis doctoral de Daniel Gottesman abordando la pregunta definitiva de la ingeniería cuántica: *¿cómo podemos realizar cálculos arbitrarios sobre información codificada cuando las propias compuertas lógicas, las preparaciones de estado y las mediciones de síndrome son ruidosas y cometen errores?* A lo largo del texto se define con rigor el criterio de **tolerancia a fallas** (*fault tolerance*), se demuestra por qué los circuitos convencionales de extracción de síndromes fallan ante errores propagados (*hook errors*), se introduce el concepto de **compuertas transversales** (*transversal gates*) aplicándolo paso a paso al código de Steane $\llbracket 7, 1, 3 \rrbracket$ y al código de cinco qubits $\llbracket 5, 1, 3 \rrbracket$, y se explica cómo superar el límite impuesto por el **Teorema de Eastin-Knill** mediante la inyección de estados auxiliares (*magic state injection* y *gate teleportation*) para implementar compuertas no-Clifford (como $T$ y $\text{Toffoli}$). Finalmente, se presenta la intuición matemática del **Teorema del Umbral** (*Threshold Theorem*) y su relación directa con la arquitectura física de los procesadores cuánticos modernos.
-
 ## De la Memoria Cuántica al Cómputo Tolerante a Fallas
 
-En los Capítulos 2, 3 y 4 asumimos implícitamente un escenario idealizado: codificábamos un estado $|\overline{\psi}\rangle \in V_{\mathcal{S}}$, esperábamos a que ocurriera un error de canal $E$, y luego ejecutábamos un circuito de extracción de síndromes y corrección **libre de errores** para restaurar el estado.
+En los Capítulos 2, 3 y 4 se asume implícitamente un escenario idealizado: codificábamos un estado $|\overline{\psi}\rangle \in V_{\mathcal{S}}$, esperábamos a que ocurriera un error de canal $E$, y luego ejecutábamos un circuito de extracción de síndromes y corrección **libre de errores** para restaurar el estado.
 
 Sin embargo, en un procesador cuántico real, **los circuitos de corrección de errores y las compuertas que procesan los datos están construidos exactamente con los mismos qubits y compuertas físicas ruidosas**. Si el propio circuito encargado de detectar y corregir errores introduce más fallas de las que elimina, o si al aplicar una compuerta lógica $\overline{U}$ sobre los qubits codificados un solo error físico se multiplica en varios errores simultáneos, el código colapsa por completo.
 
@@ -16,51 +10,52 @@ Sin embargo, en un procesador cuántico real, **los circuitos de corrección de 
 
 Daniel Gottesman (1997), y en su artículo fundacional sobre computación tolerante a fallas (1998), establece una definición operativa precisa de lo que significa que un procedimiento sea **tolerante a fallas** (*fault-tolerant*):
 
-> **Definición (Procedimiento Tolerante a Fallas para Distancia** $d = 3$**):** Un circuito o gadget que implementa una operación lógica (como una compuerta, una preparación de estado o una extracción de síndrome) sobre bloques de código de distancia $d = 3$ ($t = 1$) es *tolerante a fallas* si **la ocurrencia de una falla física en una única ubicación** (*single-location fault*, ya sea en una compuerta, un paso de inactividad, una preparación o una medición) **produce como máximo un único error de qubit dentro de cada bloque de código al finalizar el procedimiento**.
+!!! note "Defición: Procedimiento tolerante a fallas para distancia $d = 3$"
 
-Observa la potencia de esta regla:
+    Un circuito que implementa una operación lógica, como puede ser: una compuerta, una preparación de estado o una extracción de síndrome sobre bloques de código de distancia $d = 3$ ($t = 1$) es *tolerante a fallas* si **la ocurrencia de una falla física en una única ubicación**, ya sea en una compuerta, un paso de inactividad, una preparación o una medición; produce como máximo un único error de qubit dentro de cada bloque de código al finalizar el procedimiento.
 
-* Si entra un bloque limpio ($0$ errores) y ocurre $1$ falla interna durante la compuerta lógica, el bloque sale con a lo sumo $1$ error, el cual será limpiado sin problemas en el siguiente ciclo de corrección de errores.
+Hagamos un análisis de la potencia de esta regla:
+
+* Si entra un bloque limpio ($0$ errores) y ocurre $1$ falla interna durante la compuerta lógica, el bloque sale, a lo sumo con $1$ error, el cual será limpiado sin problemas en el siguiente ciclo de corrección de errores.
 
 * Si entra un bloque que ya traía $1$ error previo y la compuerta lógica funciona sin fallas ($0$ fallas internas), la compuerta **no debe multiplicar** ese error preexistente en $2$ o más errores dentro del mismo bloque.
 
-## Compuertas Transversales (*Transversal Gates*): La Barrera contra la Propagación
+## Compuertas Transversales
 
-¿Cómo podemos diseñar una compuerta lógica $\overline{U}$ sobre $n$ qubits físicos de modo que sea físicamente imposible que un error en el qubit $j$ se propague al qubit $l$ ($l \neq j$) dentro del mismo bloque?
+Ahora, tal vez nos preguntemos: ¿Cómo podemos diseñar una compuerta lógica $\overline{U}$ sobre $n$ qubits físicos de modo que sea físicamente imposible que un error en el qubit $j$ se propague al qubit $l$ ($l \neq j$) dentro del mismo bloque?
 
-La respuesta es la **transversalidad** (*transversality*) (Gottesman, 1997, 1998).
+La respuesta es la **transversalidad** introducida por Gottesman (1997, 1998).
 
-### Definición Formal de Operación Transversal
+!!! note "Defición: Compuerta transversal"
 
-Una compuerta lógica $\overline{U}$ se denomina **transversal** si puede ejecutarse aplicando compuertas físicas independientes qubit por qubit:
+    Una compuerta lógica $\overline{U}$ se denomina **transversal** si puede ejecutarse aplicando compuertas físicas independientes qubit por qubit:
 
-1. **Para compuertas de un solo qubit lógico:** Se aplica un producto tensorial de compuertas locales de un solo qubit sobre cada uno de los $n$ qubits físicos del bloque:
+    1. **Para compuertas de un solo qubit lógico:** Se aplica un producto tensorial de compuertas locales de un solo qubit sobre cada uno de los $n$ qubits físicos del bloque:
+    
+    $$
+    \overline{U} = U_1 \otimes U_2 \otimes \dots \otimes U_n
+    $$
 
-   $$
-   \overline{U} = U_1 \otimes U_2 \otimes \dots \otimes U_n.
-   $$
+    Como no hay ninguna compuerta de dos qubits conectando distintos qubits dentro del bloque, la propagación de errores entre qubits del mismo bloque es estrictamente cero.
 
-   Como no hay ninguna compuerta de dos qubits conectando distintos qubits dentro del bloque, **la propagación de errores entre qubits del mismo bloque es estrictamente cero**.
+    2. **Para compuertas entre dos qubits lógicos (Bloque A y Bloque B):** Se aplican $n$ compuertas de dos qubits en paralelo, conectando exclusivamente el $j$-ésimo qubit físico del Bloque A con el $j$-ésimo qubit físico del Bloque B para cada $j \in \{1, \dots, n\}$:
 
-2. **Para compuertas entre dos qubits lógicos (Bloque A y Bloque B):** Se aplican $n$ compuertas de dos qubits en paralelo, conectando exclusivamente el $j$-ésimo qubit físico del Bloque A con el $j$-ésimo qubit físico del Bloque B para cada $j \in \{1, \dots, n\}$:
+    $$
+    \overline{U}_{AB} = \bigotimes_{j=1}^{n} U_{(A_j, B_j)}
+    $$
 
-   $$
-   \overline{U}_{AB} = \bigotimes_{j=1}^{n} U_{(A_j, B_j)}.
-   $$
+    Si ocurre una falla en la compuerta que une el qubit $3$ del Bloque A con el qubit $3$ del Bloque B, ambos bloques reciben a lo sumo **un único error** (en su posición $3$). El error jamás salta hacia las posiciones $1, 2, 4, \dots, n$.
 
-   Si ocurre una falla en la compuerta que une el qubit $3$ del Bloque A con el qubit $3$ del Bloque B, ambos bloques reciben a lo sumo **un único error** (en su posición $3$). El error jamás salta hacia las posiciones $1, 2, 4, \dots, n$.
 
-### Verificación Algebraica: ¿Cuándo una Compuerta Transversal Preserva el Código?
+Para que un operador transversal $U_{\text{trans}}$ implemente una operación lógica válida sobre nuestro código estabilizador $\mathcal{S}$, debe cumplir dos requisitos algebraicos que impusimos en el capítulo 4:
 
-Para que un operador transversal $U_{\text{trans}}$ implemente una operación lógica válida sobre nuestro código estabilizador $\mathcal{S}$, debe cumplir dos requisitos algebraicos (Capítulo 4):
+1. **Preservar el espacio del código ($V_{\mathcal{S}}$):** Debe mapear el grupo estabilizador en sí mismo bajo conjugación:
 
-1. **Preservar el espacio del código (**$V_{\mathcal{S}}$**):** Debe mapear el grupo estabilizador en sí mismo bajo conjugación:
+$$
+U_{\text{trans}} \, \mathcal{S} \, U_{\text{trans}}^\dagger = \mathcal{S}.
+$$
 
-   $$
-   U_{\text{trans}} \, \mathcal{S} \, U_{\text{trans}}^\dagger = \mathcal{S}.
-   $$
-
-   *(Es decir, para cada generador* $g_i \in \mathcal{S}$*, el operador transformado* $U_{\text{trans}} g_i U_{\text{trans}}^\dagger$ *debe seguir perteneciendo a* $\mathcal{S}$*)*.
+   *Es decir, para cada generador* $g_i \in \mathcal{S}$*, el operador transformado* $U_{\text{trans}} g_i U_{\text{trans}}^\dagger$ *debe seguir perteneciendo a* $\mathcal{S}$**.
 
 2. **Inducir la transformación lógica deseada sobre** $\overline{X}$ **y** $\overline{Z}$**:** Por ejemplo, para implementar una compuerta Hadamard lógica $\overline{H}$, debe intercambiar $\overline{X} \leftrightarrow \overline{Z}$ (módulo elementos de $\mathcal{S}$).
 
@@ -70,9 +65,9 @@ El código CSS de Steane $\llbracket 7, 1, 3 \rrbracket$ (estudiado en el Capít
 
 $$
 \begin{align*}
-g_1 &= X_1 X_3 X_5 X_7, & g_4 &= Z_1 Z_3 Z_5 Z_7, \\
-g_2 &= X_2 X_3 X_6 X_7, & g_5 &= Z_2 Z_3 Z_6 Z_7, \\
-g_3 &= X_4 X_5 X_6 X_7, & g_6 &= Z_4 Z_5 Z_6 Z_7.
+g_1 &= \sigma_{x1} \sigma_{x3} \sigma_{x5} \sigma_{x7}, & g_4 &= \sigma_{z1} \sigma_{z3} \sigma_{z5} \sigma_{7z}, \\
+g_2 &= \sigma_{x2} \sigma_{x3} \sigma_{x6} \sigma_{x7}, & g_5 &= \sigma_{z2} \sigma_{z3} \sigma_{z6} \sigma_{z7},\\
+g_3 &= \sigma_{x4} \sigma_{x5} \sigma_{x6} \sigma_{x7}, & g_6 &= \sigma_{z4} \sigma_{z5} \sigma_{z6} \sigma_{z7} 
 \end{align*}
 $$
 
@@ -80,20 +75,20 @@ Comprobemos qué ocurre cuando aplicamos una compuerta Hadamard a cada uno de lo
 
 * Recordando que $H X H^\dagger = Z$ y $H Z H^\dagger = X$, al conjugar el primer generador obtenemos:
 
-  $$
-  H^{\otimes 7} g_1 (H^{\otimes 7})^\dagger = H^{\otimes 7} (X_1 X_3 X_5 X_7) (H^{\otimes 7})^\dagger = Z_1 Z_3 Z_5 Z_7 = g_4 \in \mathcal{S}.
-  $$
+$$
+H^{\otimes 7} g_1 (H^{\otimes 7})^\dagger = H^{\otimes 7} (X_1 X_3 X_5 X_7) (H^{\otimes 7})^\dagger = Z_1 Z_3 Z_5 Z_7 = g_4 \in \mathcal{S}.
+$$
 
 * Del mismo modo, $g_2 \leftrightarrow g_5$ y $g_3 \leftrightarrow g_6$. El conjunto completo de generadores permanece invariante.
 
 * Sobre los operadores lógicos $\overline{X} = X^{\otimes 7}$ y $\overline{Z} = Z^{\otimes 7}$:
 
-  $$
-  \begin{align*}
-  H^{\otimes 7} \overline{X} (H^{\otimes 7})^\dagger &= Z^{\otimes 7} = \overline{Z}, \\
-  H^{\otimes 7} \overline{Z} (H^{\otimes 7})^\dagger &= X^{\otimes 7} = \overline{X}.
-  \end{align*}
-  $$
+$$
+\begin{align*}
+H^{\otimes 7} \overline{X} (H^{\otimes 7})^\dagger &= Z^{\otimes 7} = \overline{Z}, \\
+H^{\otimes 7} \overline{Z} (H^{\otimes 7})^\dagger &= X^{\otimes 7} = \overline{X}.
+\end{align*}
+$$
 
   ¡Por lo tanto, $\overline{H} = H^{\otimes 7}$ es **exactamente transversal** en el código de Steane!
 
@@ -146,47 +141,47 @@ Supongamos que ya hemos preparado y verificado tolerante a fallas el bloque auxi
 
 1. **Estado inicial de los dos bloques lógicos (Datos $\otimes$ Auxiliar):**
 
-   $$
-   |\Psi_0\rangle = \left(\alpha|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D\right) \otimes \frac{1}{\sqrt{2}}\left(|\overline{0}\rangle_A + e^{i\pi/4}|\overline{1}\rangle_A\right).
-   $$
+$$
+|\Psi_0\rangle = \left(\alpha|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D\right) \otimes \frac{1}{\sqrt{2}}\left(|\overline{0}\rangle_A + e^{i\pi/4}|\overline{1}\rangle_A\right).
+$$
 
-   Expandiendo el producto tensorial:
+Expandiendo el producto tensorial:
 
-   $$
-   |\Psi_0\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{0}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{1}\rangle \right).
-   $$
+$$
+|\Psi_0\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{0}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{1}\rangle \right).
+$$
 
 2. **Aplicamos una** $\overline{\text{CNOT}}_{D \to A}$ **transversal** (control en Datos $D$, target en Auxiliar $A$):
    La compuerta voltea el segundo registro cuando el primer registro es $|\overline{1}\rangle$:
 
-   $$
-   |\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{1}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{0}\rangle \right).
-   $$
+$$
+|\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\overline{0}\rangle + \alpha e^{i\pi/4}|\overline{0}\overline{1}\rangle + \beta|\overline{1}\overline{1}\rangle + \beta e^{i\pi/4}|\overline{1}\overline{0}\rangle \right).
+$$
 
    Reagrupemos los términos factorizando los estados del registro auxiliar $A$:
 
-   $$
-   |\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D \right) \otimes |\overline{0}\rangle_A + \frac{1}{\sqrt{2}}\left( \alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D \right) \otimes |\overline{1}\rangle_A.
-   $$
+$$
+|\Psi_1\rangle = \frac{1}{\sqrt{2}}\left( \alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D \right) \otimes |\overline{0}\rangle_A + \frac{1}{\sqrt{2}}\left( \alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D \right) \otimes |\overline{1}\rangle_A.
+$$
 
 3. **Medición transversal del bloque Auxiliar** $A$ **en la base** $\overline{Z}$**:**
    Medimos individualmente los $n$ qubits físicos del bloque $A$ en la base computacional $\{0, 1\}$, corregimos clásicamente cualquier error individual mediante votación/paridad, y leemos el bit lógico $m \in \{0, 1\}$:
 
    * **Si** $m = 0$ **(probabilidad 50%):** El registro de datos $D$ colapsa exactamente a:
 
-     $$
-     \alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D = \overline{T}|\overline{\psi}\rangle_D.
-     $$
+$$
+\alpha|\overline{0}\rangle_D + \beta e^{i\pi/4}|\overline{1}\rangle_D = \overline{T}|\overline{\psi}\rangle_D.
+$$
 
-     ¡Hemos aplicado $\overline{T}$ sin tocar jamás los datos con compuertas no-Clifford!
+¡Hemos aplicado $\overline{T}$ sin tocar jamás los datos con compuertas no-Clifford!
 
    * **Si** $m = 1$ **(probabilidad 50%):** El registro de datos $D$ colapsa a:
 
-     $$
-     \alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D = e^{i\pi/4}\left( \alpha|\overline{0}\rangle_D + \beta e^{-i\pi/4}|\overline{1}\rangle_D \right) = e^{i\pi/4}\overline{T}^\dagger|\overline{\psi}\rangle_D.
-     $$
+$$
+\alpha e^{i\pi/4}|\overline{0}\rangle_D + \beta|\overline{1}\rangle_D = e^{i\pi/4}\left( \alpha|\overline{0}\rangle_D + \beta e^{-i\pi/4}|\overline{1}\rangle_D \right) = e^{i\pi/4}\overline{T}^\dagger|\overline{\psi}\rangle_D.
+$$
 
-     Como $\overline{T} = \overline{S} \, \overline{T}^\dagger$ (puesto que $e^{i\pi/2} \cdot e^{-i\pi/4} = e^{i\pi/4}$), basta con aplicar una compuerta de fase $\overline{S}$ **que sí es transversal** para corregir el resultado y obtener $\overline{T}|\overline{\psi}\rangle_D$ (ignorando la fase global $e^{i\pi/4}$).
+Como $\overline{T} = \overline{S} \, \overline{T}^\dagger$ (puesto que $e^{i\pi/2} \cdot e^{-i\pi/4} = e^{i\pi/4}$), basta con aplicar una compuerta de fase $\overline{S}$ **que sí es transversal** para corregir el resultado y obtener $\overline{T}|\overline{\psi}\rangle_D$ (ignorando la fase global $e^{i\pi/4}$).
 
 Gottesman (1997) desarrolla exactamente esta misma técnica para construir la compuerta lógica $\overline{\text{Toffoli}}$ usando un estado auxiliar de tres bloques lógicos $|\overline{\text{Tof}}\rangle = \frac{1}{2}\sum_{a,b \in \{0,1\}} |\overline{a}, \overline{b}, \overline{a \cdot b}\rangle$ y correcciones condicionales exclusivamente de Clifford.
 
@@ -199,9 +194,9 @@ Gottesman (1997) destaca dos soluciones clásicas para evitar que un error en un
 1. **Ancillas de Shor (*Shor Ancilla States* / Estados Gato Verificados) (Shor, 1996):**
    En lugar de usar $1$ solo qubit ancilla para medir un estabilizador de peso $w$ (por ejemplo, $X_1 X_3 X_5 X_7$, donde $w = 4$), preparamos un estado entrelazado de $w$ qubits ancilla conocido como **estado gato** (*cat state*):
 
-   $$
-   |\text{cat}_w\rangle = \frac{1}{\sqrt{2}}\left( |00\dots 0\rangle + |11\dots 1\rangle \right).
-   $$
+$$
+|\text{cat}_w\rangle = \frac{1}{\sqrt{2}}\left( |00\dots 0\rangle + |11\dots 1\rangle \right).
+$$
 
    * Antes de tocar los datos, realizamos una **verificación de paridad** entre los ancillas para descartar cualquier estado gato donde haya ocurrido un error $X$ múltiple durante su preparación.
 
@@ -226,23 +221,23 @@ Supongamos que la probabilidad de que ocurra una falla física por compuerta o p
 
 * Si hay $C$ pares posibles de ubicaciones críticas dentro del gadget tolerante a fallas, la probabilidad de falla lógica tras un ciclo completo es aproximadamente:
 
-  $$
-  p_{\text{lógico}}^{(1)} \approx C p^2.
-  $$
+$$
+p_{\text{lógico}}^{(1)} \approx C p^2.
+$$
 
 * Observa la desigualdad crítica: si $C p^2 < p$, es decir, si la tasa de error físico de nuestro hardware está por debajo de un **umbral crítico** (*error threshold*):
 
-  $$
-  p < p_{\text{th}} \approx \frac{1}{C},
-  $$
+$$
+p < p_{\text{th}} \approx \frac{1}{C},
+$$
 
   entonces **el qubit lógico codificado es más confiable que un qubit físico sin codificar**.
 
 * Si ahora tomamos cada uno de los $n$ qubits de nuestro código y volvemos a codificarlos usando otro nivel del mismo código (**concatenación de códigos**, *code concatenation*), tras $L$ niveles de concatenación la tasa de error lógico cae de manera **doblemente exponencial**:
 
-  $$
-  p_{\text{lógico}}^{(L)} \approx \frac{(C p)^{2^L}}{C}.
-  $$
+$$
+p_{\text{lógico}}^{(L)} \approx \frac{(C p)^{2^L}}{C}.
+$$
 
   Esto demuestra matemáticamente que, siempre que $p < p_{\text{th}}$, es posible ejecutar algoritmos cuánticos arbitrariamente largos con una probabilidad de error tan cercana a cero como se desee usando una sobrecarga polilogarítmica de recursos.
 

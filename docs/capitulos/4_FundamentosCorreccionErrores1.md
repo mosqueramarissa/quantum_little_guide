@@ -1,11 +1,5 @@
 # Fundamentos de la Corrección de Errores Cuánticos
 
-## Reconstrucción Didáctica de la Tesis Doctoral de Daniel Gottesman (1997)
-
-### Capítulo 4: Circuitos de Codificación y Recuperación (*Encoding and Recovery Circuits*)
-
-> **Resumen:** En este cuarto capítulo damos el salto de las matrices algebraicas abstractas (Capítulos 2 y 3) a la **implementación física mediante circuitos cuánticos**. Hasta ahora sabemos qué operadores definen un código estabilizador $\llbracket n, k, d \rrbracket$ y qué vector corresponde a $|\overline{0}\rangle$, pero un procesador cuántico no ejecuta ecuaciones en papel: ejecuta secuencias de compuertas lógicas elementales (como Hadamard $H$, Fase $S$ y $\text{CNOT}$) y mediciones proyectivas. A lo largo de este capítulo aprenderemos cómo evolucionan los operadores estabilizadores bajo compuertas unitarias mediante conjugación ($U M U^\dagger$), cómo sintetizar sistemáticamente un **circuito de codificación** (*encoding circuit*) a partir de la forma estándar de la matriz de paridad, cómo construir **circuitos de extracción de síndromes** (*syndrome measurement circuits*) empleando qubits auxiliares (*ancilla qubits*) sin destruir la superposición lógica, y cómo analizar paso a paso la **propagación de errores** (*error propagation*) a través de compuertas de dos qubits.
-
 ## Evolución de Operadores bajo Compuertas Cuánticas: El Imagen de Heisenberg
 
 Cuando aplicamos una compuerta unitaria $U$ sobre un estado cuántico $|\psi\rangle$, el nuevo estado es:
